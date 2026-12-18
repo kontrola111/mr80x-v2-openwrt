@@ -1,0 +1,55 @@
+#!/bin/sh
+# Mercusys MR80X v2: 2.4 GHz dumb AP behind the main router (Cudy).
+# All four switch ports in br-lan, no routing, management address by DHCP
+# from the main router, plus a fixed fallback address for the bench.
+
+[ "$(cat /tmp/sysinfo/board_name 2>/dev/null)" = "mercusys,mr80x-v2" ] || exit 0
+
+uci set system.@system[0].hostname='MR80X-AP'
+uci set system.@system[0].log_size='32'
+uci commit system
+
+# Former WAN port joins the bridge.
+dev=$(uci show network | sed -n "s/^network\.\([^.]*\)\.name='br-lan'$/\1/p" | head -1)
+if [ -n "$dev" ]; then
+	uci -q del_list network.$dev.ports='wan'
+	uci add_list network.$dev.ports='wan'
+fi
+
+uci -q delete network.wan
+uci -q delete network.wan6
+uci -q delete network.lan.ip6assign
+uci -q delete network.lan.ipaddr
+uci -q delete network.lan.netmask
+uci -q delete network.globals.ula_prefix
+uci set network.lan.proto='dhcp'
+uci set network.lan.hostname='MR80X-AP'
+
+# Fixed fallback address, reachable with no DHCP server around
+# (e.g. PC at 192.168.1.10 on the TFTP bench).
+uci set network.fallback='interface'
+uci set network.fallback.proto='static'
+uci set network.fallback.device='br-lan'
+uci set network.fallback.ipaddr='192.168.1.120'
+uci set network.fallback.netmask='255.255.255.0'
+
+# irqbalance spreads the IRQs instead; no RPS/XPS from netifd.
+uci set network.globals.packet_steering='0'
+uci commit network
+
+if uci -q get irqbalance.irqbalance >/dev/null; then
+	uci set irqbalance.irqbalance.enabled='1'
+	uci commit irqbalance
+fi
+
+# Kernel without IPv6: uhttpd must not try to bind [::].
+if [ ! -d /proc/sys/net/ipv6 ]; then
+	for o in listen_http listen_https; do
+		for a in $(uci -q get uhttpd.main.$o); do
+			case "$a" in \[*) uci -q del_list uhttpd.main.$o="$a" ;; esac
+		done
+	done
+	uci commit uhttpd
+fi
+
+exit 0

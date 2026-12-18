@@ -1,0 +1,9 @@
+router-rx: [SUM]   0.00-3600.05 sec   237 GBytes   565 Mbits/sec                  receiver
+router-tx: [SUM]   0.00-3600.06 sec   164 GBytes   391 Mbits/sec                  receiver
+z powrotem 1008 MHz
+[    0.000000] psci: [Firmware Bug]: failed to set PC mode: -1
+[    1.444362] ipq5018-gmac-dwmac 39d00000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[    2.572083] init: - watchdog -
+[   10.842300] procd: - watchdog -
+[   11.429830] procd: - watchdog -
+ 08:26:44 up  8:26,  load average: 8.84, 9.32, 9.25

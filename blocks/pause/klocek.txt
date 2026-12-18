@@ -1,0 +1,3 @@
+pause: `pause;` w obu fixed-link trunku CPU<->switch (gmac1 i port 6 RTL8367S), jak AX55 v1 u kuncy7.
+Płytki: P3 sprawdzone (nssmax: 2.5Gbps/Full flow control rx/tx, 1.69 Gbit/s bez strat); P1 nowe.
+Zależy od: trunk-2g5 (fixed-link w DTS). Krok: mr80x-exp 20-21.

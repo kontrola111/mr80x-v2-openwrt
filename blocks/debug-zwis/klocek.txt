@@ -1,0 +1,8 @@
+debug-zwis: diagnostyka cichego zwisu po asocjacji klienta Wi-Fi (2026-12-08).
+Jądro: SOFTLOCKUP + HARDLOCKUP (buddy, bez NMI) + HUNG_TASK + WQ_WATCHDOG + SYSRQ.
+mac80211: ATH_DEBUG (ath11k_dbg). sysctl: watchdog_thresh 5, panic przy soft/hardlockup
+i RCU stall (stos na UART przed restartem). /usr/sbin/mr80x-debug on|off: debug_mask
+ath11k 0x11a + dmesg -n 8 (logi idą na UART). Bez pstore: nie wiadomo, czy SBL/U-Boot
+zostawia RAM po resecie i czy NAND nie nadpisze regionu; UART i tak pokazuje ostatnie linie.
+Tylko do diagnozy, nie do obrazu docelowego (większy ath11k, printk na UART spowalnia).
+Płytki: P1 (nowy, niezbudowany).

@@ -1,0 +1,4 @@
+00:53:01 1008 MHz |  | CoreMark  | s | BRAK_WALIDACJI | temp po 0C | rc=255
+00:58:46 1008 MHz | ustawione 1008 MHz, realnie 1.008 GHz, temp 49C | CoreMark 6752.194463 | 17.772000s | validated | temp po 50C | rc=0
+00:59:15 1512 MHz | ustawione 1512 MHz, realnie 1.512 GHz, temp 49C | CoreMark 10163.071095 | 21.647000s | validated | temp po 51C | rc=0
+00:59:31 1608 MHz |  | CoreMark  | s | BRAK_WALIDACJI | temp po 0C | rc=255

@@ -1,0 +1,4 @@
+q6-27m: q6_region 27 MiB (blok BASE-Q6-27M, domyślny w DTS P1), czyli +21 MiB RAM dla Linuksa względem 48 MiB.
+Nic nie nakłada: to "brak klocka q6-48m", nazwany dla jasności zestawu. boot-args bez zmian.
+Płytki: P1 (zbudowany w dzisiajto 01 na 5 V, nigdy nie testowany z Wi-Fi na 12 V). Wyklucza: q6-48m.
+Ryzyko: Q6/userpd1 może nie wstać (rootpd zna QCN6122 z boot-args). Objaw: brak phy0, błąd q6v5_wcss w dmesg.

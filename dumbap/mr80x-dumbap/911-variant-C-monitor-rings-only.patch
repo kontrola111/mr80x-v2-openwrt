@@ -1,0 +1,26 @@
+From: hzy <hzyitc@outlook.com>
+Subject: [PATCH] ath11k: shrink only the monitor DMA rings to save memory
+
+Variant C of the 911 patch for the Mercusys MR80X v2 2.4 GHz dumb AP test:
+only the RXDMA monitor buffer and destination rings are shrunk to 128 entries,
+which is where nearly all of the memory goes. DP_TX_COMP_RING_SIZE and
+DP_RXDMA_BUF_RING_SIZE keep their upstream values so the TX descriptor pool
+(DP_TX_IDR_SIZE) and the RX refill ring are not limited.
+
+---
+ drivers/net/wireless/ath/ath11k/dp.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+--- a/drivers/net/wireless/ath/ath11k/dp.h
++++ b/drivers/net/wireless/ath/ath11k/dp.h
+@@ -220,8 +220,8 @@ struct ath11k_pdev_dp {
+ #define DP_RXDMA_REFILL_RING_SIZE	2048
+ #define DP_RXDMA_ERR_DST_RING_SIZE	1024
+ #define DP_RXDMA_MON_STATUS_RING_SIZE	1024
+-#define DP_RXDMA_MONITOR_BUF_RING_SIZE	4096
+-#define DP_RXDMA_MONITOR_DST_RING_SIZE	2048
++#define DP_RXDMA_MONITOR_BUF_RING_SIZE	128
++#define DP_RXDMA_MONITOR_DST_RING_SIZE	128
+ #define DP_RXDMA_MONITOR_DESC_RING_SIZE	4096
+ 
+ #define DP_RX_RELEASE_RING_NUM	3

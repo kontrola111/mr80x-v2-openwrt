@@ -1,0 +1,203 @@
+[15:37:55] LOG: Tue Dec  8 14:37:55 2026 kern.info kernel: [ 1717.222365] ath11k c000000.wifi phy0-ap0: entered allmulticast mode
+[15:37:55] LOG: Tue Dec  8 14:37:55 2026 kern.info kernel: [ 1717.228130] ath11k c000000.wifi phy0-ap0: entered promiscuous mode
+[15:37:56] UART: [15:37:55] [ 1717.222365] ath11k c000000.wifi phy0-ap0: entered allmulticast mode
+[15:37:56] UART: [15:37:55] [ 1717.228130] ath11k c000000.wifi phy0-ap0: entered promiscuous mode
+[15:37:57] LOG: Tue Dec  8 14:37:57 2026 daemon.notice hostapd: phy0-ap0: AP-ENABLED
+[15:40:55] LOG: Tue Dec  8 14:40:55 2026 daemon.notice hostapd: phy0-ap0: AP-DISABLED
+[15:40:55] LOG: Tue Dec  8 14:40:55 2026 kern.info kernel: [ 1897.409090] ath11k c000000.wifi phy0-ap0: left allmulticast mode
+[15:40:55] LOG: Tue Dec  8 14:40:55 2026 kern.info kernel: [ 1897.409223] ath11k c000000.wifi phy0-ap0: left promiscuous mode
+[15:40:55] LOG: Tue Dec  8 14:40:55 2026 daemon.info ustpd[2023]: Error in get_port_file at ustp-2026.10.28~1be05eb1/netif_utils.c:148 verifying (fd = open(path, O_RDONLY)) >= 0. No such file or directory
+[15:40:56] UART: [15:40:55] [ 1897.409090] ath11k c000000.wifi phy0-ap0: left allmulticast mode
+[15:40:56] UART: [15:40:55] [ 1897.409223] ath11k c000000.wifi phy0-ap0: left promiscuous mode
+[15:40:56] LOG: Tue Dec  8 14:40:56 2026 kern.info kernel: [ 1898.476310] ath11k c000000.wifi phy0-ap0: entered allmulticast mode
+[15:40:56] LOG: Tue Dec  8 14:40:56 2026 kern.info kernel: [ 1898.482545] ath11k c000000.wifi phy0-ap0: entered promiscuous mode
+[15:40:57] UART: [15:40:56] [ 1898.476310] ath11k c000000.wifi phy0-ap0: entered allmulticast mode
+[15:40:57] UART: [15:40:56] [ 1898.482545] ath11k c000000.wifi phy0-ap0: entered promiscuous mode
+[15:40:58] LOG: Tue Dec  8 14:40:58 2026 daemon.notice hostapd: phy0-ap0: AP-ENABLED
+[15:41:39] LOG: Tue Dec  8 14:41:39 2026 daemon.notice hostapd: phy0-ap0: AP-STA-CONNECTED 4a:63:44:xx:xx:xx auth_alg=open
+[15:41:53] ROUTER NIE ODPOWIADA na .120 (od ~9 s)
+[15:42:05] UART: [15:42:04] U-Boot 2016.01 (Sep 20 2024 - 11:15:06 +0800)
+[15:42:12] UART: [15:42:11] Starting kernel ...
+[15:42:13] UART: [15:42:12] [    0.000000] Linux version 6.18.64 (builder@buildvm) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 15.3.0 toolchain-97227fbed8) 15.3.0, GNU ld (GNU Binutils) 2.46.1) #0 SMP Thu Dec  3 20:10:38 2026
+[15:42:13] UART: [15:42:12] [    0.000000] OF: reserved mem: 0x000000004b000000..0x000000004dffffff (49152 KiB) nomap non-reusable wcss@4b000000
+[15:42:13] UART: [15:42:12] [    0.000000] psci: [Firmware Bug]: failed to set PC mode: -1
+[15:42:14] UART: [15:42:13] [    1.518612] remoteproc remoteproc0: releasing cd00000.remoteproc
+[15:42:14] UART: [15:42:13] [    1.883618] remoteproc remoteproc0: cd00000.remoteproc is available
+[15:42:14] UART: [15:42:13] [    1.891370] qcom-q6-mpd cd00000.remoteproc: pd-1 node found
+[15:42:14] UART: [15:42:13] [    1.898766] remoteproc remoteproc1: pd-1 is available
+[15:42:14] UART: [15:42:13] [    1.902900] qcom-q6-mpd cd00000.remoteproc: pd-2 node found
+[15:42:14] UART: [15:42:13] [    1.909436] remoteproc remoteproc2: pd-2 is available
+[15:42:14] UART: [15:42:13] [    1.913453] qcom-q6-mpd cd00000.remoteproc: pd-3 node found
+[15:42:14] UART: [15:42:13] [    1.920070] remoteproc remoteproc3: pd-3 is available
+[15:42:15] UART: [15:42:14] [    2.772339] init: - watchdog -
+[15:42:19] UART: [15:42:18] Press the [f] key and hit [enter] to enter failsafe mode
+[15:42:23] UART: [15:42:23] [   11.301247] procd: - watchdog -
+[15:42:24] UART: [15:42:23] [   11.887223] procd: - watchdog -
+[15:42:25] UART: [15:42:24] [   12.570903] Loading modules backported from Linux version v7.2-0-g8d3ae59288f1
+[15:42:25] UART: [15:42:24] [   12.714193] ath11k c000000.wifi: ipq5018 hw1.0
+[15:42:25] UART: [15:42:24] [   12.714241] ath11k c000000.wifi: FW memory mode: 1
+[15:42:25] UART: [15:42:24] [   12.769421] remoteproc remoteproc1: powering up pd-1
+[15:42:25] UART: [15:42:24] [   12.769696] remoteproc remoteproc1: Booting fw image ath11k/IPQ5018/hw1.0/q6_fw.mdt, size 1820
+[15:42:25] UART: [15:42:24] [   12.773497] remoteproc remoteproc0: powering up cd00000.remoteproc
+[15:42:25] UART: [15:42:24] [   12.782067] remoteproc remoteproc0: Booting fw image ath11k/IPQ5018/hw1.0/q6_fw.mdt, size 1820
+[15:42:25] UART: [15:42:24] [   12.805786] qcom-q6-mpd cd00000.remoteproc: Direct firmware load for ath11k/QCN6122/hw1.0/m3_fw.mdt failed with error -2
+[15:42:25] UART: [15:42:24] [   12.805845] qcom-q6-mpd cd00000.remoteproc: Falling back to sysfs fallback for: ath11k/QCN6122/hw1.0/m3_fw.mdt
+[15:42:25] UART: [15:42:24] [   12.956307] remoteproc remoteproc0: remote processor cd00000.remoteproc is now up
+[15:42:25] UART: [15:42:24] [   12.974832] remoteproc remoteproc1: remote processor pd-1 is now up
+[15:42:25] UART: [15:42:24] [   13.010324] ath11k c000000.wifi: chip_id 0x0 chip_family 0x4 board_id 0xff soc_id 0xffffffff
+[15:42:25] UART: [15:42:24] [   13.010400] ath11k c000000.wifi: fw_version 0x270206d0 fw_build_timestamp 2022-08-04 13:28 fw_build_id WLAN.HK.2.7.0.1-01744-QCAHKSWPL_SILICONZ-1
+[15:42:34] UART: [15:42:34] [   21.786770] br-lan: failed to start userspace STP (1024)
+[15:42:57] STRAZNIK: router zajal .53 (DNS)! przenosze na .120
+[15:43:28] STRAZNIK: router zajal .53 (DNS)! przenosze na .120
+[15:43:54] UART: [15:43:53]  === WARNING! =====================================
+[15:43:59] STRAZNIK: router zajal .53 (DNS)! przenosze na .120
+[15:47:28] ROUTER NIE ODPOWIADA na .120 (od ~9 s)
+[15:51:06] UART: [15:51:06]                         [  534.766236] remoteproc remoteproc0: stopped remote processor cd00000.remoteproc
+[15:51:06] UART: [15:51:06] [  534.766291] remoteproc remoteproc1: stopped remote processor pd-1
+[15:51:08] UART: [15:51:08] U-Boot 2016.01 (Sep 20 2024 - 11:15:06 +0800)
+[15:53:23] UART: [15:53:23] U-Boot 2016.01 (Sep 20 2024 - 11:15:06 +0800)
+[15:56:08] UART: [15:56:08] Starting kernel ...
+[15:56:08] UART: [15:56:08] [    0.000000] Linux version 6.18.66 (builder@buildhost) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 15.3.0 toolchain-97227fbed8) 15.3.0, GNU ld (GNU Binutils) 2.46.1) #0 SMP Thu Dec  3 20:52:17 2026
+[15:56:08] UART: [15:56:08] [    0.000000] OF: reserved mem: 0x000000004b000000..0x000000004dffffff (49152 KiB) nomap non-reusable wcss@4b000000
+[15:56:09] UART: [15:56:08] [    0.000000] psci: [Firmware Bug]: failed to set PC mode: -1
+[15:56:10] UART: [15:56:10] [    1.437581] remoteproc remoteproc0: releasing cd00000.remoteproc
+[15:56:10] UART: [15:56:10] [    1.806317] remoteproc remoteproc0: cd00000.remoteproc is available
+[15:56:10] UART: [15:56:10] [    1.813739] qcom-q6-mpd cd00000.remoteproc: pd-1 node found
+[15:56:10] UART: [15:56:10] [    1.821317] remoteproc remoteproc1: pd-1 is available
+[15:56:10] UART: [15:56:10] [    1.825438] qcom-q6-mpd cd00000.remoteproc: pd-2 node found
+[15:56:10] UART: [15:56:10] [    1.831938] remoteproc remoteproc2: pd-2 is available
+[15:56:10] UART: [15:56:10] [    1.836033] qcom-q6-mpd cd00000.remoteproc: pd-3 node found
+[15:56:10] UART: [15:56:10] [    1.842512] remoteproc remoteproc3: pd-3 is available
+[15:56:10] UART: [15:56:10] [    2.401885] init: - watchdog -
+[15:56:15] UART: [15:56:15] Press the [f] key and hit [enter] to enter failsafe mode
+[15:56:20] UART: [15:56:20] [   11.516187] procd: - watchdog -
+[15:56:20] UART: [15:56:20] [   12.103411] procd: - watchdog -
+[15:56:21] UART: [15:56:21] [   12.778376] Loading modules backported from Linux version v7.2-0-g8d3ae59288f1
+[15:56:21] UART: [15:56:21] [   12.944120] ath11k c000000.wifi: ipq5018 hw1.0
+[15:56:21] UART: [15:56:21] [   12.944185] ath11k c000000.wifi: FW memory mode: 1
+[15:56:21] UART: [15:56:21] [   13.006278] remoteproc remoteproc1: powering up pd-1
+[15:56:21] UART: [15:56:21] [   13.006629] remoteproc remoteproc1: Booting fw image ath11k/IPQ5018/hw1.0/q6_fw.mdt, size 1820
+[15:56:21] UART: [15:56:21] [   13.010365] remoteproc remoteproc0: powering up cd00000.remoteproc
+[15:56:21] UART: [15:56:21] [   13.018932] remoteproc remoteproc0: Booting fw image ath11k/IPQ5018/hw1.0/q6_fw.mdt, size 1820
+[15:56:21] UART: [15:56:21] [   13.048719] qcom-q6-mpd cd00000.remoteproc: Direct firmware load for ath11k/QCN6122/hw1.0/m3_fw.mdt failed with error -2
+[15:56:21] UART: [15:56:21] [   13.048783] qcom-q6-mpd cd00000.remoteproc: Falling back to sysfs fallback for: ath11k/QCN6122/hw1.0/m3_fw.mdt
+[15:56:21] UART: [15:56:21] [   13.196910] remoteproc remoteproc0: remote processor cd00000.remoteproc is now up
+[15:56:21] UART: [15:56:21] [   13.213906] remoteproc remoteproc1: remote processor pd-1 is now up
+[15:56:21] UART: [15:56:21] [   13.249643] ath11k c000000.wifi: chip_id 0x0 chip_family 0x4 board_id 0xff soc_id 0xffffffff
+[15:56:21] UART: [15:56:21] [   13.249722] ath11k c000000.wifi: fw_version 0x270206d0 fw_build_timestamp 2022-08-04 13:28 fw_build_id WLAN.HK.2.7.0.1-01744-QCAHKSWPL_SILICONZ-1
+[15:56:27] UART: [15:56:27] [   18.907136] br-lan: failed to start userspace STP (1024)
+[15:56:33] ROUTER WROCIL na .120 (uptime 24 s) po ~414 s
+[15:56:33] LOG: Thu Jan  1 00:00:25 1970 kern.info kernel: [   25.311509] ath11k c000000.wifi phy0-ap0: entered allmulticast mode
+[15:56:33] LOG: Thu Jan  1 00:00:25 1970 kern.info kernel: [   25.317524] ath11k c000000.wifi phy0-ap0: entered promiscuous mode
+[15:56:33] UART: [15:56:33] [   25.311509] ath11k c000000.wifi phy0-ap0: entered allmulticast mode
+[15:56:33] UART: [15:56:33] [   25.317524] ath11k c000000.wifi phy0-ap0: entered promiscuous mode
+[15:56:36] LOG: Tue Dec  8 14:56:36 2026 daemon.notice hostapd: phy0-ap0: AP-ENABLED
+[15:56:56] UART: [15:56:56] U-Boot 2016.01 (Sep 20 2024 - 11:15:06 +0800)
+[15:56:56] ROUTER NIE ODPOWIADA na .120 (od ~9 s)
+[15:57:03] UART: [15:57:03] Starting kernel ...
+[15:57:04] UART: [15:57:04] [    0.000000] Linux version 6.18.64 (builder@buildvm) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 15.3.0 toolchain-97227fbed8) 15.3.0, GNU ld (GNU Binutils) 2.46.1) #0 SMP Thu Dec  3 20:10:38 2026
+[15:57:04] UART: [15:57:04] [    0.000000] OF: reserved mem: 0x000000004b000000..0x000000004dffffff (49152 KiB) nomap non-reusable wcss@4b000000
+[15:57:04] UART: [15:57:04] [    0.000000] psci: [Firmware Bug]: failed to set PC mode: -1
+[15:57:05] UART: [15:57:05] [    1.518161] remoteproc remoteproc0: releasing cd00000.remoteproc
+[15:57:05] UART: [15:57:05] [    1.877656] remoteproc remoteproc0: cd00000.remoteproc is available
+[15:57:05] UART: [15:57:05] [    1.885413] qcom-q6-mpd cd00000.remoteproc: pd-1 node found
+[15:57:05] UART: [15:57:05] [    1.892767] remoteproc remoteproc1: pd-1 is available
+[15:57:05] UART: [15:57:05] [    1.896987] qcom-q6-mpd cd00000.remoteproc: pd-2 node found
+[15:57:05] UART: [15:57:05] [    1.903413] remoteproc remoteproc2: pd-2 is available
+[15:57:05] UART: [15:57:05] [    1.907602] qcom-q6-mpd cd00000.remoteproc: pd-3 node found
+[15:57:05] UART: [15:57:05] [    1.914280] remoteproc remoteproc3: pd-3 is available
+[15:57:06] UART: [15:57:06] [    2.792103] init: - watchdog -
+[15:57:10] UART: [15:57:10] Press the [f] key and hit [enter] to enter failsafe mode
+[15:57:14] UART: [15:57:14] [   11.260936] procd: - watchdog -
+[15:57:15] UART: [15:57:15] [   11.847969] procd: - watchdog -
+[15:57:16] UART: [15:57:16] [   12.520150] Loading modules backported from Linux version v7.2-0-g8d3ae59288f1
+[15:57:16] UART: [15:57:16] [   12.653995] ath11k c000000.wifi: ipq5018 hw1.0
+[15:57:16] UART: [15:57:16] [   12.654070] ath11k c000000.wifi: FW memory mode: 1
+[15:57:16] UART: [15:57:16] [   12.736553] remoteproc remoteproc1: powering up pd-1
+[15:57:16] UART: [15:57:16] [   12.737829] remoteproc remoteproc1: Booting fw image ath11k/IPQ5018/hw1.0/q6_fw.mdt, size 1820
+[15:57:16] UART: [15:57:16] [   12.740625] remoteproc remoteproc0: powering up cd00000.remoteproc
+[15:57:16] UART: [15:57:16] [   12.749175] remoteproc remoteproc0: Booting fw image ath11k/IPQ5018/hw1.0/q6_fw.mdt, size 1820
+[15:57:16] UART: [15:57:16] [   12.773527] qcom-q6-mpd cd00000.remoteproc: Direct firmware load for ath11k/QCN6122/hw1.0/m3_fw.mdt failed with error -2
+[15:57:16] UART: [15:57:16] [   12.773588] qcom-q6-mpd cd00000.remoteproc: Falling back to sysfs fallback for: ath11k/QCN6122/hw1.0/m3_fw.mdt
+[15:57:16] UART: [15:57:16] [   12.923527] remoteproc remoteproc0: remote processor cd00000.remoteproc is now up
+[15:57:16] UART: [15:57:16] [   12.941978] remoteproc remoteproc1: remote processor pd-1 is now up
+[15:57:16] UART: [15:57:16] [   12.977734] ath11k c000000.wifi: chip_id 0x0 chip_family 0x4 board_id 0xff soc_id 0xffffffff
+[15:57:16] UART: [15:57:16] [   12.977812] ath11k c000000.wifi: fw_version 0x270206d0 fw_build_timestamp 2022-08-04 13:28 fw_build_id WLAN.HK.2.7.0.1-01744-QCAHKSWPL_SILICONZ-1
+[15:57:25] UART: [15:57:25] [   21.630337] br-lan: failed to start userspace STP (1024)
+[15:57:31] STRAZNIK: router zajal .53 (DNS)! przenosze na .120
+[15:57:31] UART: [15:57:31]  === WARNING! =====================================
+[15:57:37] STRAZNIK: komenda wyslana przez UART
+[15:58:00] ROUTER WROCIL na .120 (uptime 56 s) po ~36 s
+[16:00:22] STAN: up=199s mem=56640kB load=0.04 sta=0 klienci=0
+[23:56:33] IPERF: Accepted connection from 192.168.4.2, port 55352
+[23:57:02] IPERF: [  5]   0.00-30.01  sec   107 MBytes  30.0 Mbits/sec                  receiver
+[23:57:12] IPERF: Accepted connection from 192.168.4.2, port 37300
+[23:57:42] IPERF: [  5]   0.00-30.01  sec   118 MBytes  33.0 Mbits/sec   94            sender
+[00:06:57] IPERF: Accepted connection from 192.168.1.105, port 51148
+[00:07:06] IPERF: [  5]   0.00-10.03  sec   204 MBytes   171 Mbits/sec                  receiver
+[00:07:07] IPERF: Accepted connection from 192.168.1.105, port 51150
+[00:07:16] IPERF: [  5]   0.00-10.02  sec   191 MBytes   160 Mbits/sec   75            sender
+[00:07:17] IPERF: Accepted connection from 192.168.1.105, port 60480
+[00:07:27] IPERF: [  5]   0.00-10.29  sec  60.1 MBytes  49.0 Mbits/sec                  receiver
+[00:07:27] IPERF: [  8]   0.00-10.29  sec  22.9 MBytes  18.6 Mbits/sec                  receiver
+[00:07:27] IPERF: [ 10]   0.00-10.29  sec  64.8 MBytes  52.8 Mbits/sec                  receiver
+[00:07:27] IPERF: [ 12]   0.00-10.29  sec  35.4 MBytes  28.8 Mbits/sec                  receiver
+[00:07:27] IPERF: [SUM]   0.00-10.29  sec   183 MBytes   149 Mbits/sec                  receiver
+[00:08:07] IPERF: Accepted connection from 192.168.1.105, port 61693
+[00:08:16] IPERF: [  5]   0.00-10.02  sec  43.8 MBytes  36.6 Mbits/sec  214            sender
+[00:08:16] IPERF: [  8]   0.00-10.02  sec  40.1 MBytes  33.6 Mbits/sec  273            sender
+[00:08:16] IPERF: [ 10]   0.00-10.02  sec  53.6 MBytes  44.9 Mbits/sec  212            sender
+[00:08:16] IPERF: [ 12]   0.00-10.02  sec  85.2 MBytes  71.4 Mbits/sec  195            sender
+[00:08:16] IPERF: [SUM]   0.00-10.02  sec   223 MBytes   187 Mbits/sec  894             sender
+[00:11:08] IPERF: Accepted connection from 192.168.1.105, port 65506
+[00:11:17] IPERF: [  5]   0.00-10.09  sec   367 MBytes   305 Mbits/sec                  receiver
+[00:11:18] IPERF: Accepted connection from 192.168.1.105, port 65508
+[00:11:28] IPERF: [  5]   0.00-10.03  sec   273 MBytes   229 Mbits/sec  210            sender
+[00:11:29] IPERF: Accepted connection from 192.168.1.105, port 65510
+[00:11:38] IPERF: [  5]   0.00-10.07  sec   103 MBytes  85.8 Mbits/sec                  receiver
+[00:11:38] IPERF: [  8]   0.00-10.07  sec  69.1 MBytes  57.6 Mbits/sec                  receiver
+[00:11:38] IPERF: [ 10]   0.00-10.07  sec  79.5 MBytes  66.2 Mbits/sec                  receiver
+[00:11:38] IPERF: [ 12]   0.00-10.07  sec  80.2 MBytes  66.8 Mbits/sec                  receiver
+[00:11:38] IPERF: [SUM]   0.00-10.07  sec   332 MBytes   276 Mbits/sec                  receiver
+[00:11:49] IPERF: Accepted connection from 192.168.1.105, port 65515
+[00:11:58] IPERF: [  5]   0.00-10.00  sec   121 MBytes   101 Mbits/sec  339            sender
+[00:11:58] IPERF: [  8]   0.00-10.00  sec  50.9 MBytes  42.7 Mbits/sec  300            sender
+[00:11:58] IPERF: [ 10]   0.00-10.00  sec   123 MBytes   103 Mbits/sec  319            sender
+[00:11:58] IPERF: [ 12]   0.00-10.00  sec  45.5 MBytes  38.2 Mbits/sec  389            sender
+[00:11:58] IPERF: [SUM]   0.00-10.00  sec   340 MBytes   285 Mbits/sec  1347             sender
+[00:17:43] IPERF: Accepted connection from 192.168.1.105, port 58687
+[00:17:52] IPERF: [  5]   0.00-10.07  sec   234 MBytes   195 Mbits/sec                  receiver
+[00:17:53] IPERF: Accepted connection from 192.168.1.105, port 58690
+[00:18:02] IPERF: [  5]   0.00-10.01  sec   266 MBytes   223 Mbits/sec  263            sender
+[00:18:04] IPERF: Accepted connection from 192.168.1.105, port 58692
+[00:18:13] IPERF: [  5]   0.00-10.13  sec   133 MBytes   110 Mbits/sec                  receiver
+[00:18:13] IPERF: [  8]   0.00-10.13  sec  97.9 MBytes  81.0 Mbits/sec                  receiver
+[00:18:13] IPERF: [ 10]   0.00-10.13  sec  70.5 MBytes  58.4 Mbits/sec                  receiver
+[00:18:13] IPERF: [ 12]   0.00-10.13  sec  20.2 MBytes  16.8 Mbits/sec                  receiver
+[00:18:13] IPERF: [SUM]   0.00-10.13  sec   322 MBytes   267 Mbits/sec                  receiver
+[00:18:17] IPERF: Accepted connection from 192.168.1.105, port 58697
+[00:18:26] IPERF: [  5]   0.00-10.01  sec  55.0 MBytes  46.1 Mbits/sec  449            sender
+[00:18:26] IPERF: [  8]   0.00-10.01  sec  92.1 MBytes  77.2 Mbits/sec  272            sender
+[00:18:26] IPERF: [ 10]   0.00-10.01  sec   135 MBytes   113 Mbits/sec  450            sender
+[00:18:26] IPERF: [ 12]   0.00-10.01  sec  64.6 MBytes  54.2 Mbits/sec  399            sender
+[00:18:26] IPERF: [SUM]   0.00-10.01  sec   347 MBytes   291 Mbits/sec  1570             sender
+[00:21:17] IPERF: Accepted connection from 192.168.1.105, port 54672
+[00:21:26] IPERF: [  5]   0.00-10.07  sec   380 MBytes   317 Mbits/sec                  receiver
+[00:21:27] IPERF: Accepted connection from 192.168.1.105, port 54674
+[00:21:36] IPERF: [  5]   0.00-10.02  sec   282 MBytes   236 Mbits/sec  438            sender
+[00:21:37] IPERF: Accepted connection from 192.168.1.105, port 54676
+[00:21:46] IPERF: [  5]   0.00-10.11  sec   105 MBytes  86.8 Mbits/sec                  receiver
+[00:21:46] IPERF: [  8]   0.00-10.11  sec   112 MBytes  93.2 Mbits/sec                  receiver
+[00:21:46] IPERF: [ 10]   0.00-10.11  sec  64.9 MBytes  53.8 Mbits/sec                  receiver
+[00:21:46] IPERF: [ 12]   0.00-10.11  sec   113 MBytes  93.4 Mbits/sec                  receiver
+[00:21:46] IPERF: [SUM]   0.00-10.11  sec   394 MBytes   327 Mbits/sec                  receiver
+[00:21:50] IPERF: Accepted connection from 192.168.1.105, port 54681
+[00:21:59] IPERF: [  5]   0.00-10.01  sec   103 MBytes  86.4 Mbits/sec  476            sender
+[00:21:59] IPERF: [  8]   0.00-10.01  sec   113 MBytes  94.7 Mbits/sec  282            sender
+[00:21:59] IPERF: [ 10]   0.00-10.01  sec  77.0 MBytes  64.6 Mbits/sec  329            sender
+[00:21:59] IPERF: [ 12]   0.00-10.01  sec  71.9 MBytes  60.3 Mbits/sec  369            sender
+[00:21:59] IPERF: [SUM]   0.00-10.01  sec   365 MBytes   306 Mbits/sec  1456             sender
+[00:44:21] IPERF: Accepted connection from 192.168.1.105, port 65314
+[00:44:50] IPERF: [  5]   0.00-30.02  sec  1.07 GBytes   307 Mbits/sec                  receiver
+[00:44:55] IPERF: Accepted connection from 192.168.1.105, port 49695
+[00:45:24] IPERF: [  5]   0.00-30.01  sec   852 MBytes   238 Mbits/sec  921            sender

@@ -1,0 +1,10 @@
+#!/bin/sh
+# nssmax: irqbalance instead of the built-in packet steering (owner, 2026-12-06).
+# A/B at runtime: `service irqbalance stop` + packet steering in LuCI
+# (Network -> Interfaces -> Global network options).
+uci set irqbalance.irqbalance.enabled='1'
+uci commit irqbalance
+uci set network.globals.packet_steering='0'
+uci commit network
+echo nssmax > /etc/mr80x-variant
+exit 0

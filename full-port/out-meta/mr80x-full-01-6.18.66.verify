@@ -1,0 +1,39 @@
+drzewo: b5931dd (mr80x-full), kernel: linux-6.18.66
+itb: 14966704 B sha256 e9417882401b52db1750d1f0c87a29f8aee2fd2b6754485bb24dbc301dcc07b0
+ecc: nand-ecc-strength = <0x04>
+boot-args: boot-args = <0x02 0x04 0x02 0x1b 0x00 0x00>
+remoteproc@cd00000: "okay";
+wifi@c000000: "okay";
+wifi@b00a040: "okay";
+calibration-variant MERCUSYS-MR80X-V2: 2 (oczekiwane 2)
+nss: 2 węzłów qcom,nss; region:  reg = <0x00 0x40000000 0x00 0x800000>;
+qcn6122 regiony: 2 (oczekiwane 2)
+baner: Linux version 6.18.66 (builder@buildhost) (aarch64-openwrt-linux-musl-
+jest: /lib/firmware/ath11k/IPQ5018/hw1.0/board-2.bin
+jest: /lib/firmware/ath11k/QCN6122/hw1.0/board-2.bin
+jest: /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.mdt
+jest: /lib/firmware/ath11k/QCN6122/hw1.0/m3_fw.mdt
+jest: /etc/init.d/nss
+jest: /usr/sbin/nss-dwmac-up
+jest: /usr/sbin/dnsmasq
+jest: /sbin/fw4
+jest: /usr/sbin/odhcpd
+jest: /usr/sbin/uhttpd
+jest: /usr/sbin/px5g
+jest: /usr/bin/apk
+jest: /www/luci-static/resources/view/package-manager.js
+jest: /usr/bin/iperf3
+jest: /etc/uci-defaults/90-mr80x-full
+IPQ5018 board-2: variant=MERCUSYS-MR80X-V2 
+QCN6122 board-2: variant=MERCUSYS-MR80X-V2 
+nss fw: qca-nss0-retail-12.2.bin
+nss fw: qca-nss0-retail-12.5.bin
+nss fw: qca-nss0-retail.bin
+moduł: ecm
+moduł: qca-nss-drv
+moduł: ath11k_ahb
+rootfs: 36628 KiB
+== trunk-2g5
+trunk: 2500base-x 2, speed 2500 2 (oczekiwane >= 2 / 2)
+== pause
+pause: 2 (oczekiwane 2)

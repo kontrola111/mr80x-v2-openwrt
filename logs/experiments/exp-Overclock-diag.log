@@ -1,0 +1,351 @@
+Updating feed 'packages' from 'https://git.openwrt.org/feed/packages.git' ...
+Z https://git.openwrt.org/feed/packages
+   ec6a771..368503d  master     -> origin/master
+Aktualizowanie ec6a771..368503d
+Fast-forward
+ .github/workflows/multi-arch-test-build.yml        |   1 +
+ admin/memtest86plus/Makefile                       |   4 +-
+ devel/m4/Makefile                                  |   2 +-
+ .../020-gnulib-fix-c23-nodiscard-placement.patch   | 236 +++++++++++++++++++++
+ kernel/ovpn-dco/Makefile                           |   4 +-
+ lang/python/django/Makefile                        |   4 +-
+ multimedia/minisatip/Makefile                      |   7 +-
+ ...les-destroy-use-no-arguments-for-ca-close.patch |  28 +++
+ .../020-match-ca-close-callback-prototypes.patch   |  54 +++++
+ net/adblock/Makefile                               |   2 +-
+ net/adblock/files/adblock.init                     |  78 ++++---
+ net/banip/Makefile                                 |   2 +-
+ net/banip/files/banip-functions.sh                 |  10 +-
+ net/banip/files/banip.init                         |  36 ++--
+ net/beanstalkd/Makefile                            |   2 +-
+ .../904-fix-sigterm-handler-signature.patch        |  40 ++++
+ net/frr/Makefile                                   |   2 +-
+ net/frr/files/daemons                              |   2 +
+ net/gatling/Makefile                               |   9 +-
+ .../patches/010-allow-extra-build-flags.patch      |  20 ++
+ .../patches/010-decrease_optimisation.patch        |  25 ---
+ net/gatling/test-version.sh                        |   7 +
+ net/haproxy/Makefile                               |   4 +-
+ net/httptunnel/Makefile                            |   2 +-
+ .../010-fix-bundled-getopt-prototypes.patch        |  55 +++++
+ .../020-fix-disabled-logging-prototypes.patch      |  23 ++
+ net/mac-telnet/Makefile                            |   2 +-
+ .../patches/010-use-c23-function-prototypes.patch  |  93 ++++++++
+ net/mac-telnet/test-version.sh                     |  30 +++
+ net/netbird/Makefile                               |   4 +-
+ net/netdiscover/Makefile                           |   2 +-
+ net/netdiscover/patches/020-prototype-usage.patch  |  21 ++
+ net/netsniff-ng/Makefile                           |   6 +-
+ .../0001-configure-script-honors-C-LD-FLAGS.patch  |  14 +-
+ ...4-mausezahn-fixed-compilation-with-gcc-15.patch |  30 +++
+ ...usezahn-use-getopt_long-instead-of-getopt.patch |  57 -----
+ net/openfortivpn/Makefile                          |   6 +-
+ net/openvpn/Makefile                               |   4 +-
+ ...100-mbedtls-disable-runtime-version-check.patch |   2 +-
+ net/shunt/Makefile                                 |   2 +-
+ net/shunt/README.md                                |   1 +
+ net/shunt/files/shunt.init                         |  28 ++-
+ net/shunt/files/shunt.uc                           |  24 ++-
+ net/tailscale/Makefile                             |   4 +-
+ net/tayga/Makefile                                 |  10 +-
+ net/tor/Makefile                                   |   4 +-
+ net/travelmate/Makefile                            |   2 +-
+ net/travelmate/files/25-travelmate.hotplug         |   4 +-
+ net/travelmate/files/travelmate.init               |  31 ++-
+ net/udpspeeder/Makefile                            |   8 +-
+ net/udpspeeder/files/udpspeeder-config             |   6 +-
+ .../patches/010-build-with-toolchain-flags.patch   |  35 ---
+ net/unbound/Makefile                               |   2 +-
+ net/unbound/files/odhcpd.uc                        |   4 +-
+ net/uspot/Makefile                                 |   6 +-
+ net/vsftpd/Makefile                                |   2 +-
+ .../patches/011-declare-setup-bio-callbacks.patch  |  27 +++
+ sound/mpg123/Makefile                              |   4 +-
+ utils/open-plc-utils/Makefile                      |  14 +-
+ utils/open-plc-utils/test-version.sh               |  11 +
+ utils/xz/Makefile                                  |   6 +-
+ 61 files changed, 879 insertions(+), 286 deletions(-)
+ create mode 100644 devel/m4/patches/020-gnulib-fix-c23-nodiscard-placement.patch
+ create mode 100644 multimedia/minisatip/patches/010-tables-destroy-use-no-arguments-for-ca-close.patch
+ create mode 100644 multimedia/minisatip/patches/020-match-ca-close-callback-prototypes.patch
+ create mode 100644 net/beanstalkd/patches/904-fix-sigterm-handler-signature.patch
+ create mode 100644 net/gatling/patches/010-allow-extra-build-flags.patch
+ delete mode 100644 net/gatling/patches/010-decrease_optimisation.patch
+ create mode 100644 net/gatling/test-version.sh
+ create mode 100644 net/httptunnel/patches/010-fix-bundled-getopt-prototypes.patch
+ create mode 100644 net/httptunnel/patches/020-fix-disabled-logging-prototypes.patch
+ create mode 100644 net/mac-telnet/patches/010-use-c23-function-prototypes.patch
+ create mode 100644 net/mac-telnet/test-version.sh
+ create mode 100644 net/netdiscover/patches/020-prototype-usage.patch
+ create mode 100644 net/netsniff-ng/patches/0004-mausezahn-fixed-compilation-with-gcc-15.patch
+ delete mode 100644 net/netsniff-ng/patches/0004-mausezahn-use-getopt_long-instead-of-getopt.patch
+ delete mode 100644 net/udpspeeder/patches/010-build-with-toolchain-flags.patch
+ create mode 100644 net/vsftpd/patches/011-declare-setup-bio-callbacks.patch
+ create mode 100644 utils/open-plc-utils/test-version.sh
+Updating feed 'luci' from 'https://git.openwrt.org/project/luci.git' ...
+Z https://git.openwrt.org/project/luci
+   7786994..79920cc  master     -> origin/master
+Aktualizowanie 7786994..79920cc
+Fast-forward
+ applications/luci-app-acl/po/he/acl.po             |   15 +-
+ applications/luci-app-acme/po/he/acme.po           |   11 +-
+ .../luci-app-adblock-fast/po/he/adblock-fast.po    |   11 +-
+ applications/luci-app-adblock/po/he/adblock.po     |   15 +-
+ applications/luci-app-adblock/po/ko/adblock.po     |    7 +-
+ .../po/he/advanced-reboot.po                       |    9 +-
+ .../po/he/attendedsysupgrade.po                    |  211 +-
+ applications/luci-app-banip/po/he/banip.po         |   15 +-
+ applications/luci-app-banip/po/ko/banip.po         |    7 +-
+ .../resources/view/cloudflared/tunnels.js          |   31 +-
+ .../luci-app-cloudflared/po/he/cloudflared.po      |   22 +-
+ applications/luci-app-commands/po/he/commands.po   |   11 +-
+ .../luci-app-coovachilli/po/he/coovachilli.po      |   27 +-
+ applications/luci-app-dawn/po/ko/dawn.po           |    6 +-
+ applications/luci-app-ddns/po/he/ddns.po           |   43 +-
+ applications/luci-app-ddns/po/ko/ddns.po           |    6 +-
+ applications/luci-app-dockerman/po/he/dockerman.po |   13 +-
+ applications/luci-app-dockerman/po/ko/dockerman.po |  205 +-
+ applications/luci-app-email/po/ko/email.po         |   80 +-
+ applications/luci-app-eoip/po/he/eoip.po           |   12 +-
+ applications/luci-app-example/po/he/example.po     |   14 +-
+ applications/luci-app-firewall/po/he/firewall.po   |  594 +-
+ applications/luci-app-frpc/po/he/frpc.po           |    9 +-
+ applications/luci-app-frps/po/he/frps.po           |   10 +-
+ applications/luci-app-fwknopd/po/he/fwknopd.po     |    9 +-
+ .../luci-app-irqbalance/po/he/irqbalance.po        |   16 +-
+ .../luci-app-irqbalance/po/ko/irqbalance.po        |    4 +-
+ .../luci-app-keepalived/po/he/keepalived.po        |   49 +-
+ .../luci-app-librespeed/po/pl/librespeed.po        |  738 +++
+ applications/luci-app-libreswan/po/ko/libreswan.po |    9 +-
+ .../luci-app-libreswan/po/zh_Hant/libreswan.po     |    9 +-
+ applications/luci-app-lxc/po/he/lxc.po             |   11 +-
+ applications/luci-app-minidlna/po/he/minidlna.po   |   21 +-
+ applications/luci-app-mosquitto/po/he/mosquitto.po |   12 +-
+ applications/luci-app-mwan3/po/he/mwan3.po         |    9 +-
+ applications/luci-app-natmap/po/he/natmap.po       |   22 +-
+ applications/luci-app-nextdns/po/he/nextdns.po     |    9 +-
+ applications/luci-app-nut/po/ko/nut.po             |   12 +-
+ applications/luci-app-olsr/po/he/olsr.po           |   51 +-
+ applications/luci-app-omcproxy/po/he/omcproxy.po   |    9 +-
+ applications/luci-app-openlist/po/he/openlist.po   |   18 +-
+ applications/luci-app-openwisp/po/he/openwisp.po   |   17 +-
+ applications/luci-app-p910nd/po/he/p910nd.po       |   11 +-
+ .../po/he/package-manager.po                       |  113 +-
+ applications/luci-app-pbr/po/he/pbr.po             |   11 +-
+ applications/luci-app-pbr/po/ko/pbr.po             |    6 +-
+ .../luci-app-qos-legacy/po/he/qos-legacy.po        |   13 +-
+ applications/luci-app-qosify/po/ko/qosify.po       |    5 +-
+ applications/luci-app-radicale3/po/he/radicale3.po |   32 +-
+ applications/luci-app-samba4/po/he/samba4.po       |   13 +-
+ applications/luci-app-smartdns/po/he/smartdns.po   |   23 +-
+ applications/luci-app-snmpd/po/he/snmpd.po         |   34 +-
+ applications/luci-app-sqm/po/he/sqm.po             |  133 +-
+ applications/luci-app-sshtunnel/po/he/sshtunnel.po |   25 +-
+ .../luci-app-statistics/po/he/statistics.po        |  877 +--
+ .../po/ko/strongswan-swanctl.po                    |    6 +-
+ .../po/zh_Hant/strongswan-swanctl.po               |    9 +-
+ applications/luci-app-tinyproxy/po/he/tinyproxy.po |   17 +-
+ .../luci-app-travelmate/po/he/travelmate.po        |   13 +-
+ applications/luci-app-udpxy/po/ko/udpxy.po         |    8 +-
+ applications/luci-app-unbound/po/he/unbound.po     |    9 +-
+ applications/luci-app-upnp/po/he/upnp.po           |  106 +-
+ applications/luci-app-ustreamer/po/he/ustreamer.po |    9 +-
+ applications/luci-app-v2raya/po/he/v2raya.po       |   26 +-
+ applications/luci-app-watchcat/po/he/watchcat.po   |   15 +-
+ applications/luci-app-weechat/po/pl/weechat.po     |  717 +++
+ .../luci-app-wifihistory/po/ko/wifihistory.po      |    7 +-
+ applications/luci-app-wol/po/he/wol.po             |   17 +-
+ applications/luci-app-xfrpc/po/he/xfrpc.po         |   24 +-
+ applications/luci-app-xinetd/po/he/xinetd.po       |   19 +-
+ libs/rpcd-mod-luci/Makefile                        |    2 +-
+ libs/rpcd-mod-luci/src/luci.c                      |   61 +-
+ .../htdocs/luci-static/resources/tools/widgets.js  |   43 +-
+ modules/luci-base/po/es/base.po                    |   12 +-
+ modules/luci-base/po/he/base.po                    | 6155 +++++++++++---------
+ modules/luci-base/po/ko/base.po                    |  106 +-
+ modules/luci-base/po/zh_Hant/base.po               |   16 +-
+ modules/luci-base/ucode/dispatcher.uc              |    4 +-
+ modules/luci-lua-runtime/luasrc/sys.lua            |    8 +-
+ .../resources/view/dashboard/include/20_lan.js     |    4 +-
+ modules/luci-mod-dashboard/po/he/dashboard.po      |   90 +-
+ .../usr/share/ucode/luci/dashboard/temperature.uc  |   45 +-
+ modules/luci-mod-dsl/po/he/dsl.po                  |   18 +-
+ .../luci-static/resources/view/network/dhcp.js     |  239 +-
+ .../resources/view/network/interfaces.js           |   19 +-
+ .../resources/view/status/include/40_dhcp.js       |   39 +-
+ 86 files changed, 7077 insertions(+), 4491 deletions(-)
+ create mode 100644 applications/luci-app-librespeed/po/pl/librespeed.po
+ create mode 100644 applications/luci-app-weechat/po/pl/weechat.po
+Updating feed 'routing' from 'https://git.openwrt.org/feed/routing.git' ...
+Już aktualne.
+Updating feed 'telephony' from 'https://git.openwrt.org/feed/telephony.git' ...
+Już aktualne.
+Updating feed 'video' from 'https://github.com/openwrt/video.git' ...
+Już aktualne.
+Create index file './feeds/packages.index' 
+[MCollecting package info: feeds/packages/admin/memtest86plus[MCollecting package info: feeds/packages/devel/m4[MCollecting package info: feeds/packages/kernel/ovpn-dco[MCollecting package info: feeds/packages/lang/python/django[MCollecting package info: feeds/packages/multimedia/minisatip[MCollecting package info: feeds/packages/net/adblock[MCollecting package info: feeds/packages/net/banip[MCollecting package info: feeds/packages/net/beanstalkd[MCollecting package info: feeds/packages/net/frr[MCollecting package info: feeds/packages/net/gatling[MCollecting package info: feeds/packages/net/haproxy[MCollecting package info: feeds/packages/net/httptunnel[MCollecting package info: feeds/packages/net/mac-telnet[MCollecting package info: feeds/packages/net/netbird[MCollecting package info: feeds/packages/net/netdiscover[MCollecting package info: feeds/packages/net/netsniff-ng[MCollecting package info: feeds/packages/net/openfortivpn[MCollecting package info: feeds/packages/net/openvpn[MCollecting package info: feeds/packages/net/shunt[MCollecting package info: feeds/packages/net/tailscale[MCollecting package info: feeds/packages/net/tayga[MCollecting package info: feeds/packages/net/tor[MCollecting package info: feeds/packages/net/travelmate[MCollecting package info: feeds/packages/net/udpspeeder[MCollecting package info: feeds/packages/net/unbound[MCollecting package info: feeds/packages/net/uspot[MCollecting package info: feeds/packages/net/vsftpd[MCollecting package info: feeds/packages/sound/mpg123[MCollecting package info: feeds/packages/utils/open-plc-utils[MCollecting package info: feeds/packages/utils/xz[MCollecting package info: merging...[MCollecting package info: done
+Create index file './feeds/luci.index' 
+[MCollecting package info: feeds/luci/libs/rpcd-mod-luci[MCollecting package info: merging...[MCollecting package info: done
+Create index file './feeds/routing.index' 
+Create index file './feeds/telephony.index' 
+Create index file './feeds/video.index' 
+
+Installing all packages from feed packages.
+Installing all packages from feed luci.
+Installing all packages from feed routing.
+Installing all packages from feed telephony.
+Installing all packages from feed video.
+tmp/.config-package.in:157960:error: recursive dependency detected!
+tmp/.config-package.in:157960:	symbol PACKAGE_qt6base-plugin-platforms-eglfs depends on BUILD_qt6base-gui_DRM
+feeds/video/frameworks/qt6/qt6base/Config_qt6base-gui.in:1:	symbol BUILD_qt6base-gui_DRM depends on PACKAGE_qt6base-gui
+tmp/.config-package.in:157834:	symbol PACKAGE_qt6base-gui is selected by PACKAGE_qt6base-opengl
+tmp/.config-package.in:157863:	symbol PACKAGE_qt6base-opengl is selected by PACKAGE_qt6base-plugin-platforms-eglfs
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+feeds/video/frameworks/qt5/qt5base/Config.in:18:error: recursive dependency detected!
+feeds/video/frameworks/qt5/qt5base/Config.in:18:	choice <choice> contains symbol PACKAGE_qt5base-gui
+tmp/.config-package.in:157246:	symbol PACKAGE_qt5base-gui depends on BUILD_qt5base-gui_OPENGL_OPENGLES2
+feeds/video/frameworks/qt5/qt5base/Config.in:23:	symbol BUILD_qt5base-gui_OPENGL_OPENGLES2 is part of choice <choice>
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+#
+# configuration written to .config
+#
+make[2]: Entering directory '/home/claude/openwrt-exp-upstream/scripts/config'
+make[2]: 'conf' is up to date.
+make[2]: Leaving directory '/home/claude/openwrt-exp-upstream/scripts/config'
+make[4]: Entering directory '/home/claude/openwrt-exp-upstream/target/linux'
+make[5]: Entering directory '/home/claude/openwrt-exp-upstream/target/linux/qualcommax'
+make[6]: Entering directory '/home/claude/openwrt-exp-upstream/target/linux/qualcommax/image'
+make[6]: Leaving directory '/home/claude/openwrt-exp-upstream/target/linux/qualcommax/image'
+make[5]: Leaving directory '/home/claude/openwrt-exp-upstream/target/linux/qualcommax'
+make[4]: Leaving directory '/home/claude/openwrt-exp-upstream/target/linux'
+time: target/linux/prereq#0.21#0.15#0.34
+ make[1] target/linux/clean
+ make[2] -C target/linux clean
+make[2]: Entering directory '/home/claude/openwrt-exp-upstream/scripts/config'
+make[2]: 'conf' is up to date.
+make[2]: Leaving directory '/home/claude/openwrt-exp-upstream/scripts/config'
+make[4]: Entering directory '/home/claude/openwrt-exp-upstream/target/linux'
+make[5]: Entering directory '/home/claude/openwrt-exp-upstream/target/linux/qualcommax'
+make[6]: Entering directory '/home/claude/openwrt-exp-upstream/target/linux/qualcommax/image'
+make[6]: Leaving directory '/home/claude/openwrt-exp-upstream/target/linux/qualcommax/image'
+make[5]: Leaving directory '/home/claude/openwrt-exp-upstream/target/linux/qualcommax'
+make[4]: Leaving directory '/home/claude/openwrt-exp-upstream/target/linux'
+time: target/linux/prereq#0.26#0.10#0.33
+ make[1] world
+ make[2] package/cleanup
+ make[2] target/compile
+ make[3] -C target/linux compile
+ make[2] buildinfo
+ make[2] package/compile
+ make[3] diffconfig buildversion feedsversion
+ make[3] -C package/utils/lua host-compile
+ make[3] -C package/libs/ncurses host-compile
+ make[3] -C package/system/fwtool host-compile
+ make[3] -C package/libs/libjson-c host-compile
+ make[3] -C package/system/usign host-compile
+ make[3] -C feeds/luci/modules/luci-base host-compile
+ make[3] -C feeds/luci/contrib/package/csstidy host-compile
+ make[3] -C package/system/apk host-compile
+ make[3] -C package/libs/libubox host-compile
+ make[3] -C package/utils/ucode host-compile
+ make[3] -C package/system/ucert host-compile
+ make[3] -C package/kernel/gpio-button-hotplug compile
+ make[3] -C package/libs/toolchain compile
+ make[3] -C package/libs/libnl-tiny compile
+ make[3] -C package/libs/libjson-c compile
+ make[3] -C package/utils/lua compile
+ make[3] -C package/libs/libffi compile
+ make[3] -C package/libs/libmd compile
+ make[3] -C package/firmware/linux-firmware compile
+ make[3] -C package/libs/zlib compile
+ make[3] -C package/libs/libsepol compile
+ make[3] -C package/libs/musl-fts compile
+ make[3] -C package/system/fwtool compile
+ make[3] -C package/system/openwrt-keyring compile
+ make[3] -C package/utils/bzip2 compile
+ make[3] -C package/libs/argp-standalone compile
+ make[3] -C package/libs/libtraceevent compile
+ make[3] -C package/libs/jansson compile
+ make[3] -C package/libs/libmnl compile
+ make[3] -C feeds/luci/libs/luci-lib-uqr compile
+ make[3] -C feeds/luci/protocols/luci-proto-ppp compile
+ make[3] -C package/libs/mbedtls compile
+ make[3] -C feeds/luci/protocols/luci-proto-ipv6 compile
+ make[3] -C package/firmware/wireless-regdb compile
+ make[3] -C package/network/utils/iw compile
+ make[3] -C package/network/services/dropbear compile
+ make[3] -C package/libs/libpcap compile
+ make[3] -C package/network/utils/resolveip compile
+ make[3] -C package/libs/openssl compile
+ make[3] -C package/system/ca-certificates compile
+ make[3] -C package/libs/libubox compile
+ make[3] -C package/libs/pcre2 compile
+ make[3] -C package/libs/ncurses compile
+ make[3] -C package/devel/binutils compile
+ make[3] -C package/libs/libnftnl compile
+ make[3] -C package/utils/px5g-mbedtls compile
+ make[4] scripts/config/conf
+ make[3] -C package/libs/libselinux compile
+ make[3] -C package/utils/util-linux compile
+ make[3] -C package/system/ubus compile
+ make[3] -C package/system/uci compile
+ make[3] -C package/utils/jsonfilter compile
+ make[3] -C package/system/usign compile
+ make[3] -C package/libs/ustream-ssl compile
+ make[3] -C package/system/mtd compile
+ make[3] -C package/system/urngd compile
+ make[3] -C package/utils/busybox compile
+ make[3] -C package/utils/ucode compile
+ make[3] -C package/network/services/odhcpd compile
+ make[3] -C package/network/utils/iwinfo compile
+ make[3] -C feeds/packages/net/cgi-io compile
+ make[3] -C package/network/ipv6/odhcp6c compile
+ make[3] -C package/network/services/dnsmasq compile
+ make[3] -C package/network/services/ustp compile
+ make[3] -C package/utils/mtd-utils compile
+ make[3] -C package/utils/e2fsprogs compile
+ make[3] -C package/libs/udebug compile
+ make[3] -C feeds/luci/contrib/package/lucihttp compile
+ make[3] -C package/system/rpcd compile
+ make[3] -C feeds/luci/contrib/package/ucode-mod-html compile
+ make[3] -C package/network/services/uhttpd compile
+ make[3] -C package/libs/uclient compile
+ make[3] -C package/network/config/netifd compile
+ make[3] -C package/system/ubox compile
+ make[3] -C package/network/services/hostapd compile
+ make[3] -C package/system/apk compile
+ make[3] -C feeds/luci/libs/rpcd-mod-luci compile
+ make[3] -C feeds/luci/libs/rpcd-mod-rrdns compile
+ make[3] -C package/network/config/wifi-scripts compile
+ make[3] -C package/system/procd compile
+ make[3] -C package/system/urandom-seed compile
+ make[3] -C package/system/hardware-support compile
+ make[3] -C package/kernel/linux compile
+ make[3] -C feeds/luci/modules/luci-base compile
+ make[3] -C package/libs/elfutils compile
+ make[3] -C feeds/luci/applications/luci-app-package-manager compile
+ make[3] -C feeds/luci/modules/luci-mod-network compile
+ make[3] -C feeds/luci/modules/luci-mod-status compile
+ make[3] -C feeds/luci/modules/luci-mod-system compile
+ make[3] -C feeds/luci/themes/luci-theme-bootstrap compile
+ make[3] -C feeds/luci/modules/luci-mod-admin-full compile
+ make[3] -C package/system/fstools compile
+ make[3] -C package/network/utils/nftables compile
+ make[3] -C package/kernel/mac80211 compile
+ make[3] -C package/network/services/ppp compile
+ make[3] -C package/network/config/firewall4 compile
+ make[3] -C package/boot/uboot-tools compile
+ make[3] -C feeds/luci/applications/luci-app-firewall compile
+ make[3] -C package/base-files compile
+ make[3] -C feeds/luci/collections/luci-light compile
+ make[3] -C feeds/luci/collections/luci compile
+ make[3] -C feeds/luci/collections/luci-ssl compile
+ make[3] -C package/devel/perf compile
+ make[2] package/install
+ make[2] target/install
+ make[3] -C target/linux install
+ make[2] package/index json_overview_image_info checksum

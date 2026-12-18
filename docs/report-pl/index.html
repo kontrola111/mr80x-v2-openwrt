@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MR80X v2: raport 9 grudnia</title>
+<meta name="claude:search" content="Raport z projektu OpenWrt dla routera Mercusys MR80X v2 jako punktu dostępowego 2.4 GHz. Zawiera wykresy przepustowości Wi-Fi, pamięci RAM i podkręcania procesora, schematy toru pakietu i zasilania płytki, listę nowych obrazów do testu i wyniki researchu. Wygląda jak plakat laboratoryjny: granatowy pas tytułowy, białe panele, wykresy obok siebie.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&family=Red+Hat+Mono&display=swap" rel="stylesheet">
+<style>/* VOICE: rzeczowy raport z laboratorium, bez ozdobników.
+   IDEA: plakat laboratoryjny: pas tytułowy z wnioskiem, pod nim panele z wykresami jak small multiples.
+   PICTURE: liczby kluczowe w pasie i wykresy pomiarów; schematy SVG toru pakietu i zasilania.
+   COLOUR and TYPE: granat oxford #0b1f4b, białe panele, magenta #e0115f tylko dla wyniku; Red Hat Display + Text.
+   LAYOUT: pas, rząd linków do sekcji, sekcje do 1240 px, tabele przewijane na telefonie. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f8,#070f26);--panel:light-dark(#ffffff,#0d1a3a);--ink:light-dark(#111827,#e8ecf5);--ink2:light-dark(#4b5563,#a9b4cc);--line:light-dark(#dde1ea,#22305a);--band:#0b1f4b;--acc:light-dark(#c40d52,#ff4f8b);--code:light-dark(#eef1f6,#111f45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);border-top:1px solid var(--line)}
+.top{background:var(--band);color:#fff;padding:clamp(32px,5vw,72px) max(5vw,16px) clamp(24px,3vw,40px)}
+h1,h2,h3,h4{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;text-wrap:balance}
+.top h1{font-size:clamp(30px,4.2vw,50px);margin:0 0 14px;max-width:22ch}
+.lead{color:#c9d3ea;max-width:70ch;margin:0 0 28px;font-size:17px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;background:#1c3470;border-radius:6px;overflow:hidden}
+.kpi div{background:#10275c;padding:16px 18px}
+.kpi b{display:block;font:700 clamp(24px,3vw,34px)/1.1 "Red Hat Display",sans-serif;color:#fff;white-space:nowrap}
+.kpi div:last-child b{color:#ff4f8b}
+.kpi span{color:#c9d3ea;font-size:14px}
+.links{position:static;background:var(--panel);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.links .wrap{display:flex;gap:4px;flex-wrap:nowrap;overflow-x:auto}
+.links a{flex:none;padding:12px 12px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.links a:hover,.links a:focus-visible{color:var(--acc);outline:none;text-decoration:underline}
+@media(min-width:900px){.links{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+.md h2{font-size:clamp(26px,3vw,34px);margin:0 0 12px}
+.md h3{font-size:22px;margin:32px 0 8px}.md h4{font-size:18px;margin:24px 0 6px}
+.md p,.md li{max-width:75ch}
+.md a{color:var(--acc)}
+.wykres{position:relative;height:340px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;margin:12px 0 6px}
+.wykres canvas{width:100%!important;height:100%!important}
+.podpis{color:var(--ink2);font-size:14px;max-width:85ch;margin-bottom:18px}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--ink2)}
+td.n{text-align:right;white-space:nowrap}
+.md-typeset__scrollwrap,.scroll{overflow-x:auto}
+pre{overflow-x:auto;background:var(--code);padding:12px;border-radius:6px;font:13px/1.5 "Red Hat Mono",monospace}
+code{font-family:"Red Hat Mono",monospace;font-size:.9em;overflow-wrap:anywhere}
+code.sha{white-space:nowrap}
+.admonition{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--band);border-radius:6px;padding:4px 16px;margin:16px 0}
+.admonition.success{border-left-color:#009E73}.admonition.warning,.admonition.danger{border-left-color:var(--acc)}
+.admonition-title{font-weight:600}
+svg{max-width:100%;height:auto}
+details{margin-top:16px}summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 0}
+footer{color:var(--ink2);font-size:14px}
+:root{--md-default-fg-color:var(--ink);--md-default-fg-color--light:var(--ink2);--md-default-fg-color--lighter:light-dark(#9aa3b2,#6b7794);--md-default-fg-color--lightest:var(--line);--md-default-bg-color:var(--panel);--md-accent-fg-color:var(--acc);--md-code-bg-color:var(--code)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink2)}.stack td:empty{display:none}.wykres{height:280px}}
+.rysunek{margin:1em 0 1.6em;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px}
+.rysunek svg{width:100%;height:auto;min-width:640px;font-family:"Red Hat Text",system-ui,sans-serif}
+.rysunek svg .ramka{fill:var(--code);stroke:var(--md-default-fg-color--lighter);stroke-width:1.2}
+.rysunek svg .ramka-akcent{fill:var(--code);stroke:var(--acc);stroke-width:2}
+.rysunek svg .tytul{fill:var(--ink);font-size:14px;font-weight:600}
+.rysunek svg .txt{fill:var(--ink);font-size:12px}
+.rysunek svg .mut{fill:var(--ink2);font-size:11px}
+.rysunek svg .lin{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.rysunek svg .lin-wifi{stroke:light-dark(#0072B2,#56B4E9);stroke-width:2;stroke-dasharray:6 4;fill:none}
+.rysunek svg .lin-uart{stroke:#E69F00;stroke-width:2;stroke-dasharray:2 4;fill:none}
+.rysunek svg .lin-przyp{stroke:var(--ink2);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.rysunek svg .wol{fill:var(--line);stroke:var(--panel);stroke-width:2}
+.rysunek svg .zaj{fill:light-dark(#0072B2,#56B4E9);stroke:var(--panel);stroke-width:2}
+.rysunek svg .uwaga{fill:light-dark(#B5470B,#F07B3F);font-size:12px;font-weight:600}
+.galeria{display:none}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<header class="top"><div class="wrap">
+<h1>Martwy trunk ma znaną przyczynę, a 5 z 5 nowych obrazów czeka na test</h1>
+<p class="lead">MR80X v2 jako dumb AP 2.4 GHz, stan na 9 grudnia 2026. Router jest rozkręcony, więc dziś nic nie było testowane na sprzęcie: wszystkie liczby poniżej pochodzą z wcześniejszych pomiarów.</p>
+<div class="kpi">
+<div><b>309</b><span>Mbit/s, najlepszy TCP przez Wi-Fi (HE40, kanał 11)</span></div>
+<div><b>1512</b><span>MHz, ostatni stabilny takt (+50.5% CoreMark)</span></div>
+<div><b>~30 min</b><span>do zera wolnego RAM bez poprawki page_frag</span></div>
+<div><b>18/51 → 0/32</b><span>martwych trunków u autora PR #26597</span></div>
+</div></div></header>
+<nav class="scroll links"><div class="wrap"><a href="#obrazy">Obrazy</a><a href="#wifi">Wi-Fi</a><a href="#ram">RAM</a><a href="#oc">Podkręcanie</a><a href="#zwisy">Zwisy</a><a href="#router">Router od środka</a><a href="#plytka">Płytka i zasilanie</a><a href="#research">Research</a></div></nav>
+<section class="band" id="obrazy"><div class="wrap md">
+<h2>Nowe obrazy (dzisiejsza kolejka)</h2>
+<p>Zbudowane i sprawdzone skryptem (DTS, łatki, pakiety), ale <b>nie uruchamiane na routerze</b>. Najważniejszy do testu jest pagefrag2 (poprawka wycieku).</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Nr</th><th>Plik</th><th>Klocki</th><th>Rozmiar</th><th>sha256 (początek)</th><th>Stan</th></tr></thead><tbody><tr><td>10</td><td><code>mr80x-v2-2g-dumbap-best-q627m-6.18.66-initramfs.itb</code></td><td>pause oc cpool512 narzedzia q6-27m</td><td class="n">14.19 MB</td><td><code class="sha">7e24ebaa2c1b8365…</code></td><td>zbudowany, nietestowany</td></tr><tr><td>12</td><td><code>mr80x-v2-2g-dumbap-best-slim-6.18.66-initramfs.itb</code></td><td>q6-48m pause oc cpool512 narzedzia slim</td><td class="n">10.90 MB</td><td><code class="sha">d0e896c711907881…</code></td><td>zbudowany, nietestowany</td></tr><tr><td>11</td><td><code>mr80x-v2-2g-dumbap-best-napi-6.18.66-initramfs.itb</code></td><td>q6-48m pause oc cpool512 narzedzia napi</td><td class="n">14.19 MB</td><td><code class="sha">897cc0669c415001…</code></td><td>zbudowany, nietestowany</td></tr><tr><td>9</td><td><code>mr80x-v2-2g-dumbap-best-pagefrag2-6.18.66-initramfs.itb</code></td><td>q6-48m pause oc cpool512 narzedzia ath11k-pagefrag</td><td class="n">14.19 MB</td><td><code class="sha">7d05e1260900e866…</code></td><td>zbudowany, nietestowany</td></tr><tr><td>13</td><td><code>mr80x-v2-2g-dumbap-best-oc2g-6.18.66-initramfs.itb</code></td><td>q6-48m pause oc oc-1608-1704 oc-1800-1992 cpool512 narzedzia</td><td class="n">14.18 MB</td><td><code class="sha">a8596f05876a1554…</code></td><td>zbudowany, nietestowany</td></tr></tbody></table></div>
+<details><summary>Komendy pobrania i startu (PowerShell, potem U-Boot)</summary><pre><code>curl.exe -o "C:\tftp\mr80x-v2-2g-dumbap-best-q627m-6.18.66-initramfs.itb" http://192.168.1.44:8080/f/dumbap/out/mr80x-v2-2g-dumbap-best-q627m-6.18.66-initramfs.itb
+setenv ipaddr 192.168.1.111; setenv serverip 192.168.1.100; tftpboot 0x44000000 mr80x-v2-2g-dumbap-best-q627m-6.18.66-initramfs.itb; bootm 0x44000000</code></pre><pre><code>curl.exe -o "C:\tftp\mr80x-v2-2g-dumbap-best-slim-6.18.66-initramfs.itb" http://192.168.1.44:8080/f/dumbap/out/mr80x-v2-2g-dumbap-best-slim-6.18.66-initramfs.itb
+setenv ipaddr 192.168.1.111; setenv serverip 192.168.1.100; tftpboot 0x44000000 mr80x-v2-2g-dumbap-best-slim-6.18.66-initramfs.itb; bootm 0x44000000</code></pre><pre><code>curl.exe -o "C:\tftp\mr80x-v2-2g-dumbap-best-napi-6.18.66-initramfs.itb" http://192.168.1.44:8080/f/dumbap/out/mr80x-v2-2g-dumbap-best-napi-6.18.66-initramfs.itb
+setenv ipaddr 192.168.1.111; setenv serverip 192.168.1.100; tftpboot 0x44000000 mr80x-v2-2g-dumbap-best-napi-6.18.66-initramfs.itb; bootm 0x44000000</code></pre><pre><code>curl.exe -o "C:\tftp\mr80x-v2-2g-dumbap-best-pagefrag2-6.18.66-initramfs.itb" http://192.168.1.44:8080/f/dumbap/out/mr80x-v2-2g-dumbap-best-pagefrag2-6.18.66-initramfs.itb
+setenv ipaddr 192.168.1.111; setenv serverip 192.168.1.100; tftpboot 0x44000000 mr80x-v2-2g-dumbap-best-pagefrag2-6.18.66-initramfs.itb; bootm 0x44000000</code></pre><pre><code>curl.exe -o "C:\tftp\mr80x-v2-2g-dumbap-best-oc2g-6.18.66-initramfs.itb" http://192.168.1.44:8080/f/dumbap/out/mr80x-v2-2g-dumbap-best-oc2g-6.18.66-initramfs.itb
+setenv ipaddr 192.168.1.111; setenv serverip 192.168.1.100; tftpboot 0x44000000 mr80x-v2-2g-dumbap-best-oc2g-6.18.66-initramfs.itb; bootm 0x44000000</code></pre></details>
+</div></section>
+<section class="band" id="wifi"><div class="wrap md"><h2 id="wi-fi-przepustowosc-i-procesor">Wi-Fi: przepustowość i procesor</h2>
+<p>PC z Wi-Fi 6 (2x2) przy routerze, serwer iperf3 na VM .44 po kablu. "PC → VM" = PC wysyła przez Wi-Fi (router odbiera z radia), "VM → PC" = router nadaje do PC. 10 s na test, TCP. Telefon (HE20, 1 strumień) dał tylko 30/32 Mbit/s, bo łączył się w trybie HT MCS7.</p>
+<h3 id="przepustowosc-he20-i-he40-kanay-11-i-1">Przepustowość: HE20 i HE40, kanały 11 i 1</h3>
+<div class="wykres"><canvas></canvas><script type="application/json" data-wykres>{"type": "bar", "data": {"labels": ["PC → VM 1 strumień", "VM → PC 1 strumień", "PC → VM 4 strumienie", "VM → PC 4 strumienie"], "datasets": [{"label": "HE20, kanał 11", "data": [171, 160, 155, 187]}, {"label": "HE40, kanał 11", "data": [309, 229, 280, 285]}, {"label": "HE40, kanał 1", "data": [198, 223, 273, 291]}]}, "options": {"scales": {"y": {"beginAtZero": true, "title": {"display": true, "text": "Mbit/s (TCP)"}}}}}</script></div>
+<div class="podpis">Limit łącza (PHY) przy HE20 to 286.7 Mbit/s, przy HE40 573.5 Mbit/s. HE40 daje +60..80%. Kanał 1 HE40: przez 7 s ok. 250, potem spadek do ok. 70 (zakłócenie).</div>
+
+<h3 id="ile-z-acza-wykorzystujemy">Ile z łącza wykorzystujemy</h3>
+<div class="wykres"><canvas></canvas><script type="application/json" data-wykres>{"type": "bar", "data": {"labels": ["PC → VM 1 strumień", "VM → PC 1 strumień", "PC → VM 4 strumienie", "VM → PC 4 strumienie"], "datasets": [{"label": "HE20 kanał 11 (z 286.7)", "data": [60, 56, 54, 65]}, {"label": "HE40 kanał 11 (z 573.5)", "data": [54, 40, 49, 50], "kolor": 1}]}, "options": {"scales": {"y": {"beginAtZero": true, "max": 100, "title": {"display": true, "text": "% fizycznej prędkości łącza"}}}}}</script></div>
+<div class="podpis">Ok. 40-65% PHY. Resztę zjada eter: sąsiad ISP-4347 na kanale 8 (-24 dBm) nachodzi na nasz HE40.</div>
+
+<h3 id="procesor-przy-he40-kana-11-frame_mode-2">Procesor przy HE40, kanał 11 (frame_mode 2)</h3>
+<div class="wykres"><canvas></canvas><script type="application/json" data-wykres>{"type": "bar", "data": {"labels": ["PC → VM 1 strumień", "VM → PC 1 strumień", "PC → VM 4 strumienie", "VM → PC 4 strumienie"], "datasets": [{"label": "CPU0 (IRQ ath11k: odbiór z Wi-Fi)", "data": [62, 24, 60, 31]}, {"label": "CPU1 (IRQ eth1: nadawanie do Wi-Fi)", "data": [37, 37, 31, 54]}]}, "options": {"scales": {"y": {"beginAtZero": true, "max": 100, "title": {"display": true, "text": "% zajętości rdzenia (średnia)"}}}}}</script></div>
+<div class="podpis">Żaden rdzeń nie dochodzi do 100%: to nie procesor ogranicza Wi-Fi. Odbiór obciąża CPU0, nadawanie CPU1.</div>
+
+<h3 id="frame_mode-2-kontra-1-koszt-cpu-na-mbits">frame_mode 2 kontra 1 (koszt CPU na Mbit/s)</h3>
+<div class="wykres"><canvas></canvas><script type="application/json" data-wykres>{"type": "bar", "data": {"labels": ["PC → VM 1 strumień", "VM → PC 1 strumień", "PC → VM 4 strumienie", "VM → PC 4 strumienie"], "datasets": [{"label": "frame_mode 2 (ethernet, firmware robi nagłówki)", "data": [0.32, 0.27, 0.33, 0.3]}, {"label": "frame_mode 1 (native wifi)", "data": [0.33, 0.28, 0.32, 0.3]}]}, "options": {"scales": {"y": {"beginAtZero": true, "title": {"display": true, "text": "% CPU (suma rdzeni) na 1 Mbit/s"}}}}}</script></div>
+<div class="podpis">Różnice w granicach szumu: frame_mode 2 działa z ruchem, ale nie oszczędza procesora. Przepustowość fm2/fm1: 309/320, 229/236, 280/333, 285/306 Mbit/s.</div>
+
+<h3 id="cpu-w-czasie-caej-serii-co-2-s">CPU w czasie całej serii (co 2 s)</h3>
+<div class="wykres wysoki"><canvas></canvas><script type="application/json" data-wykres>{"type": "line", "data": {"labels": ["00:06:32", "00:06:34", "00:06:36", "00:06:38", "00:06:40", "00:06:42", "00:06:44", "00:06:46", "00:06:48", "00:06:50", "00:06:52", "00:06:54", "00:06:56", "00:06:58", "00:07:01", "00:07:03", "00:07:05", "00:07:07", "00:07:09", "00:07:11", "00:07:13", "00:07:15", "00:07:17", "00:07:19", "00:07:21", "00:07:23", "00:07:25", "00:07:27", "00:07:29", "00:07:31", "00:07:33", "00:07:35", "00:07:37", "00:07:39", "00:07:41", "00:07:43", "00:07:45", "00:07:47", "00:07:49", "00:07:51", "00:07:53", "00:07:55", "00:07:57", "00:07:59", "00:08:01", "00:08:03", "00:08:05", "00:08:07", "00:08:09", "00:08:11", "00:08:13", "00:08:15", "00:08:17", "00:08:19", "00:08:21", "00:08:23", "00:08:25", "00:08:27", "00:08:29", "00:08:31", "00:08:33", "00:08:35", "00:08:37", "00:08:39", "00:08:41", "00:08:43", "00:08:45", "00:08:47", "00:08:49", "00:08:51", "00:08:53", "00:08:55", "00:08:57", "00:08:59", "00:09:01", "00:09:03", "00:09:05", "00:09:07", "00:09:09", "00:09:11", "00:09:13", "00:09:15", "00:09:17", "00:09:19", "00:09:21", "00:09:23", "00:09:25", "00:09:27", "00:09:29", "00:09:31", "00:09:33", "00:09:35", "00:09:37", "00:09:39", "00:09:41", "00:09:43", "00:09:45", "00:09:47", "00:09:49", "00:09:51", "00:09:53", "00:09:55", "00:09:57", "00:09:59", "00:10:01", "00:10:03", "00:10:05", "00:10:07", "00:10:09", "00:10:11", "00:10:13", "00:10:16", "00:10:18", "00:10:20", "00:10:22", "00:10:24", "00:10:26", "00:10:28", "00:10:30", "00:10:32", "00:10:34", "00:10:36", "00:10:38", "00:10:40", "00:10:42", "00:10:44", "00:10:46", "00:10:48", "00:10:50", "00:10:52", "00:10:54", "00:10:56", "00:10:58", "00:11:00", "00:11:02", "00:11:04", "00:11:06", "00:11:08", "00:11:10", "00:11:12", "00:11:14", "00:11:16", "00:11:18", "00:11:20", "00:11:22", "00:11:24", "00:11:26", "00:11:28", "00:11:30", "00:11:32", "00:11:34", "00:11:36", "00:11:38", "00:11:40", "00:11:42", "00:11:44", "00:11:46", "00:11:48", "00:11:50", "00:11:52", "00:11:54", "00:11:56", "00:11:58", "00:12:00", "00:12:02", "00:12:04", "00:12:06", "00:12:08", "00:12:10", "00:12:12", "00:12:14", "00:12:16", "00:12:18", "00:12:20", "00:12:22", "00:12:24", "00:12:27", "00:12:29", "00:12:31", "00:12:33", "00:12:35", "00:12:37", "00:12:39", "00:12:41", "00:12:43", "00:12:45", "00:12:47", "00:12:49", "00:12:51", "00:12:53", "00:12:55", "00:12:57", "00:12:59", "00:13:01", "00:13:03", "00:13:05", "00:13:07", "00:13:09", "00:13:11", "00:13:13", "00:13:15", "00:13:17", "00:13:19", "00:13:21", "00:13:23", "00:13:25", "00:13:27", "00:13:29", "00:13:31", "00:13:33", "00:13:35", "00:13:37", "00:13:39", "00:13:41", "00:13:43", "00:13:45", "00:13:47", "00:13:49", "00:13:51", "00:13:53", "00:13:55", "00:13:57", "00:13:59", "00:14:01", "00:14:03", "00:14:05", "00:14:07", "00:14:09", "00:14:11", "00:14:13", "00:14:15", "00:14:17", "00:14:19", "00:14:21", "00:14:23", "00:14:25", "00:14:27", "00:14:29", "00:14:31", "00:14:33", "00:14:35", "00:14:37", "00:14:39", "00:14:41", "00:14:43", "00:14:45", "00:14:47", "00:14:49", "00:14:51", "00:14:53", "00:14:55", "00:14:57", "00:14:59", "00:15:01", "00:15:03", "00:15:05", "00:15:07", "00:15:09", "00:15:11", "00:15:13", "00:15:15", "00:15:17", "00:15:19", "00:15:21", "00:15:23", "00:15:25", "00:15:27", "00:15:29", "00:15:31", "00:15:33", "00:15:35", "00:15:37", "00:15:39", "00:15:41", "00:15:43", "00:15:45", "00:15:47", "00:15:49", "00:15:51", "00:15:53", "00:15:55", "00:15:57", "00:15:59", "00:16:01", "00:16:03", "00:16:05", "00:16:07", "00:16:10", "00:16:12", "00:16:14", "00:16:16", "00:16:18", "00:16:20", "00:16:22", "00:16:24", "00:16:26", "00:16:28", "00:16:30", "00:16:32", "00:16:34", "00:16:36", "00:16:38", "00:16:40", "00:16:42", "00:16:44", "00:16:46", "00:16:48", "00:16:50", "00:16:52", "00:16:54", "00:16:56", "00:16:58", "00:17:00", "00:17:02", "00:17:04", "00:17:06", "00:17:08", "00:17:10", "00:17:12", "00:17:14", "00:17:16", "00:17:18", "00:17:20", "00:17:22", "00:17:24", "00:17:26", "00:17:28", "00:17:30", "00:17:32", "00:17:34", "00:17:36", "00:17:38", "00:17:40", "00:17:42", "00:17:44", "00:17:46", "00:17:48", "00:17:50", "00:17:52", "00:17:54", "00:17:56", "00:17:58", "00:18:00", "00:18:02", "00:18:04", "00:18:06", "00:18:08", "00:18:10", "00:18:12", "00:18:14", "00:18:16", "00:18:18", "00:18:20", "00:18:22", "00:18:24", "00:18:26", "00:18:28", "00:18:30", "00:18:32", "00:18:34", "00:18:36", "00:18:38", "00:18:40", "00:18:42", "00:18:44", "00:18:46", "00:18:48", "00:18:50", "00:18:52", "00:18:54", "00:18:57", "00:18:59", "00:19:01", "00:19:03", "00:19:05", "00:19:07", "00:19:09", "00:19:11", "00:19:13", "00:19:15", "00:19:17", "00:19:19", "00:19:21", "00:19:23", "00:19:25", "00:19:27", "00:19:29", "00:19:31", "00:19:33", "00:19:35", "00:19:37", "00:19:39", "00:19:41", "00:19:43", "00:19:45", "00:19:47", "00:19:49", "00:19:51", "00:19:53", "00:19:55", "00:19:57", "00:19:59", "00:20:01", "00:20:03", "00:20:05", "00:20:07", "00:20:09", "00:20:11", "00:20:13", "00:20:15", "00:20:17", "00:20:19", "00:20:21", "00:20:23", "00:20:25", "00:20:27", "00:20:29", "00:20:31", "00:20:33", "00:20:35", "00:20:37", "00:20:39", "00:20:41", "00:20:43", "00:20:45", "00:20:47", "00:20:49", "00:20:51", "00:20:53", "00:20:55", "00:20:57", "00:20:59", "00:21:01", "00:21:03", "00:21:05", "00:21:07", "00:21:09", "00:21:11", "00:21:13", "00:21:15", "00:21:17", "00:21:19", "00:21:21", "00:21:23", "00:21:25", "00:21:27", "00:21:29", "00:21:31", "00:21:33", "00:21:35", "00:21:37", "00:21:39", "00:21:42", "00:21:44", "00:21:46", "00:21:48", "00:21:50", "00:21:52", "00:21:54", "00:21:56", "00:21:58", "00:22:00", "00:22:02", "00:22:04", "00:22:06", "00:22:08", "00:22:10", "00:22:12", "00:22:14", "00:22:16", "00:22:18", "00:22:20", "00:22:22", "00:22:24", "00:22:26", "00:22:28", "00:22:30", "00:22:32", "00:22:34", "00:22:36", "00:22:38", "00:22:40", "00:22:42", "00:22:44", "00:22:46", "00:22:48", "00:22:50", "00:22:52", "00:22:54", "00:22:56", "00:22:58", "00:23:00"], "datasets": [{"label": "CPU0", "data": [2, 0, 2, 2, 2, 2, 1, 1, 1, 2, 1, 1, 9, 42, 37, 30, 42, 38, 16, 17, 10, 15, 17, 34, 41, 31, 29, 31, 2, 1, 1, 1, 3, 4, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 7, 22, 22, 22, 20, 10, 1, 1, 1, 1, 1, 2, 0, 1, 1, 0, 2, 1, 2, 1, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1, 2, 1, 1, 1, 1, 2, 1, 1, 0, 2, 1, 2, 1, 46, 1, 2, 5, 1, 2, 1, 2, 1, 4, 1, 1, 2, 1, 2, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 0, 1, 2, 1, 1, 18, 64, 61, 61, 60, 47, 19, 15, 25, 27, 33, 67, 68, 55, 52, 42, 1, 2, 2, 1, 5, 27, 35, 32, 30, 21, 1, 2, 1, 1, 2, 1, 1, 1, 1, 3, 1, 1, 0, 3, 1, 2, 3, 1, 2, 1, 1, 1, 2, 2, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 2, 2, 1, 1, 1, 2, 2, 1, 2, 2, 3, 2, 2, 2, 2, 2, 3, 2, 1, 1, 1, 1, 2, 1, 0, 2, 2, 1, 2, 1, 2, 1, 1, 1, 2, 3, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 1, 1, 2, 0, 1, 4, 2, 0, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 2, 2, 1, 2, 3, 2, 2, 2, 1, 1, 1, 1, 1, 2, 1, 0, 1, 1, 1, 1, 1, 0, 2, 0, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 2, 2, 1, 1, 21, 27, 2, 0, 2, 3, 3, 1, 1, 2, 2, 1, 1, 1, 1, 2, 3, 46, 49, 53, 38, 11, 15, 22, 22, 18, 19, 43, 53, 53, 57, 57, 17, 4, 29, 31, 28, 30, 27, 3, 2, 2, 1, 2, 3, 1, 2, 2, 1, 2, 3, 5, 3, 3, 2, 3, 2, 5, 2, 2, 1, 1, 2, 2, 2, 3, 3, 3, 2, 2, 1, 2, 1, 2, 1, 1, 1, 1, 0, 1, 1, 2, 2, 3, 0, 2, 2, 2, 2, 15, 31, 1, 2, 4, 2, 1, 3, 8, 3, 2, 5, 2, 2, 1, 1, 3, 1, 4, 1, 2, 2, 1, 1, 2, 3, 3, 1, 1, 1, 0, 0, 2, 2, 53, 68, 68, 66, 65, 34, 28, 22, 20, 25, 58, 69, 68, 70, 69, 19, 8, 35, 26, 37, 34, 21, 1, 2, 1, 2, 2, 1, 1, 1, 2, 2, 1, 1, 0, 2, 2, 4, 43, 1, 2, 1, 2, 2, 3, 2, 1, 3, 3, 2, 3, 1]}, {"label": "CPU1", "data": [1, 1, 1, 1, 1, 4, 1, 0, 0, 1, 1, 1, 5, 18, 18, 15, 19, 16, 32, 22, 17, 22, 23, 18, 19, 15, 19, 16, 2, 1, 2, 0, 2, 2, 6, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 14, 35, 31, 31, 29, 21, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 6, 0, 1, 1, 2, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 43, 0, 1, 2, 1, 1, 1, 4, 1, 6, 1, 1, 1, 1, 1, 0, 1, 2, 2, 0, 0, 1, 1, 1, 0, 1, 1, 2, 1, 1, 7, 40, 38, 34, 35, 32, 40, 18, 39, 50, 38, 39, 36, 25, 23, 20, 1, 1, 1, 1, 6, 48, 55, 61, 53, 34, 0, 1, 0, 1, 1, 1, 1, 2, 1, 6, 1, 0, 1, 0, 0, 1, 6, 0, 1, 1, 1, 1, 2, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 1, 2, 1, 0, 2, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 2, 1, 1, 1, 2, 1, 1, 1, 1, 1, 0, 2, 0, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 2, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 2, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 2, 2, 0, 1, 2, 0, 1, 1, 1, 1, 1, 1, 0, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 1, 2, 1, 1, 1, 1, 0, 1, 24, 18, 2, 2, 2, 1, 1, 1, 2, 2, 3, 1, 1, 2, 2, 2, 1, 25, 27, 29, 19, 8, 29, 33, 38, 36, 42, 26, 24, 29, 34, 30, 11, 5, 58, 55, 49, 53, 41, 0, 2, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 3, 1, 1, 1, 0, 2, 1, 1, 1, 0, 1, 2, 0, 2, 0, 1, 1, 2, 2, 1, 0, 1, 1, 2, 0, 2, 1, 2, 1, 2, 1, 1, 1, 0, 0, 0, 1, 2, 24, 17, 1, 0, 1, 0, 1, 3, 13, 2, 2, 7, 1, 1, 1, 1, 1, 2, 4, 1, 1, 2, 2, 0, 1, 2, 2, 1, 0, 1, 1, 1, 1, 0, 29, 36, 37, 41, 36, 39, 43, 38, 43, 39, 39, 35, 36, 38, 38, 13, 14, 57, 61, 61, 61, 37, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 6, 36, 1, 0, 1, 1, 1, 1, 1, 1, 2, 1, 0, 4, 0]}]}, "options": {"scales": {"y": {"beginAtZero": true, "max": 100, "title": {"display": true, "text": "% zajętości"}}, "x": {"ticks": {"maxTicksLimit": 12}}}, "plugins": {"zdarzenia": {"lista": [{"x": "00:07:00", "tekst": "HE20"}, {"x": "00:10:30", "tekst": "HE40 k.11"}, {"x": "00:17:00", "tekst": "HE40 k.1"}, {"x": "00:21:00", "tekst": "frame_mode 1"}]}}}}</script></div>
+<div class="podpis">Log `mr80x-dumbap/logs/wifi12v-1209/cpu-pc.tsv`. Pionowe linie: przybliżony początek serii.</div>
+
+<h3 id="sasiedzi-skan-9-grudnia-0015">Sąsiedzi (skan 9 grudnia 00:15)</h3>
+<table>
+<thead>
+<tr>
+<th>Kanał</th>
+<th>Sieć</th>
+<th>Sygnał</th>
+<th>Uwagi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>ISP-4347_2.4G</td>
+<td><strong>-24 dBm</strong></td>
+<td>stoi tuż obok, 802.11n HT20, nachodzi na nasz HE40</td>
+</tr>
+<tr>
+<td>1</td>
+<td>neighbour-AP-9, neighbour-AP-3</td>
+<td>-54, -58</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>neighbour-AP-8, ZyXEL, ISP-3631, ISP-5999</td>
+<td>-77..-85</td>
+<td>słabe</td>
+</tr>
+<tr>
+<td>5</td>
+<td>T-Mobile</td>
+<td>-74</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Pomysł do sprawdzenia</p>
+<p>Kanał 13: HE20 na 13 (2462-2482 MHz) w ogóle nie nachodzi na ISP-4347 (2437-2457), a HE40 na 13 nachodzi mniej niż na 11.</p>
+</div></div></section><section class="band" id="ram"><div class="wrap md"><h2 id="ram-i-wyciek-pamieci">RAM i "wyciek" pamięci</h2>
+<p>Bezczynny AP z klientami tracił pamięć. Kluczowe: strony na listach per-CPU (<strong>pcp</strong>) nie są liczone w MemFree ani MemAvailable, więc patrzymy na sumę <strong>free + pcp</strong>. Przyczyna: bufory RX ath11k przypinają całe strony page_frag (szczegóły: <a href="http://192.168.1.44:8080/rysunki/router" target="_blank" rel="noopener">Router od środka</a>). Poprawka: klocek <code>ath11k-pagefrag</code> (obraz best-pagefrag2, czeka na test).</p>
+<h3 id="pamiec-w-czasie-9-grudnia-co-5-s">Pamięć w czasie (9 grudnia, co 5 s)</h3>
+<div class="wykres wysoki"><canvas></canvas><script type="application/json" data-wykres>{"type": "line", "data": {"labels": ["00:30:19", "00:30:24", "00:30:29", "00:30:34", "00:30:39", "00:30:44", "00:30:49", "00:30:55", "00:31:00", "00:31:05", "00:31:10", "00:31:15", "00:31:20", "00:31:25", "00:31:31", "00:31:36", "00:31:41", "00:31:46", "00:31:51", "00:31:56", "00:32:01", "00:32:06", "00:32:12", "00:32:17", "00:32:22", "00:32:27", "00:32:32", "00:32:37", "00:32:42", "00:32:47", "00:32:53", "00:32:58", "00:33:03", "00:33:08", "00:33:13", "00:33:18", "00:33:23", "00:33:28", "00:33:33", "00:33:38", "00:33:43", "00:33:48", "00:33:53", "00:33:58", "00:34:03", "00:34:08", "00:34:13", "00:34:18", "00:34:23", "00:34:28", "00:34:33", "00:34:38", "00:34:43", "00:34:49", "00:34:54", "00:34:59", "00:35:04", "00:35:09", "00:35:14", "00:35:19", "00:35:24", "00:35:29", "00:35:34", "00:35:39", "00:35:44", "00:35:49", "00:35:54", "00:35:59", "00:36:04", "00:36:09", "00:36:14", "00:36:19", "00:36:24", "00:36:29", "00:36:34", "00:36:39", "00:36:44", "00:36:49", "00:36:54", "00:36:59", "00:37:04", "00:37:09", "00:37:14", "00:37:19", "00:37:25", "00:37:30", "00:37:35", "00:37:40", "00:37:45", "00:37:50", "00:37:55", "00:38:00", "00:38:05", "00:38:10", "00:38:15", "00:38:20", "00:38:25", "00:38:30", "00:38:35", "00:38:40", "00:38:45", "00:38:50", "00:38:55", "00:39:00", "00:39:05", "00:39:10", "00:39:15", "00:39:20", "00:39:25", "00:39:30", "00:39:35", "00:39:40", "00:39:45", "00:39:50", "00:39:56", "00:40:01", "00:40:06", "00:40:11", "00:40:16", "00:40:21", "00:40:26", "00:40:31", "00:40:36", "00:40:41", "00:40:46", "00:40:51", "00:40:56", "00:41:02", "00:41:07", "00:41:12", "00:41:17", "00:41:22", "00:41:27", "00:41:32", "00:41:37", "00:41:42", "00:41:47", "00:41:52", "00:41:57", "00:42:02", "00:42:07", "00:42:12", "00:42:17", "00:42:23", "00:42:28", "00:42:33", "00:42:38", "00:42:43", "00:42:48", "00:42:53", "00:42:58", "00:43:03", "00:43:08", "00:43:13", "00:43:18", "00:43:23", "00:43:28", "00:43:33", "00:43:38", "00:43:43", "00:43:48", "00:43:53", "00:43:58", "00:44:03", "00:44:08", "00:44:13", "00:44:18", "00:44:24", "00:44:29", "00:44:34", "00:44:39", "00:44:44", "00:44:49", "00:44:54", "00:44:59", "00:45:04", "00:45:09", "00:45:14", "00:45:20", "00:45:25", "00:45:30", "00:45:35", "00:45:40", "00:45:45", "00:45:50", "00:45:55", "00:46:00", "00:46:05", "00:46:10", "00:46:15", "00:46:20", "00:46:25", "00:46:30", "00:46:35", "00:46:40", "00:46:45", "00:46:50", "00:46:55", "00:47:00", "00:47:05", "00:47:10", "00:47:15", "00:47:20", "00:47:25", "00:47:31", "00:47:36", "00:47:41", "00:47:46", "00:47:51", "00:47:56", "00:48:01", "00:48:06", "00:48:11", "00:48:16", "00:48:21", "00:48:26", "00:48:31", "00:48:36", "00:48:41", "00:48:46", "00:48:51", "00:48:56", "00:49:01", "00:49:06", "00:49:11", "00:49:16", "00:49:21", "00:49:26", "00:49:31", "00:49:36", "00:49:42", "00:49:47", "00:49:52", "00:49:57", "00:50:02", "00:50:07", "00:50:12", "00:50:17", "00:50:22", "00:50:27", "00:50:32", "00:50:37", "00:50:42", "00:50:47"], "datasets": [{"label": "free + pcp (MB)", "data": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 58.3, 58.3, 58.3, 58.3, 58.3, 58.4, 58.1, 57.1, 56.5, 56.4, 56.2, 56.3, 56.2, 56.2, 56.3, 56.1, 56.2, 55.8, 55.9, 55.7, 55.8, 55.7, 55.5, 55.4, 55.3, 55.3, 55.4, 55.1, 55.2, 55.3, 55.1, 55.4, 55.3, 55.3, 55.4, 55.5, 55.6, 55.6, 57.0, 57.5, 70.3, 71.9, 72.2, 71.3, 71.5, 72.3, 74.8, 73.6, 76.6, 73.5, 72.7, 75.5, 71.3, 73.4, 76.0, 76.5, 75.4, 74.5, 73.5, 72.7, 72.2, 71.7, 71.1, 70.6, 70.1, 69.8, 69.5, 69.1, 68.7, 68.3, 67.8, 67.0, 66.5, 65.9, 65.2, 64.5, 63.9, 63.1, 62.3, 61.7, 61.4, 61.0, 60.4, 59.7, 59.1, 58.5, 57.9, 57.3, 56.7, 56.1, 55.4, 54.8, 54.4, 53.8, 53.3, 52.4, 51.7, 51.1, 50.6, 49.9, 49.3, 48.5, 48.0, 47.4, 47.2, 46.7, 46.2, 45.7, 45.1, 44.4, 43.9, 43.3, 42.9, 42.3, 41.7, 41.0, 40.6], "kolor": 0}, {"label": "free (MB)", "data": [34.6, 34.3, 34.4, 34.4, 34.2, 34.0, 34.0, 34.0, 33.9, 33.9, 33.8, 33.7, 33.7, 33.9, 33.9, 33.8, 33.8, 33.8, 33.8, 33.8, 33.8, 33.9, 33.8, 33.7, 33.9, 33.9, 33.9, 33.9, 33.7, 33.9, 33.8, 33.6, 33.7, 33.7, 34.2, 34.4, 34.6, 34.6, 34.4, 34.9, 34.8, 34.7, 34.6, 34.6, 34.4, 34.0, 33.7, 33.3, 33.1, 31.9, 31.9, 32.0, 32.4, 32.3, 32.5, 32.6, 33.0, 32.7, 32.7, 33.1, 32.9, 32.9, 32.9, 32.8, 32.7, 32.5, 32.7, 33.2, 33.2, 32.9, 32.8, 33.1, 33.1, 33.0, 33.0, 32.9, 32.7, 32.6, 32.3, 32.3, 32.6, 32.5, 32.3, 32.7, 32.6, 33.0, 32.7, 32.7, 32.4, 33.1, 32.9, 37.7, 39.8, 40.1, 40.7, 40.8, 41.1, 40.4, 39.4, 39.1, 38.9, 38.4, 38.3, 38.2, 37.7, 39.0, 38.7, 38.7, 38.5, 38.3, 38.2, 38.9, 37.8, 36.7, 36.9, 36.9, 36.8, 36.7, 36.3, 36.6, 37.4, 37.9, 37.9, 37.7, 37.6, 37.5, 37.8, 39.0, 38.7, 38.9, 38.6, 38.9, 39.0, 39.2, 38.0, 37.6, 37.5, 37.4, 37.3, 37.3, 37.0, 37.2, 36.9, 36.6, 36.2, 36.7, 36.5, 36.9, 36.4, 36.3, 35.9, 36.3, 35.9, 36.4, 35.9, 36.5, 36.2, 35.9, 35.8, 36.2, 36.6, 36.4, 36.4, 36.6, 36.6, 37.7, 39.1, 53.2, 53.0, 53.8, 54.0, 53.0, 55.0, 56.7, 56.5, 58.3, 54.8, 53.1, 56.0, 51.4, 54.1, 56.1, 57.8, 57.1, 55.8, 55.0, 54.5, 53.8, 53.0, 52.2, 51.2, 50.7, 50.5, 50.3, 49.5, 49.6, 49.1, 48.5, 47.3, 47.0, 46.0, 45.6, 44.8, 44.4, 43.7, 43.0, 42.2, 42.1, 41.2, 41.0, 40.6, 39.8, 38.9, 38.3, 38.0, 37.2, 36.8, 36.3, 35.6, 35.1, 34.3, 33.8, 32.6, 32.6, 31.5, 31.0, 30.3, 29.7, 29.0, 28.8, 27.9, 28.1, 27.4, 27.1, 26.0, 26.1, 24.9, 24.5, 23.6, 23.9, 22.6, 22.8, 22.1, 21.6], "kolor": 1}, {"label": "pcp (MB)", "data": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 19.4, 19.6, 19.4, 19.7, 19.4, 19.4, 18.9, 19.1, 18.8, 18.9, 18.8, 19.1, 19.0, 19.1, 19.1, 19.2, 19.5, 19.6, 19.2, 19.2, 18.9, 19.3, 19.2, 19.5, 19.0, 19.5, 19.0, 19.3, 18.8, 19.1, 19.2, 19.6, 19.1, 18.7, 19.0, 19.1, 19.1, 19.0, 19.4, 18.4, 17.1, 18.8, 18.4, 17.2, 18.4, 17.2, 18.1, 17.1, 18.3, 18.6, 19.6, 19.6, 19.9, 19.3, 19.8, 18.7, 18.3, 18.7, 18.5, 18.2, 18.4, 18.7, 19.0, 19.4, 19.4, 19.3, 19.2, 19.6, 19.1, 19.2, 19.3, 19.8, 19.6, 19.8, 19.6, 19.7, 19.5, 19.5, 19.4, 19.5, 19.4, 19.8, 19.3, 19.1, 19.3, 19.6, 19.7, 19.3, 19.6, 19.3, 19.1, 19.2, 19.2, 19.4, 19.4, 19.8, 19.1, 19.6, 19.5, 19.6, 19.6, 19.6, 19.2, 19.6, 19.1, 19.2, 19.1, 19.6, 19.0, 19.5, 19.4, 19.7, 19.1, 19.7, 18.9, 19.0, 19.0], "kolor": 2}, {"label": "MemAvailable (MB)", "data": [13.4, 13.0, 13.1, 13.1, 12.9, 12.7, 12.7, 12.7, 12.6, 12.6, 12.5, 12.4, 12.4, 12.6, 12.6, 12.5, 12.5, 12.5, 12.5, 12.5, 12.5, 12.6, 12.5, 12.5, 12.6, 12.6, 12.6, 12.6, 12.5, 12.6, 12.6, 12.4, 12.4, 12.4, 12.9, 13.1, 13.3, 13.3, 13.2, 13.7, 13.5, 13.4, 13.3, 13.3, 13.2, 12.7, 12.4, 12.1, 11.8, 10.7, 10.6, 10.7, 11.1, 11.0, 11.2, 11.4, 11.7, 11.4, 11.4, 11.8, 11.6, 11.6, 11.6, 11.6, 11.4, 11.3, 11.4, 11.9, 11.9, 11.7, 11.5, 11.8, 11.8, 11.7, 11.7, 11.6, 11.4, 11.4, 11.1, 11.1, 11.3, 11.2, 11.1, 11.4, 11.3, 11.7, 11.4, 11.4, 11.1, 11.9, 11.6, 16.4, 18.5, 18.9, 19.4, 19.5, 19.8, 19.2, 18.1, 17.8, 17.7, 17.2, 17.1, 16.9, 16.5, 17.7, 17.5, 17.5, 17.2, 17.1, 16.9, 17.6, 16.6, 15.4, 15.6, 15.6, 15.5, 15.4, 15.1, 15.3, 16.1, 16.6, 16.6, 16.4, 16.3, 16.2, 16.5, 17.7, 17.4, 17.7, 17.4, 17.6, 17.7, 18.0, 16.8, 16.3, 16.2, 16.1, 16.0, 16.0, 15.8, 15.9, 15.6, 15.4, 14.9, 15.4, 15.2, 15.6, 15.1, 15.0, 14.7, 15.0, 14.6, 15.1, 14.6, 15.2, 14.9, 14.6, 14.5, 15.0, 15.3, 15.1, 15.1, 15.3, 15.3, 16.4, 17.8, 31.9, 31.8, 32.6, 32.8, 31.8, 33.7, 35.4, 35.2, 37.1, 33.6, 31.9, 34.7, 30.1, 32.8, 34.9, 36.5, 35.9, 34.5, 33.7, 33.3, 32.6, 31.7, 30.9, 30.0, 29.5, 29.2, 29.1, 28.3, 28.3, 27.8, 27.3, 26.0, 25.7, 24.8, 24.3, 23.6, 23.1, 22.4, 21.7, 21.0, 20.8, 20.0, 19.8, 19.3, 18.6, 17.6, 17.0, 16.8, 15.9, 15.6, 15.1, 14.3, 13.9, 13.1, 12.6, 11.4, 11.4, 10.3, 9.8, 9.0, 8.4, 7.7, 7.5, 6.6, 6.8, 6.2, 5.9, 4.8, 4.9, 3.7, 3.3, 2.3, 2.6, 1.3, 1.5, 0.8, 0.3], "kolor": 3}]}, "options": {"scales": {"y": {"beginAtZero": true, "title": {"display": true, "text": "MB"}}, "x": {"ticks": {"maxTicksLimit": 12}}}, "plugins": {"zdarzenia": {"lista": [{"x": "00:32:53", "tekst": "wifi up"}, {"x": "00:34:28", "tekst": "przeładowanie wifi"}, {"x": "00:38:00", "tekst": "telefon"}, {"x": "00:44:13", "tekst": "PC + iperf"}, {"x": "00:50:47", "tekst": "MemAvailable 320 kB"}]}}}}</script></div>
+<div class="podpis">Do 00:41 logger nie liczył pcp (seria mem.tsv). Ruch (iperf) ZWALNIA pamięć, bezczynność ją zjada: z dwoma bezczynnymi klientami ok. 7 MB/min, a MemAvailable spadło do 320 kB. Logi `mr80x-dumbap/logs/leak-1209/`.</div>
+
+<h3 id="gdzie-jest-ram-9-grudnia-0040">Gdzie jest RAM (9 grudnia, 00:40)</h3>
+<div class="wykres"><canvas></canvas><script type="application/json" data-wykres>{"type": "bar", "data": {"labels": ["sterowniki i bufory DMA (reszta)", "free", "shmem (rootfs w RAM)", "slab", "pcp", "vmalloc", "anon (programy)", "stosy, tablice stron"], "datasets": [{"label": "MB", "data": [60, 37.6, 31.8, 21.9, 19, 5.9, 5.1, 2.6]}]}, "options": {"indexAxis": "y", "plugins": {"legend": {"display": false}}, "scales": {"x": {"beginAtZero": true, "title": {"display": true, "text": "MB (razem ok. 183.5 MB dla Linuksa)"}}}}}</script></div>
+<div class="podpis">"Reszta" ok. 60 MB to strony sterowników (bufory RX/DMA ath11k, CE, eth, coherent pool) policzone jako różnica. Rootfs w RAM (31.8 MB) to cecha obrazu testowego initramfs; z NAND go nie ma.</div>
+
+<h3 id="co-zmierzyc-na-obrazie-z-poprawka">Co zmierzyć na obrazie z poprawką</h3>
+<ol>
+<li>AP kanał 11 HE40, telefon i PC podłączone, krótki iperf 2 x 30 s.</li>
+<li>15 minut bez ruchu, log co 5 s (<code>mr80x-dumbap/memlog.sh</code>).</li>
+<li>Sukces: free + pcp płasko (bez poprawki spadało ok. 7 MB/min).</li>
+</ol></div></section><section class="band" id="oc"><div class="wrap md"><h2 id="podkrecanie-coremark-i-granica-stabilnosci">Podkręcanie: CoreMark i granica stabilności</h2>
+<p>Procesor ma stałe napięcie ok. 1.1 V (zmierzone 1.092 V na przetwornicy, która najpewniej zasila rdzeń), więc podkręcamy tylko zegar. CoreMark na 2 wątkach, Wi-Fi wyłączone, zasilacz 12 V (przebieg z 6 grudnia był jeszcze na zasilaczu 5 V).</p>
+<div class="wykres wysoki"><canvas></canvas><script type="application/json" data-wykres>{"type": "scatter", "data": {"datasets": [{"label": "8 grudnia (pełny przegląd)", "showLine": true, "data": [{"x": 1008, "y": 6778}, {"x": 1104, "y": 7426}, {"x": 1200, "y": 8061}, {"x": 1296, "y": 8715}, {"x": 1392, "y": 9350}, {"x": 1512, "y": 10169}]}, {"label": "9 grudnia", "showLine": false, "data": [{"x": 1008, "y": 6752}, {"x": 1512, "y": 10163}]}, {"label": "6 grudnia (zasilacz 5 V)", "showLine": false, "data": [{"x": 1392, "y": 9377}, {"x": 1512, "y": 10165}]}]}, "options": {"interaction": {"mode": "nearest", "intersect": false}, "scales": {"x": {"type": "linear", "min": 950, "max": 1760, "title": {"display": true, "text": "MHz"}}, "y": {"beginAtZero": true, "title": {"display": true, "text": "CoreMark (2 wątki)"}}}, "plugins": {"pasmo": {"od": 1560, "do": 1760, "tekst": "niestabilne: 1608 oops, 1704 zwis"}}}}</script></div>
+<div class="podpis">Skalowanie liniowe (ok. 3.36 CoreMark na MHz na rdzeń); trzy przebiegi pokrywają się. 1512 MHz = +50.5%. Przy 1608 jądro wywróciło się po kilku sekundach, przy 1704 SoC zawiesił się od razu.</div>
+
+<table>
+<thead>
+<tr>
+<th>MHz</th>
+<th>CoreMark</th>
+<th>zysk</th>
+<th>walidacja</th>
+<th>temp. przed/po</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1008</td>
+<td>6 778</td>
+<td>-</td>
+<td>OK</td>
+<td>38/40 C</td>
+</tr>
+<tr>
+<td>1104</td>
+<td>7 426</td>
+<td>+9.6%</td>
+<td>OK</td>
+<td>39/40 C</td>
+</tr>
+<tr>
+<td>1200</td>
+<td>8 061</td>
+<td>+18.9%</td>
+<td>OK</td>
+<td>39/41 C</td>
+</tr>
+<tr>
+<td>1296</td>
+<td>8 715</td>
+<td>+28.6%</td>
+<td>OK</td>
+<td>40/42 C</td>
+</tr>
+<tr>
+<td>1392</td>
+<td>9 350</td>
+<td>+37.9%</td>
+<td>OK</td>
+<td>40/42 C</td>
+</tr>
+<tr>
+<td>1512</td>
+<td>10 169</td>
+<td>+50.0%</td>
+<td>OK</td>
+<td>40/43 C</td>
+</tr>
+<tr>
+<td>1608</td>
+<td>-</td>
+<td>-</td>
+<td><strong>oops</strong> (jądro, ok. 99 s uptime)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>1704</td>
+<td>-</td>
+<td>-</td>
+<td><strong>zwis SoC</strong></td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Co dalej z 2 GHz</p>
+<p>Wyżej niż 1512 MHz tylko z wyższym napięciem rdzenia (vmod). Plan i pomiary: <a href="http://192.168.1.44:8080/rysunki/plytka" target="_blank" rel="noopener">Płytka i zasilanie</a>. Obraz z progami 1800-1992 MHz jest w kolejce buildów.</p>
+</div></div></section><section class="band" id="zwisy"><div class="wrap md"><h2 id="zwisy-i-zasilacz-8-grudnia">Zwisy i zasilacz (8 grudnia)</h2>
+<p>Wszystkie zawieszenia Wi-Fi z 8 grudnia miały ten sam obraz: cichy reset bez komunikatu, 1-4 s po podłączeniu klienta. Przyczyną okazał się <strong>zasilacz 5 V / 0.6 A</strong>. Od 23:40 router jest na 12 V / 1.5 A i od tej pory Wi-Fi z klientami działa.</p>
+<div class="os-czasu">
+<p><span class="kiedy">8.12 ok. 14:40</span>: dumbap-best: ok. 1 min po włączeniu AP reset (zasilacz 5 V).</p>
+<p><span class="kiedy">15:41</span>: obraz z NAND (krok 7) też pada po podłączeniu telefonu: to nie klocki.</p>
+<p><span class="kiedy">15:56</span>: frame_mode 1: też pada, więc frame_mode 2 nie jest winny.</p>
+<p><span class="kiedy">16:12</span>: HT20 bez 802.11ax: pada 1-2 s po handshake.</p>
+<p><span class="kiedy">22:44</span>: sieć otwarta bez szyfrowania: pada, więc klucze nie są winne.</p>
+<p><span class="kiedy">23:21</span>: obraz debug (detektory zwisów, panic): żaden nic nie wypisał, stanął cały SoC.</p>
+<p><span class="kiedy">23:2x</span>: <b>przyczyna: zasilacz 5 V / 0.6 A (ok. 3 W)</b>; spadek napięcia przy nadawaniu do klienta.</p>
+<p><span class="kiedy">23:55</span>: pierwszy test na 12 V: telefon połączony, iperf, router żyje.</p>
+<p><span class="kiedy">9.12 00:07</span>: seria z PC Wi-Fi 6 (HE20, HE40, kanały, frame_mode): bez zwisów.</p>
+</div>
+
+<div class="admonition warning">
+<p class="admonition-title">Lekcja</p>
+<p>Każdy test (Wi-Fi, OC, trunk) przed 8 grudnia 23:40 był robiony na za słabym zasilaczu i jest niepewny. Martwe trunki i zmienny czas startu switcha w U-Boot też mogły być od zasilania.</p>
+</div></div></section><section class="band" id="router"><div class="wrap md"><h2 id="router-od-srodka">Router od środka</h2>
+<h3 id="droga-pakietu-i-ktory-rdzen-co-liczy">Droga pakietu i który rdzeń co liczy</h3>
+<div class="rysunek">
+<svg viewBox="0 0 980 330" role="img" aria-label="Droga pakietu przez router">
+  <defs><marker id="st" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker></defs>
+  <text class="tytul" x="10" y="24">Z Wi-Fi do kabla (PC wysyła, "PC → VM")</text>
+  <rect class="ramka" x="10" y="40" width="120" height="58" rx="6"/><text class="txt" x="22" y="64">klient Wi-Fi</text><text class="mut" x="22" y="82">PC, telefon</text>
+  <rect class="ramka" x="150" y="40" width="150" height="58" rx="6"/><text class="txt" x="162" y="64">radio + firmware</text><text class="mut" x="162" y="82">Q6 (WCSS), dekoduje</text>
+  <rect class="ramka" x="320" y="40" width="150" height="58" rx="6"/><text class="txt" x="332" y="64">pierścienie RX</text><text class="mut" x="332" y="82">RXDMA/REO w RAM</text>
+  <rect class="ramka-akcent" x="490" y="40" width="150" height="58" rx="6"/><text class="txt" x="502" y="64">CPU0: ath11k</text><text class="mut" x="502" y="82">IRQ + NAPI (softirq)</text>
+  <rect class="ramka" x="660" y="40" width="130" height="58" rx="6"/><text class="txt" x="672" y="64">most br-lan</text><text class="mut" x="672" y="82">eth1 → trunk 2.5G</text>
+  <rect class="ramka" x="810" y="40" width="160" height="58" rx="6"/><text class="txt" x="822" y="64">RTL8367S → LAN</text><text class="mut" x="822" y="82">→ VM .44</text>
+  <path class="lin" marker-end="url(#st)" d="M130,69 L148,69 M300,69 L318,69 M470,69 L488,69 M640,69 L658,69 M790,69 L808,69"/>
+  <text class="tytul" x="10" y="140">Z kabla do Wi-Fi (router nadaje, "VM → PC")</text>
+  <rect class="ramka" x="810" y="156" width="160" height="58" rx="6"/><text class="txt" x="822" y="180">LAN → RTL8367S</text><text class="mut" x="822" y="198">trunk 2.5G → eth1</text>
+  <rect class="ramka-akcent" x="640" y="156" width="150" height="58" rx="6"/><text class="txt" x="652" y="180">CPU1: eth1</text><text class="mut" x="652" y="198">IRQ + NAPI</text>
+  <rect class="ramka" x="490" y="156" width="130" height="58" rx="6"/><text class="txt" x="502" y="180">most br-lan</text><text class="mut" x="502" y="198">bez firewalla</text>
+  <rect class="ramka" x="320" y="156" width="150" height="58" rx="6"/><text class="txt" x="332" y="180">ath11k TX</text><text class="mut" x="332" y="198">pierścienie TCL</text>
+  <rect class="ramka" x="150" y="156" width="150" height="58" rx="6"/><text class="txt" x="162" y="180">firmware + radio</text><text class="mut" x="162" y="198">frame_mode 2: nagłówki</text>
+  <rect class="ramka" x="10" y="156" width="120" height="58" rx="6"/><text class="txt" x="22" y="180">klient Wi-Fi</text>
+  <path class="lin" marker-end="url(#st)" d="M810,185 L792,185 M640,185 L622,185 M490,185 L472,185 M320,185 L302,185 M150,185 L132,185"/>
+  <text class="mut" x="10" y="250">Zmierzone 9 grudnia (HE40): koszt ok. 0.3% CPU na Mbit/s. Odbiór z Wi-Fi obciąża głównie CPU0, nadawanie głównie CPU1.</text>
+  <text class="mut" x="10" y="268">Przy wysyłaniu z PC przez Wi-Fi CPU0 skończyłby się przy ok. 470 Mbit/s, dziś eter daje ok. 310. Klocek "napi" ma rozłożyć odbiór na oba rdzenie.</text>
+  <text class="mut" x="10" y="286">frame_mode 2: firmware sam zamienia nagłówki 802.11 ⇄ Ethernet. Działa, ale nie oszczędza mierzalnie CPU.</text>
+</svg>
+</div>
+
+<h3 id="dlaczego-bezczynny-ap-gubi-ram-page_frag">Dlaczego bezczynny AP "gubił" RAM (page_frag)</h3>
+<div class="rysunek">
+<svg viewBox="0 0 980 300" role="img" aria-label="Przypięta strona page_frag">
+  <text class="tytul" x="10" y="24">Jedna strona 32 KB z pamięci page_frag, pocięta na bufory po ok. 2 KB</text>
+  <rect class="wol" x="10" y="40" width="58" height="46"/><rect class="wol" x="68" y="40" width="58" height="46"/><rect class="wol" x="126" y="40" width="58" height="46"/><rect class="wol" x="184" y="40" width="58" height="46"/>
+  <rect class="wol" x="242" y="40" width="58" height="46"/><rect class="wol" x="300" y="40" width="58" height="46"/><rect class="zaj" x="358" y="40" width="58" height="46"/><rect class="wol" x="416" y="40" width="58" height="46"/>
+  <rect class="wol" x="474" y="40" width="58" height="46"/><rect class="wol" x="532" y="40" width="58" height="46"/><rect class="wol" x="590" y="40" width="58" height="46"/><rect class="wol" x="648" y="40" width="58" height="46"/>
+  <rect class="wol" x="706" y="40" width="58" height="46"/><rect class="wol" x="764" y="40" width="58" height="46"/><rect class="wol" x="822" y="40" width="58" height="46"/><rect class="wol" x="880" y="40" width="58" height="46"/>
+  <text class="txt" x="358" y="108">↑ bufor czeka w pierścieniu RX</text>
+  <text class="mut" x="10" y="108">szare: bufory już zwolnione</text>
+  <text class="uwaga" x="10" y="140">Jeden czekający bufor trzyma całą stronę 32 KB. Bez ruchu bufory w pierścieniu się nie wymieniają.</text>
+  <text class="txt" x="10" y="172">Bez poprawki: pierścienie RX ath11k i inne alokacje dzielą jedną pamięć page_frag na rdzeń.</text>
+  <text class="txt" x="10" y="192">Bufory dla pierścieni długo czekają (AP bez ruchu), więc każdy przypina stronę, z której reszta jest już wolna.</text>
+  <text class="txt" x="10" y="212">Ruch wymienia bufory i pamięć wraca: dlatego iperf "oddawał" RAM, a cisza go zjadała (ok. 7 MB/min z 2 klientami).</text>
+  <text class="txt" x="10" y="242">Poprawka (openwrt PR #24254, klocek ath11k-pagefrag): każdy pierścień RXDMA ma własną pamięć page_frag,</text>
+  <text class="txt" x="10" y="262">więc jego bufory nie przypinają cudzych stron. Rozmiary pierścieni bez zmian.</text>
+  <text class="mut" x="10" y="288">Pułapka pomiaru: strony na listach per-CPU (pcp, do ok. 19 MB) nie liczą się w MemFree ani MemAvailable. Patrzymy na free + pcp.</text>
+</svg>
+</div></div></section><section class="band" id="plytka"><div class="wrap md"><h2 id="pytka-i-zasilanie">Płytka i zasilanie</h2>
+<p>Zdjęcia właściciela z 9 grudnia (router wyłączony i rozkręcony) i pomiary multimetrem. Opis ze zdjęć jest
+odczytem napisów, nie dokumentacją producenta.</p>
+<h3 id="mapa-zasilania-co-zmierzone-co-przypuszczenie">Mapa zasilania (co zmierzone, co przypuszczenie)</h3>
+<div class="rysunek">
+<svg viewBox="0 0 980 300" role="img" aria-label="Mapa zasilania płytki">
+  <rect class="ramka" x="10" y="110" width="140" height="60" rx="6"/><text class="tytul" x="22" y="136">Wejście 12 V</text><text class="mut" x="22" y="155">zasilacz 12 V / 1.5 A</text>
+  <rect class="ramka" x="220" y="20" width="200" height="66" rx="6"/><text class="txt" x="232" y="44">U43 "CS10M" + duży dławik</text><text class="mut" x="232" y="62">przy SW1, zdjęcie 9</text><text class="mut" x="232" y="78">pierwsze obniżenie napięcia?</text>
+  <rect class="ramka" x="220" y="110" width="200" height="66" rx="6"/><text class="txt" x="232" y="134">U15 "JWM3L" (JoulWatt)</text><text class="mut" x="232" y="152">srebrny dławik, R171/R176 (56k)</text><text class="mut" x="232" y="168">zdjęcia 7 i 8</text>
+  <rect class="ramka-akcent" x="220" y="200" width="200" height="66" rx="6"/><text class="txt" x="232" y="224">drugi układ JW</text><text class="mut" x="232" y="242">czarny dławik, zdjęcie 6</text><text class="mut" x="232" y="258">rezystory dzielnika: do znalezienia</text>
+  <rect class="ramka" x="520" y="110" width="200" height="66" rx="6"/><text class="tytul" x="532" y="136">1.37 V (zmierzone)</text><text class="mut" x="532" y="156">RAM DDR3L (nominalnie 1.35 V)</text>
+  <rect class="ramka-akcent" x="520" y="200" width="200" height="66" rx="6"/><text class="tytul" x="532" y="226">1.092 V (zmierzone)</text><text class="mut" x="532" y="246">rdzeń SoC? (niepotwierdzone)</text>
+  <rect class="ramka" x="520" y="20" width="200" height="66" rx="6"/><text class="txt" x="532" y="44">napięcie: nie mierzone</text><text class="mut" x="532" y="62">pewnie 3.3 V albo 5 V</text>
+  <text class="mut" x="760" y="140">do 800 Ω do masy</text>
+  <text class="mut" x="760" y="230">800 Ω do masy</text>
+  <text class="mut" x="760" y="255">IPQ5018 albo RTL8367S (1.1 V)?</text>
+  <path class="lin-przyp" d="M150,140 C185,140 185,53 220,53 M150,140 L220,143 M150,140 C185,140 185,233 220,233"/>
+  <path class="lin" d="M420,143 L520,143 M420,233 L520,233"/>
+  <path class="lin-przyp" d="M420,53 L520,53"/>
+  <text class="mut" x="10" y="290">Linia ciągła = zmierzone, przerywana = przypuszczenie (skąd przetwornice biorą zasilanie, nie zbadano).</text>
+</svg>
+</div>
+
+<h3 id="co-juz-wiemy">Co już wiemy</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Odczyt</th>
+<th>Pomiar</th>
+<th>Wniosek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U15 <code>JWM3L</code></td>
+<td>buck SOT-23, JoulWatt ("JW" = producent, reszta = kod części, nieznany)</td>
+<td>wyjście <strong>1.37 V</strong>; R171 = 56.4k, R176 = 56.3k w układzie</td>
+<td>zasilanie RAM DDR3L, <strong>nie ruszać</strong></td>
+</tr>
+<tr>
+<td>drugi układ JW (zdjęcie 6)</td>
+<td>buck, ten sam drugi wiersz napisu</td>
+<td>wyjście <strong>1.092 V</strong>, 800 Ω do masy</td>
+<td>najpewniej rdzeń (zgodne z 1.1 V w tabeli OPP), do potwierdzenia ciągłością do kondensatorów przy SoC</td>
+</tr>
+<tr>
+<td>U43 <code>CS10M</code></td>
+<td>buck z dużym dławikiem przy SW1</td>
+<td>nie mierzone</td>
+<td>pewnie pierwsza przetwornica z 12 V</td>
+</tr>
+<tr>
+<td><code>2301</code> (Q12, Q13)</td>
+<td>P-MOSFET</td>
+<td>-</td>
+<td>klucze zasilania (pewnie wzmacniaczy Wi-Fi)</td>
+</tr>
+<tr>
+<td><code>H1A</code></td>
+<td>mały tranzystor SOT-23</td>
+<td>-</td>
+<td>sterowanie kluczy</td>
+</tr>
+<tr>
+<td><code>8239SD</code>, <code>8531HE</code></td>
+<td>QFN</td>
+<td>-</td>
+<td>najpewniej wzmacniacze radiowe Wi-Fi (FEM)</td>
+</tr>
+<tr>
+<td><code>JWT 48</code></td>
+<td>kwarc</td>
+<td>-</td>
+<td>zegar 48 MHz</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title">Zasady przy pomiarach na żywo</p>
+<ul>
+<li>Czerwona sonda tylko na duże kondensatory, nigdy na nóżki małych układów.</li>
+<li><strong>Nie zbliżać się do rezystorów dzielnika przy włączonym routerze</strong>: zwarcie dolnego rezystora daje
+  maksymalne napięcie prosto w procesor.</li>
+<li>Kabel w gnieździe V/Ω, nie A. Kabel sieciowy routera odpięty (NAND bierze .53).</li>
+</ul>
+</div>
+<h3 id="vmod-do-2-ghz-plan">Vmod do 2 GHz: plan</h3>
+<ol>
+<li>Potwierdzić, że szyna 1.092 V idzie do procesora (ciągłość &lt; 1 Ω do niemasowego końca kondensatora przy SoC).</li>
+<li>Znaleźć dzielnik przy tym układzie (przy przetwornicy SOT-23-5 wejście FB jest zwykle po stronie z 2 nóżkami).</li>
+<li>Zmierzyć rezystory w układzie; przyrost napięcia po dolutowaniu rezystora R równolegle do dolnego:
+   <strong>ΔV = Vout × R<sub>zmierzone</sub> / R</strong> (wzór bezpieczny, nie trzeba znać Vref).</li>
+<li>Kolejno rezystory stałe (najbezpieczniej) albo potencjometr <strong>2 MΩ</strong> (<code>205</code>) z rezystorem stałym szeregowo.
+   Potencjometr właściciela <code>W202</code> = 2 kΩ: <strong>nie nadaje się</strong> (dałby maksymalne napięcie).</li>
+<li>Kroki po ok. +25 mV, po każdym CoreMark na kolejnym progu. Proponowana granica 1.20 V, 1.25 V tylko krótko.</li>
+</ol>
+<h3 id="zdjecia">Zdjęcia</h3>
+<div class="galeria">
+
+
+
+
+
+
+
+
+
+</div></div></section><section class="band" id="research"><div class="wrap md"><h2 id="research-9-grudnia-2026">Research 9 grudnia 2026</h2>
+<p>Punkty 15-20 planu. Okres: ostatnie 4-5 dni plus tło, bo w samym oknie wyszło mało nowego.
+Pełne notatki: <a href="http://192.168.1.44:8080/notatki/exp-research" target="_blank" rel="noopener">Eksp.: research</a> (sekcja "Krok 27, punkty 15-20").</p>
+<div class="admonition success">
+<p class="admonition-title">Najważniejsze dla dumb AP</p>
+<ol>
+<li><strong>Martwy trunk 2.5G ma znaną przyczynę.</strong> U-Boot MR80X v2 zostawia UNIPHY w trybie SGMII, a trunk
+   chodzi w 2500base-x. Poprawka <a href="https://github.com/openwrt/openwrt/pull/26597">PR #26597</a> ustawia
+   UNIPHY już przy starcie GMAC: u autora 18 z 51 złych startów spadło do 0 z 32. Kandydat na klocek <code>uniphy-probe</code>.</li>
+<li><strong>RAM: dwa źródła przypiętych stron.</strong> Nasz klocek pagefrag (ring RXDMA) to jedno.
+   Drugie to pipe CE, które poprawia <a href="https://github.com/kuncy7/openwrt-nss-edma/pull/50">kuncy7 #50</a>
+   (17 MiB przypiętych spadło do 4.3 MiB na płycie 256 MB). Kandydat na klocek <code>ce-pagefrag</code>.</li>
+<li><strong>Ring RXDMA_BUF:</strong> wszyscy inni schodzą z 4096 do 512-2048, my wciąż mamy 4096. Kandydat na klocek <code>rings-lowmem</code>.</li>
+</ol>
+</div>
+<h3 id="kandydaci-na-nowe-klocki">Kandydaci na nowe klocki</h3>
+<table>
+<thead>
+<tr>
+<th>Klocek</th>
+<th>Skąd</th>
+<th>Co daje</th>
+<th>Ryzyko</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>uniphy-probe</td>
+<td><a href="https://github.com/openwrt/openwrt/pull/26597">openwrt #26597</a></td>
+<td>koniec losowo martwego trunku</td>
+<td>małe, recenzent zatwierdził</td>
+</tr>
+<tr>
+<td>ce-pagefrag</td>
+<td><a href="https://github.com/kuncy7/openwrt-nss-edma/pull/50">kuncy7 #50</a></td>
+<td>ok. 13 MiB mniej przypiętej pamięci</td>
+<td>średnie (port z forka NSS)</td>
+</tr>
+<tr>
+<td>rings-lowmem</td>
+<td><a href="https://github.com/kuncy7/openwrt-nss-edma/pull/2">kuncy7 #2</a>, <a href="https://forum.openwrt.org/t/a-simple-patch-to-get-ath11k-working-on-256mib-ram/247147">forum 247147</a></td>
+<td>ok. 6 MiB i mniej przypinania</td>
+<td>małe przy 2.4 GHz 2x2</td>
+</tr>
+<tr>
+<td>fw-2.12</td>
+<td><a href="https://forum.openwrt.org/t/ipq5018-glinet-b3000-info/210771?page=39">forum GL-B3000 s. 39</a></td>
+<td>nowszy firmware (u innych działa jak 2.7)</td>
+<td>zmienia dużo naraz, po RAM</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-256-mb-i-ath11k">1. 256 MB i ath11k</h3>
+<ul>
+<li><a href="https://github.com/openwrt/openwrt/pull/24254">PR #24254</a> (page_frag na ring RXDMA): <strong>nadal otwarty</strong>.
+  U testerów: MX4200 bez łatki OOM po ok. 89 min; z łatką 6 h stabilnie, 18 dni bez restartu watchdoga.
+  To ta sama łatka co nasz klocek <code>ath11k-pagefrag</code>.</li>
+<li><a href="https://forum.openwrt.org/t/mercusys-mr80x-v2-working-openwrt-with-patched-ath11k/252380">Wątek MR80X v2 (252380)</a>:
+  911 z TX_COMP 8192, RXDMA_BUF 2048, monitor 128/128 daje MemAvailable ok. 32 MB. MR80X v2 jest w mainline bez Wi-Fi.</li>
+<li><a href="https://forum.openwrt.org/t/a-simple-patch-to-get-ath11k-working-on-256mib-ram/247147">Prosta łatka 256 MiB (247147)</a>:
+  dwa ringi RX zmniejszone do 128 dają 30-40 MiB wolnego, a 5 GHz UDP ok. 600 Mbit/s bez zmian.</li>
+<li><a href="https://github.com/Sply-Dev/openwrt-archer-ax23-v2/releases/tag/v0.6-test">AX23 v2 v0.6-test</a>: ringi LOWMEM
+  (RXDMA_BUF 512) i dokładne rozmiary ringów. Wydanie nietestowane na sprzęcie.</li>
+</ul>
+<h3 id="2-nss-i-offload-forki">2. NSS i offload (forki)</h3>
+<ul>
+<li><a href="https://github.com/kuncy7/openwrt-nss-edma/releases">Wydania kuncy7</a>: najnowsze <strong>2026.12.07</strong>
+  (kernel 6.18.66, nowe płyty 256 MB: Archer Air R5 v1, Cudy P5). FW NSS wybierany przy starcie:
+  poniżej 384 MB jest to 12.2-156. MR80X nadal nie jest wspierany.</li>
+<li>2026.11.28: płyty z RTL8367S (AX55 v1, ten sam switch co nasz) zalewały ruchem inne porty mostka.</li>
+</ul>
+<h3 id="3-blizniacze-pyty-ipq5018">3. Bliźniacze płyty IPQ5018</h3>
+<ul>
+<li>Xiaomi AX3000T RD03v2 (<a href="https://forum.openwrt.org/t/xiaomi-ax3000t-rd03v2-ipq5018-working-openwrt-installs-to-nand/252985?page=2">forum</a>): 2.4 GHz działa.</li>
+<li>Xiaomi AX6000 i Ruijie RG-MA3063 (<a href="https://github.com/openwrt/openwrt/issues/25268">issue #25268</a>):
+  radio 2.4 GHz pokazuje 75-100% zajętości kanału. Drugi AX6000 tego nie powtarza. U nas warto
+  sprawdzić <code>survey dump</code>, ale 230-310 Mbit/s sugeruje, że nas to nie dotyczy.</li>
+<li>Nikt nie publikuje liczb przepustowości 2.4 GHz na IPQ5018, więc nasze pomiary są rzadkie.</li>
+</ul>
+<h3 id="4-podkrecanie-i-napiecie">4. Podkręcanie i napięcie</h3>
+<ul>
+<li>Wszyscy podkręcają przy stałym 1.1 V: <a href="https://github.com/kuncy7/openwrt-nss-edma/pull/34">kuncy7 #34</a>,
+  <a href="https://forum.openwrt.org/t/25-12-2-ipq5018-1-3ghz-overclocked-build/248857">1.3 GHz (forum)</a>,
+  <a href="https://github.com/kontrola111/mr80x-v2-overclock">nasze 1512 MHz</a>.</li>
+<li><strong>Nikt nie testował powyżej 1.5 GHz ani z wyższym napięciem.</strong> Vmod rdzenia to teren nieznany.</li>
+<li>Zawieszenia zegarów IPQ5018: <a href="https://github.com/openwrt/openwrt/pull/24653">#24653</a> (CMN PLL),
+  <a href="https://github.com/openwrt/openwrt/pull/25386">#25386</a> (gpll0_main). Ważne dla łatki 0999.</li>
+</ul>
+<h3 id="5-firmware-wi-fi">5. Firmware Wi-Fi</h3>
+<ul>
+<li>2.12 i 2.9 działają jak 2.7, a 2.6 nie wstaje (GL-B3000).
+  <a href="https://github.com/openwrt/openwrt/pull/25529">linux-firmware 20260622 (#25529)</a> przenosi FW IPQ5018 do linux-firmware.</li>
+<li><a href="https://github.com/kuncy7/openwrt-nss-edma/pull/70">kuncy7 #70</a>: poprawny <code>tx bitrate</code> w <code>iw</code> (kosmetyka).</li>
+</ul>
+<h3 id="6-upstream">6. Upstream</h3>
+<table>
+<thead>
+<tr>
+<th>PR</th>
+<th>Co</th>
+<th>Stan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/openwrt/openwrt/pull/26597">#26597</a></td>
+<td>UNIPHY przy starcie GMAC</td>
+<td>otwarty, zatwierdzony przez namiltd</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openwrt/openwrt/pull/25153">#25153</a></td>
+<td>nasza 779 (SerDes po conduit)</td>
+<td>otwarty, MR80X 2/12 do 0/16</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openwrt/openwrt/pull/24254">#24254</a></td>
+<td>page_frag RXDMA</td>
+<td>otwarty</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openwrt/openwrt/pull/24919">#24919</a></td>
+<td>MR80X v2 bez Wi-Fi</td>
+<td>w mainline</td>
+</tr>
+</tbody>
+</table>
+<p>W main 2026-12-06 doszło "qualcommax: disable pointer authentication and SVE". Nie ma tego w naszej bazie z 2026-12-03.</p></div></section>
+<footer class="band"><div class="wrap">Kopia strony dokumentacji z VM buildu (<a href="http://192.168.1.44:8080/" target="_blank" rel="noopener">http://192.168.1.44:8080/</a>, tylko w LAN). Linki do notatek prowadzą do tej strony.</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.umd.min.js"></script>
+<script>{
+  /* Wykresy raportu: skrypt JSON z atrybutem data-wykres tuż po canvas to konfiguracja Chart.js.
+     Kolory Okabe-Ito (bezpieczne dla daltonistów), osobny zestaw dla trybu ciemnego. */
+  const JASNE = ['#0072B2', '#E69F00', '#009E73', '#CC79A7', '#56B4E9', '#D55E00'];
+  const CIEMNE = ['#56B4E9', '#E69F00', '#2EC4A0', '#E39BC4', '#9ECFF0', '#F07B3F'];
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  const ciemny = () => {
+    const t = document.documentElement.getAttribute('data-theme');
+    return t === 'dark' || (t !== 'light' && mq.matches);
+  };
+  const zdarzenia = {
+    id: 'zdarzenia',
+    afterDatasetsDraw(ch, a, o) {
+      if (!o || !o.lista) return;
+      const x = ch.scales.x, y = ch.scales.y, c = ch.ctx;
+      c.save(); c.font = '11px sans-serif'; c.fillStyle = o.kolor; c.strokeStyle = o.kolor;
+      o.lista.forEach((z, i) => {
+        const idx = ch.data.labels.indexOf(z.x); if (idx < 0) return;
+        const px = x.getPixelForValue(idx);
+        c.setLineDash([3, 3]); c.lineWidth = 1;
+        c.beginPath(); c.moveTo(px, y.top); c.lineTo(px, y.bottom); c.stroke();
+        c.setLineDash([]);
+        if (ch.width > 520) c.fillText(z.tekst, px + 3, y.top + 12 + (i % 3) * 13);
+      });
+      c.restore();
+    }
+  };
+  const pasmo = {
+    id: 'pasmo',
+    beforeDatasetsDraw(ch, a, o) {
+      if (!o || !o.od) return;
+      const x = ch.scales.x, y = ch.scales.y, c = ch.ctx;
+      const x0 = x.getPixelForValue(o.od), x1 = x.getPixelForValue(o.do);
+      c.save(); c.fillStyle = o.tlo; c.fillRect(x0, y.top, x1 - x0, y.bottom - y.top);
+      c.fillStyle = o.kolor; c.font = '12px sans-serif'; c.fillText(o.tekst, x0 + 6, y.top + 16);
+      c.restore();
+    }
+  };
+  const zrodla = [...document.querySelectorAll('script[data-wykres]')].map(s => ({ s, cfg: s.textContent }));
+  let wykresy = [];
+  const rysuj = () => {
+    if (typeof Chart === 'undefined') return;
+    wykresy.forEach(w => w.destroy()); wykresy = [];
+    const d = ciemny(), pal = d ? CIEMNE : JASNE;
+    const tekst = d ? '#a9b4cc' : '#4b5563', siatka = d ? '#22305a' : '#dde1ea', panel = d ? '#0d1a3a' : '#ffffff';
+    Chart.defaults.color = tekst; Chart.defaults.borderColor = siatka;
+    Chart.defaults.font.family = '"Red Hat Text", system-ui, sans-serif';
+    zrodla.forEach(({ s, cfg: txt }) => {
+      const cv = s.previousElementSibling; if (!cv || cv.tagName !== 'CANVAS') return;
+      let cfg; try { cfg = JSON.parse(txt); } catch (e) { return; }
+      const typ = cfg.type;
+      cfg.data.datasets.forEach((ds, i) => {
+        const k = pal[(ds.kolor !== undefined ? ds.kolor : i) % pal.length];
+        if (ds.type === 'line' || typ === 'line' || typ === 'scatter') {
+          ds.borderColor = k; ds.backgroundColor = k; ds.borderWidth = ds.borderWidth || 2;
+          if (ds.pointRadius === undefined) ds.pointRadius = typ === 'line' ? 0 : 4;
+          ds.pointHoverRadius = 6;
+        } else {
+          ds.backgroundColor = k; ds.borderColor = panel; ds.borderWidth = 1; ds.borderRadius = 4; ds.borderSkipped = 'start';
+        }
+        delete ds.kolor;
+      });
+      cfg.options = cfg.options || {};
+      cfg.options.responsive = true; cfg.options.maintainAspectRatio = false;
+      cfg.options.interaction = cfg.options.interaction || { mode: 'index', intersect: false };
+      cfg.options.plugins = cfg.options.plugins || {};
+      if (cfg.options.plugins.zdarzenia) cfg.options.plugins.zdarzenia.kolor = tekst;
+      if (cfg.options.plugins.pasmo) {
+        cfg.options.plugins.pasmo.kolor = d ? '#F07B3F' : '#B5470B';
+        cfg.options.plugins.pasmo.tlo = d ? 'rgba(240,123,63,0.12)' : 'rgba(213,94,0,0.08)';
+      }
+      cfg.plugins = [zdarzenia, pasmo];
+      wykresy.push(new Chart(cv, cfg));
+    });
+  };
+  rysuj();
+  const obserwator = new MutationObserver(rysuj);
+  obserwator.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (mq.addEventListener) mq.addEventListener('change', rysuj);
+}
+</script>
+</body></html>

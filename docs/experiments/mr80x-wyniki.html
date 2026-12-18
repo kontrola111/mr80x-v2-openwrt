@@ -1,0 +1,240 @@
+<title>Wyniki MR80X v2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: lab report for one router, read by its owner
+   IDEA a scientific plate: each finding is a figure with its caption, numbers measured on the bench
+   PICTURE the NSS routing figure leads (NSS vs CPU at line rate), then OC curve, core load, 2.5G, route ahead
+   COLOUR white / night #0f1217, ink #10131a, prussian rules; series = validated reference blue + orange, critical red only for crashes
+   TYPE Literata 600 display + Literata text
+   LAYOUT laptop: finding + figure row, then figures two-up; phone: one column, figure right under its heading */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mut:light-dark(#5b6270,#9aa1ad);--rule:light-dark(#d9dde3,#2a2f38);--soft:light-dark(#f3f5f8,#171b22);--acc:light-dark(#0b4f8a,#8db8e8);--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--pk:light-dark(#1b64be,#338ced);--kr:light-dark(#84b9f3,#1757ac);--crit:#dc3c3d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:600;font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-weight:600;font-size:clamp(21px,2.3vw,27px);line-height:1.15;letter-spacing:-.01em;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18px;color:var(--ink)}
+.cap{color:var(--mut);font-size:14px;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin-top:22px}
+.stat{padding:14px 14px 14px 0;border-right:1px solid var(--rule)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:clamp(26px,3vw,34px);font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat span{font-size:14px;color:var(--mut)}
+.grid2{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.figure{border-top:1px solid var(--ink);padding-top:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin:8px 0 12px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.row .lab{color:var(--ink);line-height:1.25}
+.bars{display:grid;gap:4px;position:relative}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 7.2em;gap:8px;align-items:center}
+.track{position:relative;height:14px}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
+.val{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink);font-size:14px}
+.val i{font-style:normal;color:var(--mut)}
+.ref{position:absolute;top:-4px;bottom:-4px;border-left:1.5px dashed var(--mut);pointer-events:none}
+.reflab{position:absolute;top:-22px;font-size:13px;color:var(--mut);transform:translateX(-50%);white-space:nowrap}
+.fig{position:relative;height:330px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px Literata,Georgia,serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.seg{display:flex;gap:2px;height:12px;background:var(--soft);border-radius:0 4px 4px 0}
+.seg div{height:100%}
+.seg div:last-child{border-radius:0 4px 4px 0}
+.core{display:grid;grid-template-columns:3.2em minmax(0,1fr) 2.8em;gap:6px;align-items:center;font-size:13px;color:var(--mut)}
+.mode{margin:18px 0 8px;font-weight:600;font-size:15px}
+.mode small{font-weight:400;color:var(--mut);font-size:14px}
+.toggle{display:inline-flex;border:1px solid var(--ink);border-radius:6px;overflow:hidden;margin:6px 0 4px}
+.toggle button{font:15px Literata,Georgia,serif;padding:8px 16px;min-height:40px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.toggle button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.crow{display:grid;grid-template-columns:7.5em minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule);font-size:14px}
+@media(max-width:600px){.crow{grid-template-columns:minmax(0,1fr);gap:4px}.row{grid-template-columns:minmax(0,1fr);gap:4px}}
+.route{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.route li{position:relative;padding:0 0 22px 44px}
+.route li::before{content:"";position:absolute;left:13px;top:6px;bottom:-6px;border-left:3px solid var(--acc)}
+.route li:last-child::before{display:none}
+.route .st{position:absolute;left:2px;top:2px;width:25px;height:25px;border-radius:50%;background:var(--bg);border:3px solid var(--acc);font:600 13px/19px Literata,Georgia,serif;text-align:center;color:var(--acc)}
+.route h3{font-size:18px;font-weight:600;margin:0 0 4px;line-height:1.25}
+.route p{font-size:15px;margin:0 0 6px}
+.dec{display:inline-block;font-size:14px;border:1px solid var(--acc);color:var(--acc);border-radius:4px;padding:2px 8px}
+.crit{color:var(--crit);font-weight:600}
+details{border-top:1px solid var(--rule);padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;margin:10px 0 16px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:6px 10px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600}
+#nat,#bidir{padding-top:18px}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:6px 9px;border-radius:5px;max-width:260px}
+[data-tip]{cursor:default}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<div id="tip" hidden></div>
+
+<section class="band"><div class="wrap">
+  <h1>NSS routuje 1 Gbit/s prawie bez CPU, a OC daje +50%</h1>
+  <p class="lead">Wszystkie pomiary z jednego egzemplarza MR80X v2 (IPQ0509, 2× A53, 256 MB), 3–7 grudnia 2026. Dwa ograniczenia: porty routera mają 1 Gbit/s, a klient iperf3 w VM nie wysyła pełnego 1G, gdy jednocześnie odbiera.</p>
+  <div class="stats">
+    <div class="stat"><b>10 165</b><span>CoreMark przy 1512 MHz (fabrycznie 6 775)</span></div>
+    <div class="stat"><b>916 Mbit/s</b><span>routing z NAT przez NSS przy 1% CPU</span></div>
+    <div class="stat"><b>1,69 Gbit/s</b><span>przez router w obie strony naraz (łącze 2,5G)</span></div>
+    <div class="stat"><b>+41%</b><span>wysyłania z OC 1392, gdy oba rdzenie pracują</span></div>
+    <div class="stat"><b>+4,5 MiB</b><span>RAM po zmniejszeniu coherent_pool do 512K</span></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div class="figure">
+    <h2>Z NSS router przepuszcza pełne 1G przy ~0% CPU</h2>
+    <p class="cap" style="margin-top:0">Ruch VM ↔ PC przez router (NAT, przekierowanie portu), nsstest11, 10 s. Po prawej łączne obciążenie CPU routera.</p>
+    <div class="legend"><span><i class="sw" style="background:var(--s1)"></i>NSS (ECM włączony)</span><span><i class="sw" style="background:var(--s2)"></i>bez NSS (routing przez CPU)</span></div>
+    <div class="rows" id="nat"></div>
+    <p class="cap">Pułapka: przy podwójnym NAT na tym samym połączeniu (DNAT + masquerade na LAN) ECM tworzył reguły, ale pakiety do nich nie pasowały. Wyszło 66–220 Mbit/s przy 55–78% CPU, czyli gorzej niż bez NSS.</p>
+  </div>
+  <div class="figure">
+    <h2>Wydajność rośnie dokładnie tak jak zegar</h2>
+    <p class="cap" style="margin-top:0">CoreMark, 2 wątki, gcc 15.3 -O2. Linia przerywana: 6 775 × (MHz / 1008).</p>
+    <div class="legend"><span><i class="sw" style="background:var(--s1);border-radius:50%"></i>pomiar (jądro z łatką 1001)</span><span><i class="sw" style="background:var(--crit);border-radius:50%"></i>crash albo zawieszenie</span></div>
+    <div class="fig" id="oc"></div>
+    <p class="cap"><span class="crit">⚠ 1512 MHz:</span> 10 min CoreMark bez błędów, ale dwa zawieszenia (przy przełączaniu zegara i pod dużym ruchem sieciowym). Do codziennej pracy 1392 MHz. Przy 1608 MHz crash jądra w &lt; 1 s.</p>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+  <div class="grid2">
+    <div>
+      <h2>irqbalance zwala obsługę pakietów na jeden rdzeń</h2>
+      <p>Ruch do samego routera (iperf3 router ↔ PC), obraz nssmax. Przy irqbalance CPU0 pracuje w 82–100%, prawie wyłącznie na pakietach, a CPU1 w połowie testów stoi na 16–26%. Bez irqbalance, z rozkładem przerwań z forka, pracują oba rdzenie i dopiero wtedy OC ma co przyspieszać.</p>
+      <div class="toggle" role="group" aria-label="Zegar CPU"><button id="f1008" aria-pressed="false">1008 MHz</button><button id="f1392" aria-pressed="true">1392 MHz</button></div>
+      <div class="legend"><span><i class="sw" style="background:var(--s1)"></i>przepustowość</span><span><i class="sw" style="background:var(--pk)"></i>rdzeń: pakiety (irq + softirq)</span><span><i class="sw" style="background:var(--kr)"></i>rdzeń: jądro (stos TCP)</span></div>
+    </div>
+    <div id="cores"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div class="figure">
+    <h2>Łącze 2,5G: router przepuścił 1,7 Gbit/s naraz</h2>
+    <p class="cap" style="margin-top:0">Ruch w obie strony jednocześnie przez router z NSS. Porty mają 1G, więc suma powyżej 1G przechodzi tylko przez wewnętrzne łącze 2,5G.</p>
+    <div class="legend"><span><i class="sw" style="background:var(--s1)"></i>VM → PC</span><span><i class="sw" style="background:var(--s2)"></i>PC → VM</span></div>
+    <div class="rows" id="bidir"></div>
+    <p class="cap">Liczniki switcha przy UDP: na wejściu routera tyle samo co na wyjściu, w obu kierunkach. Straty i zagłodzony kierunek TCP powstają poza routerem, na drodze VM → Proxmox → domowy switch. Pełne 2,5G wymaga 3+ komputerów na osobnych portach.</p>
+  </div>
+  <div class="figure">
+    <h2>Co dalej</h2>
+    <p class="cap" style="margin-top:0">Cel główny: dumb AP 2,4 GHz z maksymalną przepustowością kabel ↔ Wi-Fi i roamingiem. Eksperymenty służą dumb AP, a obiecujące wyniki trafiają też do pełnego portu OpenWrt.</p>
+    <ol class="route">
+      <li><span class="st">1</span><h3>Dumb AP z OC i pause: pierwszy pomiar Wi-Fi</h3><p>Obecna baza dumb AP + adres awaryjny .120 + łącze 2,5G z pause + OC (łatki 0999/1001, <code>mr80x-oc</code>, perf). Klient Wi-Fi ↔ PC po kablu, z podziałem na rdzenie: irqbalance / ręczny rozkład przerwań / packet steering × 1008 / 1392 × frame_mode 2 / 1 × HE20 / HE40.</p><span class="dec">decyzja: najlepszy zestaw na stałe w obrazie</span></li>
+      <li><span class="st">2</span><h3>NSS dla Wi-Fi (nsswifi)</h3><p>Fork kuncy7 ma pełny offload ath11k przez NSS (64 łatki, profil 256 MB). Dokładamy 2,4 GHz z naszego DTS (boot-args bez zmian) i <code>nss_offload=1</code>. Porównanie z wynikiem kroku 1.</p><span class="dec">decyzja: zostajemy przy czystym upstream czy przechodzimy na fork</span></li>
+      <li><span class="st">3</span><h3>RAM</h3><p>coherent_pool 512K z łatką 0829 (+4,5 MiB), sprawdzenie rezerwacji Q6 27 MiB (+21 MiB), skrypt pokazujący, co zajmuje pamięć. Najważniejsze, jeśli NSS dla Wi-Fi zje RAM.</p></li>
+      <li><span class="st">4</span><h3>Roaming i obraz docelowy</h3><p>802.11r/k/v z drugim AP (np. Cudy) i przejście klienta między nimi. Potem kandydat na obraz docelowy; o flashowaniu decydujesz Ty.</p></li>
+      <li><span class="st">5</span><h3>Dzielenie się</h3><p>Wyniki dumb AP i NSS na GitHubie, tak jak overclock. Zgłoszenie do kuncy7: MR80X z NSS działa na 1G, podwójny NAT w ECM, pause, irqbalance.</p></li>
+      <li><span class="st">6</span><h3>Pełny port OpenWrt</h3><p>Router ze wszystkimi funkcjami: routing z NAT, firewall, oba radia. Pierwszy kandydat już jest: NSS + ECM routuje 1G przy ~0% CPU. Do tego łącze 2,5G z pause i OC 1392. Przeszkodą jest RAM przy dwóch radiach, więc start dopiero po kroku 3.</p><span class="dec">decyzja: start pełnego portu po pracach nad RAM</span></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <details><summary>Wszystkie liczby (tabele)</summary><div class="scroll" id="tables"></div></details>
+  <p class="cap">Uwaga do porównań: nsstest11 sam podkręcał CPU do 1296 MHz (schedutil), więc jego wyniki ruchu do routera są zawyżone względem cpooltest5 (1008). Wyniki routingu z NSS są czyste. Pojedyncze przebiegi iperf3 mają szum ok. 5–10%.</p>
+</div></section>
+
+<script>
+{
+const NAT=[["internet → PC, 1 strumień",916,1,340,60],["PC → internet, 1 strumień",910,0,658,91],["internet → PC, 4 strumienie",917,0,411,93],["PC → internet, 4 strumienie",910,0,678,90]];
+const DNAT=[68.8,220,66.5,178];
+const OC=[[1008,6775,"fabryczny zegar"],[1392,9368,"+38%, zalecane do pracy"],[1512,10165,"+50%; 10 min bez błędów, ale 2 zawieszenia"]];
+// mode, MHz, test -> [Mbit/s, c0 kernel, c0 packets, c1 kernel, c1 packets]
+const CORE={
+ "A":{name:"irqbalance",note:"maska 3 → wszystko na CPU0",
+  1008:[[525,3,84,82,0],[638,18,80,26,0],[322,0,99,17,0],[475,0,97,75,0]],
+  1392:[[590,3,79,97,0],[696,21,76,26,0],[325,0,99,16,0],[555,1,97,75,0]]},
+ "B":{name:"bez irqbalance",note:"rozkład z forka: kolejka 1 na CPU1",
+  1008:[[451,6,11,63,32],[680,16,82,34,0],[480,42,16,9,89],[864,38,58,21,63]],
+  1392:[[497,0,7,67,32],[716,10,11,29,69],[677,77,21,48,50],[898,49,44,18,76]]},
+ "C":{name:"bez irqbalance + packet steering",note:"RPS na eth0 i br-lan",
+  1008:[[460,6,7,60,35],[774,37,12,16,81],[432,31,14,1,96],[832,57,37,12,85]],
+  1392:[[503,6,8,60,33],[835,63,16,4,89],[670,74,19,39,60],[874,73,21,2,96]]}};
+const TESTS=["router → PC, 1 str.","PC → router, 1 str.","router → PC, 4 str.","PC → router, 4 str."];
+const BIDIR=[["Łącze 1G, TCP",5.9,915],["Łącze 2,5G, TCP",160,924],["Łącze 2,5G, UDP 2×900M (liczniki routera)",767,927]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf=n=>n.toLocaleString("pl-PL");
+
+// NSS routing rows, scale 0..1000 with the 1G ceiling line
+const pct=v=>(100*v/1000).toFixed(1)+"%";
+document.getElementById("nat").innerHTML=NAT.map((r,i)=>`<div class="row"><div class="lab">${esc(r[0])}</div><div class="bars">
+ <div class="bar"><div class="track"><div class="fill" style="width:${pct(r[1])};background:var(--s1)" data-tip="NSS: ${r[1]} Mbit/s, CPU ${r[2]}%"></div>${i==0?'<div class="ref" style="left:94%"><span class="reflab">sufit TCP na 1G</span></div>':'<div class="ref" style="left:94%"></div>'}</div><div class="val">${r[1]} <i>· CPU ${r[2]}%</i></div></div>
+ <div class="bar"><div class="track"><div class="fill" style="width:${pct(r[3])};background:var(--s2)" data-tip="bez NSS: ${r[3]} Mbit/s, CPU ${r[4]}%; podwójny NAT z NSS: ${DNAT[i]} Mbit/s"></div><div class="ref" style="left:94%"></div></div><div class="val">${r[3]} <i>· CPU ${r[4]}%</i></div></div>
+</div></div>`).join("");
+
+// bidirectional, scale 0..2500, refs at 1000 and 2500
+document.getElementById("bidir").innerHTML=BIDIR.map((r,i)=>{const t=r[1]+r[2];return `<div class="row"><div class="lab">${esc(r[0])}</div><div class="bar"><div class="track" style="height:18px">
+ <div class="fill" style="width:${(100*r[1]/2500).toFixed(2)}%;background:var(--s1);border-radius:0" data-tip="VM → PC: ${nf(r[1])} Mbit/s"></div>
+ <div class="fill" style="left:calc(${(100*r[1]/2500).toFixed(2)}% + 2px);width:${(100*r[2]/2500).toFixed(2)}%;background:var(--s2)" data-tip="PC → VM: ${nf(r[2])} Mbit/s"></div>
+ <div class="ref" style="left:40%">${i==0?'<span class="reflab">1G</span>':''}</div><div class="ref" style="left:99.6%">${i==0?'<span class="reflab" style="transform:translateX(-100%)">2,5G</span>':''}</div>
+ </div><div class="val">${nf(Math.round(t))} <i>Mbit/s</i></div></div></div>`}).join("");
+
+// core load rows
+const coreBar=(k,p)=>`<div class="seg" data-tip="jądro ${k}%, pakiety ${p}%, wolne ${100-k-p}%"><div style="width:${p}%;background:var(--pk)"></div><div style="width:${k}%;background:var(--kr)"></div></div>`;
+function drawCores(f){
+ document.getElementById("cores").innerHTML=Object.values(CORE).map(m=>`<div class="mode">${esc(m.name)} <small>· ${esc(m.note)}</small></div>`+m[f].map((r,i)=>`<div class="crow">
+  <div>${TESTS[i]}</div>
+  <div class="bar"><div class="track"><div class="fill" style="width:${(100*r[0]/1000).toFixed(1)}%;background:var(--s1)" data-tip="${r[0]} Mbit/s przy ${f} MHz"></div></div><div class="val">${r[0]} <i>Mbit/s</i></div></div>
+  <div><div class="core"><span>CPU0</span>${coreBar(r[1],r[2])}<span>${r[1]+r[2]}%</span></div><div class="core"><span>CPU1</span>${coreBar(r[3],r[4])}<span>${r[3]+r[4]}%</span></div></div>
+ </div>`).join("")).join("");
+ for(const b of ["1008","1392"]) document.getElementById("f"+b).setAttribute("aria-pressed",String(b==String(f)));
+}
+let freq=1392;
+try{const s=localStorage.getItem("mr80x-freq");if(s==="1008"||s==="1392")freq=+s}catch(e){}
+drawCores(freq);
+for(const b of [1008,1392]) document.getElementById("f"+b).addEventListener("click",()=>{freq=b;drawCores(b);try{localStorage.setItem("mr80x-freq",String(b))}catch(e){}});
+
+// OC curve (SVG, real pixel size)
+const oc=document.getElementById("oc");
+function drawOC(){
+ const W=oc.clientWidth,H=oc.clientHeight,m={l:52,r:18,t:26,b:40};
+ const x0=950,x1=1650,y1=11500;
+ const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-v/y1*(H-m.t-m.b);
+ const xt=W<520?[1008,1200,1392,1608]:[1008,1104,1200,1296,1392,1512,1608];
+ let s="";
+ for(const v of [0,2500,5000,7500,10000]) s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${nf(v)}</text>`;
+ for(const v of xt) s+=`<text x="${X(v)}" y="${H-m.b+20}" text-anchor="middle">${v}</text>`;
+ s+=`<text x="${W-m.r}" y="${H-6}" text-anchor="end">MHz</text>`;
+ s+=`<line x1="${X(1008)}" y1="${Y(6775)}" x2="${X(1608)}" y2="${Y(6775*1608/1008)}" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+ s+=`<polyline fill="none" stroke="var(--s1)" stroke-width="2" points="${OC.map(p=>X(p[0])+","+Y(p[1])).join(" ")}"/>`;
+ for(const p of OC){s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6" fill="var(--s1)" stroke="var(--bg)" stroke-width="2"/><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="18" fill="transparent" data-tip="${p[0]} MHz: ${nf(p[1])} CoreMark (${esc(p[2])})"/>`;
+  s+=`<text x="${X(p[0])}" y="${Y(p[1])-14}" text-anchor="middle" style="fill:var(--ink)">${nf(p[1])}</text>`}
+ const cx=X(1608),cy=Y(6775*1608/1008);
+ s+=`<g data-tip="1608 MHz: crash jądra w mniej niż 1 s"><circle cx="${cx}" cy="${cy}" r="18" fill="transparent"/><path d="M${cx-6} ${cy-6}L${cx+6} ${cy+6}M${cx+6} ${cy-6}L${cx-6} ${cy+6}" stroke="var(--crit)" stroke-width="3" stroke-linecap="round"/></g><text x="${cx}" y="${cy-14}" text-anchor="middle" style="fill:var(--crit)">crash</text>`;
+ s+=`<circle cx="${X(1512)}" cy="${Y(10165)}" r="10" fill="none" stroke="var(--crit)" stroke-width="2"/>`;
+ oc.innerHTML=`<svg role="img" aria-label="CoreMark rośnie liniowo z zegarem: 6775 przy 1008, 9368 przy 1392, 10165 przy 1512 MHz; 1608 MHz crash">${s}</svg>`;
+}
+const roOC=new ResizeObserver(drawOC);roOC.observe(oc);
+
+// tables
+const T=(head,rows)=>`<table><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+let html="<h3>Routing przez router (nsstest11, łącze 1G)</h3>"+T(["test","NSS Mbit/s","CPU %","bez NSS Mbit/s","CPU %","podwójny NAT Mbit/s"],NAT.map((r,i)=>[r[0],r[1],r[2],r[3],r[4],DNAT[i]]));
+html+="<h3>CoreMark</h3>"+T(["MHz","realny zegar (perf)","CoreMark","zysk"],[[1008,"1,007 GHz","6 775","–"],[1392,"1,392 GHz","9 368","+38%"],[1512,"1,512 GHz","10 165","+50%"],["1512, 10 min","1,510 GHz","śr. 10 178 (26 przebiegów, 0 błędów)","+50%"],[1608,"–","crash < 1 s","–"]]);
+html+="<h3>Obciążenie rdzeni (nssmax, ruch do routera)</h3>"+T(["tryb","MHz","test","Mbit/s","CPU0 jądro/pakiety","CPU1 jądro/pakiety"],Object.values(CORE).flatMap(m=>[1008,1392].flatMap(f=>m[f].map((r,i)=>[m.name,f,TESTS[i],r[0],r[1]+" / "+r[2],r[3]+" / "+r[4]]))));
+html+="<h3>Ruch do routera bez NSS (cpooltest5, 1008 MHz)</h3>"+T(["test","Mbit/s"],[["router → PC, 1 str.",451],["PC → router, 1 str.",743],["router → PC, 4 str.",391],["PC → router, 4 str.",784]]);
+html+="<h3>W obie strony naraz</h3>"+T(["układ","VM → PC","PC → VM","razem"],BIDIR.map(r=>[r[0],r[1],r[2],Math.round(r[1]+r[2])]));
+html+="<h3>RAM</h3>"+T(["coherent_pool","pule atomowe DMA"],[["2M (stock)","3 × 2048 KiB = 6 MiB"],["512K (cpooltest5)","3 × 512 KiB = 1,5 MiB"]]);
+document.getElementById("tables").innerHTML=html;
+
+// one shared tooltip for every [data-tip]
+const tip=document.getElementById("tip");
+document.addEventListener("pointermove",e=>{const t=e.target.closest?e.target.closest("[data-tip]"):null;if(!t){tip.hidden=true;return}
+ tip.textContent=t.getAttribute("data-tip");tip.hidden=false;const w=tip.offsetWidth;let x=e.clientX+14;if(x+w>innerWidth-8)x=e.clientX-w-14;tip.style.left=Math.max(8,x)+"px";tip.style.top=(e.clientY+16)+"px"});
+document.addEventListener("pointerleave",()=>{tip.hidden=true});
+}
+</script>

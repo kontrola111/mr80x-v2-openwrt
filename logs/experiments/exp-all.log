@@ -1,0 +1,23 @@
+Z https://git.openwrt.org/openwrt/openwrt
+   22c74e20..a396f385  main       -> upstream/main
+Przygotowywanie drzewa roboczego (oddzielone HEAD a396f385)
+Aktualizowanie plików:  36% (4045/11110)Aktualizowanie plików:  37% (4111/11110)Aktualizowanie plików:  38% (4222/11110)Aktualizowanie plików:  39% (4333/11110)Aktualizowanie plików:  40% (4444/11110)Aktualizowanie plików:  41% (4556/11110)Aktualizowanie plików:  42% (4667/11110)Aktualizowanie plików:  43% (4778/11110)Aktualizowanie plików:  44% (4889/11110)Aktualizowanie plików:  45% (5000/11110)Aktualizowanie plików:  46% (5111/11110)Aktualizowanie plików:  47% (5222/11110)Aktualizowanie plików:  48% (5333/11110)Aktualizowanie plików:  49% (5444/11110)Aktualizowanie plików:  50% (5555/11110)Aktualizowanie plików:  51% (5667/11110)Aktualizowanie plików:  52% (5778/11110)Aktualizowanie plików:  53% (5889/11110)Aktualizowanie plików:  54% (6000/11110)Aktualizowanie plików:  55% (6111/11110)Aktualizowanie plików:  56% (6222/11110)Aktualizowanie plików:  57% (6333/11110)Aktualizowanie plików:  58% (6444/11110)Aktualizowanie plików:  59% (6555/11110)Aktualizowanie plików:  60% (6666/11110)Aktualizowanie plików:  61% (6778/11110)Aktualizowanie plików:  62% (6889/11110)Aktualizowanie plików:  63% (7000/11110)Aktualizowanie plików:  64% (7111/11110)Aktualizowanie plików:  65% (7222/11110)Aktualizowanie plików:  66% (7333/11110)Aktualizowanie plików:  67% (7444/11110)Aktualizowanie plików:  68% (7555/11110)Aktualizowanie plików:  69% (7666/11110)Aktualizowanie plików:  70% (7777/11110)Aktualizowanie plików:  70% (7814/11110)Aktualizowanie plików:  71% (7889/11110)Aktualizowanie plików:  72% (8000/11110)Aktualizowanie plików:  73% (8111/11110)Aktualizowanie plików:  74% (8222/11110)Aktualizowanie plików:  75% (8333/11110)Aktualizowanie plików:  76% (8444/11110)Aktualizowanie plików:  77% (8555/11110)Aktualizowanie plików:  78% (8666/11110)Aktualizowanie plików:  79% (8777/11110)Aktualizowanie plików:  80% (8888/11110)Aktualizowanie plików:  81% (9000/11110)Aktualizowanie plików:  82% (9111/11110)Aktualizowanie plików:  83% (9222/11110)Aktualizowanie plików:  84% (9333/11110)Aktualizowanie plików:  85% (9444/11110)Aktualizowanie plików:  86% (9555/11110)Aktualizowanie plików:  87% (9666/11110)Aktualizowanie plików:  88% (9777/11110)Aktualizowanie plików:  89% (9888/11110)Aktualizowanie plików:  90% (9999/11110)Aktualizowanie plików:  91% (10111/11110)Aktualizowanie plików:  92% (10222/11110)Aktualizowanie plików:  93% (10333/11110)Aktualizowanie plików:  94% (10444/11110)Aktualizowanie plików:  95% (10555/11110)Aktualizowanie plików:  96% (10666/11110)Aktualizowanie plików:  97% (10777/11110)Aktualizowanie plików:  98% (10888/11110)Aktualizowanie plików:  99% (10999/11110)Aktualizowanie plików: 100% (11110/11110)Aktualizowanie plików: 100% (11110/11110), gotowe.
+HEAD wskazuje teraz a396f385 generic: add ARM64_ERRATUM_2738461
+id: Overclock  drzewo: /home/claude/openwrt-exp-upstream @ a396f385  kernel: linux-6.18.66
+DTB w .itb: zgodny
+bootargs-append: bootargs-append = " root=/dev/ubiblock0_1 coherent_pool=2M"
+notifier IPQ5018 (OC): 1
+turbo OPP: 7  nss node: 0
+q6v5_wcss/wifi status: 
+nss reserved: reg = <0x00 0x40000000 0x00 0x00>
+jest: /usr/sbin/mr80x-oc
+jest: /usr/bin/apk
+jest: /usr/sbin/uhttpd
+jest: /usr/sbin/px5g
+jest: /www/luci-static/resources/view/package-manager.js
+jest: /usr/sbin/dnsmasq
+jest: /sbin/fw4
+brak: /lib/firmware/qca-nss0-retail.bin
+brak: /etc/init.d/nss
+jest: /etc/modules.conf
+OK Overclock

@@ -1,0 +1,2030 @@
+
+[16:07:35] [client] timed out, ponawiam za 5 s
+
+[16:07:45] [client] timed out, ponawiam za 5 s
+
+[16:07:55] [client] timed out, ponawiam za 5 s
+
+[16:08:05] [client] timed out, ponawiam za 5 s
+
+[16:08:15] [client] timed out, ponawiam za 5 s
+
+[16:08:25] [client] timed out, ponawiam za 5 s
+
+[16:08:35] [client] timed out, ponawiam za 5 s
+
+[16:08:45] [client] timed out, ponawiam za 5 s
+
+[16:08:55] [client] timed out, ponawiam za 5 s
+
+[16:09:05] [client] timed out, ponawiam za 5 s
+
+[16:09:12] [client] polaczono
+
+[16:15:23] [client] polaczono
+[16:16:48] 
+[16:16:48] root@MR80X-AP:~# reboot
+[16:16:49] [  250.396622] procd: - shutdown -
+[16:16:49] root@MR80X-AP:~# [  251.233344] br-lan: port 1(lan1) entered disabled state
+[16:16:50] [  251.234109] br-lan: port 1(lan1) entered disabled state
+[16:16:50] [  251.243298] rtl8365mb-mdio 90000.mdio-1:1d lan1: left allmulticast mode
+[16:16:50] [  251.243378] rtl8365mb-mdio 90000.mdio-1:1d lan1: left promiscuous mode
+[16:16:50] [  251.249526] br-lan: port 1(lan1) entered disabled state
+[16:16:50] [  251.272259] br-lan: port 2(lan2) entered disabled state
+[16:16:50] [  251.272778] br-lan: port 3(lan3) entered disabled state
+[16:16:50] [  251.276687] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Down
+[16:16:50] [  251.287624] br-lan: port 4(wan) entered disabled state
+[16:16:50] [  251.290111] rtl8365mb-mdio 90000.mdio-1:1d lan2: left allmulticast mode
+[16:16:50] [  251.292488] rtl8365mb-mdio 90000.mdio-1:1d lan2: left promiscuous mode
+[16:16:50] [  251.299361] br-lan: port 2(lan2) entered disabled state
+[16:16:50] [  251.326543] rtl8365mb-mdio 90000.mdio-1:1d lan3: left allmulticast mode
+[16:16:50] [  251.326621] rtl8365mb-mdio 90000.mdio-1:1d lan3: left promiscuous mode
+[16:16:50] [  251.332230] br-lan: port 3(lan3) entered disabled state
+[16:16:50] [  251.357088] rtl8365mb-mdio 90000.mdio-1:1d wan: left allmulticast mode
+[16:16:50] [  251.357145] ipq5018-gmac-dwmac 39d00000.ethernet eth1: left allmulticast mode
+[16:16:50] [  251.362547] rtl8365mb-mdio 90000.mdio-1:1d wan: left promiscuous mode
+[16:16:50] [  251.369889] ipq5018-gmac-dwmac 39d00000.ethernet eth1: left promiscuous mode
+[16:16:50] [  251.376527] br-lan: port 4(wan) entered disabled state
+[16:16:50] [  251.411185] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Down
+[16:16:50] [  252.145763] procd: /etc/rc.d/K90umount: umount: tmpfs busy - remounted read-only
+[16:16:50] [  252.146022] UBIFS (ubi1:0): un-mount UBI device 1
+[16:16:50] [  252.154179] procd: /etc/rc.d/K90umount: umount: can't remount tmpfs read-only
+[16:16:50] [  252.168267] procd: - SIGTERM processes -
+[16:16:51] [  253.177500] procd: - SIGKILL processes -
+[16:16:52] [  254.177989] procd: - reboot -
+[16:16:54] [  255.387928] remoteproc remoteproc0: stopped remote processor cd00000.remoteproc
+[16:16:54] [  255.387991] remoteproc remoteproc1: stopped remote processor pd-1
+[16:16:54] [�
+[16:16:56] 
+[16:16:56] U-Boot 2016.01 (Sep 20 2024 - 11:15:06 +0800)
+[16:16:56] 
+[16:16:56] DRAM:  smem ram ptable found: ver: 1 len: 4
+[16:16:56] 256 MiB
+[16:16:56] USB: Node Not found, skipping initialization
+[16:16:56] NAND:  QPIC controller support serial NAND
+[16:16:56] ID = 7f7f11c8
+[16:16:56] Vendor = c8
+[16:16:56] Device = 11
+[16:16:56] Serial Nand Device Found With ID : 0xc8 0x11
+[16:16:56] Serial NAND device Manufacturer:F50D1G41LB(2M)
+[16:16:56] Device Size:128 MiB, Page size:2048, Spare Size:64, ECC:4-bit
+[16:16:56] SF: Unsupported flash IDs: manuf 00, jedec 0000, ext_jedec 0000
+[16:16:56] ipq_spi: SPI Flash not found (bus/cs/speed/mode) = (0/0/48000000/0)
+[16:16:56] 128 MiB
+[16:16:56] MMC:   sdhci: Node Not found, skipping initialization
+[16:16:56] 
+[16:16:56] PCI0 is not defined in the device tree
+[16:16:56] PCI1 is not defined in the device tree
+[16:16:56] In:    serial@78AF000
+[16:16:56] Out:   serial@78AF000
+[16:16:56] Err:   serial@78AF000
+[16:16:56] machid: 8040000
+[16:16:56] eth0 MAC Address from ART is not valid
+[16:16:56] eth1 MAC Address from ART is not valid
+[16:16:56] led_gpio init done~
+[16:16:56] button_init done~
+[16:16:56] Hit any key to stop autoboot:  1  0 
+[16:16:57] 
+[16:16:57] Net:   cmbblk is stable 5
+[16:16:57] MAC0 addr:0:11:22:33:44:55
+[16:16:58] PHY ID1: 0x4d
+[16:16:58] PHY ID2: 0xd0c0
+[16:16:58] MAC1 addr:0:11:22:33:44:56
+[16:16:58] rtk_switch_init ret = 0!!!!!!!!!!!!
+[16:16:59] phyPatch set Done.
+[16:16:59] rtk_vlan_init ret = 0!!!!!!!!!!!!
+[16:16:59] Set RTL8367S SGMII 2.5Gbps
+[16:17:00] rtk_port_macForceLinkExt_set port 16 ret = 0!!!!!!!!!!!!
+[16:17:00] rtk_port_sgmiiNway_set port 16 ret = 0!!!!!!!!!!!!
+[16:17:00] rtk_port_macForceLinkExt_set port 17 ret = 3!!!!!!!!!!!!
+[16:17:00] rtk_port_sgmiiNway_set port 17 ret = 3!!!!!!!!!!!!
+[16:17:00] ..............probe rtk switch 0
+[16:17:00] eth0, eth1
+[16:17:00] IPQ5018#  <INTERRUPT>
+[16:17:01] IPQ5018# setenv ipaddr 192.168.1.111; setenv serverip 192.168.1.100; tftpboot 0x44000000 mr80x-v2-2g-dumbap-best-6.18.66-initramfs.itb
+[16:17:08] Trying eth0
+[16:17:08] eth0  Down Speed :10 Half duplex
+[16:17:08] FAIL
+[16:17:08] Trying eth1
+[16:17:08] RTL8367sc port0 not link!!!
+[16:17:08] RTL8367SSC Port1  test link 
+[16:17:08] RTL8367sc port2 not link!!!
+[16:17:08] RTL8367sc port3 not link!!!
+[16:17:08] RTL8367sc port4 not link!!!
+[16:17:08] Using eth1 device
+[16:17:08] TFTP from server 192.168.1.100; our IP address is 192.168.1.111
+[16:17:08] Filename 'mr80x-v2-2g-dumbap-best-6.18.66-initramfs.itb'.
+[16:17:08] Load address: 0x44000000
+[16:17:08] Loading: *
+[16:17:08] Got TFTP_OACK: TFTP remote port: changes from 69 to 55247
+[16:17:08] #################################################################
+[16:17:08] 	 #################################################################
+[16:17:08] 	 #################################################################
+[16:17:08] 	 #################################################################
+[16:17:08] 	 #################################################################
+[16:17:08] 	 #################################################################
+[16:17:08] 	 #################################################################
+[16:17:08] 	 #################################################################
+[16:17:08] 	 #################################################################
+[16:17:08] 	 #################################################################
+[16:17:08] 	 #################################################################
+[16:17:08] 	 #################################################################
+[16:17:08] 	 #################################################################
+[16:17:08] 	 #################################################################
+[16:17:08] 	 #########################################################
+[16:17:08] 	 11.8 MiB/s
+[16:17:08] done
+[16:17:08] Bytes transferred = 14183628 (d86ccc hex)
+[16:17:08] ==halt come to ipq_mac_reset
+[16:17:08] IPQ5018# bootm 0x44000000
+[16:17:08] ## Loading kernel from FIT Image at 44000000 ...
+[16:17:08]    Using 'config@mp02.1' configuration
+[16:17:08]    Trying 'kernel-1' kernel subimage
+[16:17:08]      Description:  ARM64 OpenWrt Linux-6.18.66
+[16:17:08]      Type:         Kernel Image
+[16:17:09]      Compression:  lzma compressed
+[16:17:09]      Data Start:   0x440000e8
+[16:17:09]      Data Size:    14156200 Bytes = 13.5 MiB
+[16:17:09]      Architecture: AArch64
+[16:17:09]      OS:           Linux
+[16:17:09]      Load Address: 0x41000000
+[16:17:09]      Entry Point:  0x41000000
+[16:17:09]      Hash algo:    crc32
+[16:17:09]      Hash value:   dde5bf15
+[16:17:09]      Hash algo:    sha1
+[16:17:09]      Hash value:   ba469ca03926b2c0ad25952ce8fb0f0fe1956069
+[16:17:09]    Verifying Hash Integrity ... crc32+ sha1+ OK
+[16:17:09] ## Loading fdt from FIT Image at 44000000 ...
+[16:17:09]    Using 'config@mp02.1' configuration
+[16:17:09]    Trying 'fdt-1' fdt subimage
+[16:17:09]      Description:  ARM64 OpenWrt mercusys_mr80x-v2 device tree blob
+[16:17:09]      Type:         Flat Device Tree
+[16:17:09]      Compression:  uncompressed
+[16:17:09]      Data Start:   0x44d803d4
+[16:17:09]      Data Size:    26021 Bytes = 25.4 KiB
+[16:17:09]      Architecture: AArch64
+[16:17:09]      Hash algo:    crc32
+[16:17:09]      Hash value:   e4211982
+[16:17:09]      Hash algo:    sha1
+[16:17:09]      Hash value:   1f666db8074580debde8f0ec13fd16170a104384
+[16:17:09]    Verifying Hash Integrity ... crc32+ sha1+ OK
+[16:17:09]    Booting using the fdt blob at 0x44d803d4
+[16:17:09]    Uncompressing Kernel Image ... OK
+[16:17:13]    Loading Device Tree to 4a3f6000, end 4a3ff5a4 ... OK
+[16:17:13] fdt_fixup_qpic: QPIC: unable to find node '/soc/qpic-nand@79b0000'
+[16:17:13] Could not find PCI in device tree
+[16:17:13] Could not find PCI in device tree
+[16:17:13] Using machid 0x8040000 from environment
+[16:17:13] 
+[16:17:13] Starting kernel ...
+[16:17:13] 
+[16:17:13] Jumping to AARCH64 kernel via monitor
+[16:17:13] [    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51af8014]
+[16:17:14] [    0.000000] Linux version 6.18.66 (builder@buildhost) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 15.3.0 toolchain-97227fbed8) 15.3.0, GNU ld (GNU Binutils) 2.46.1) #0 SMP Thu Dec  3 20:52:17 2026
+[16:17:14] [    0.000000] Machine model: MERCUSYS MR80X v2
+[16:17:14] [    0.000000] OF: reserved mem: 0x000000004a400000..0x000000004a7fffff (4096 KiB) nomap non-reusable tz_apps@4a400000
+[16:17:14] [    0.000000] OF: reserved mem: 0x000000004a800000..0x000000004a9fffff (2048 KiB) nomap non-reusable bootloader@4a800000
+[16:17:14] [    0.000000] OF: reserved mem: 0x000000004aa00000..0x000000004aafffff (1024 KiB) nomap non-reusable sbl@4aa00000
+[16:17:14] [    0.000000] OF: reserved mem: 0x000000004ab00000..0x000000004abfffff (1024 KiB) nomap non-reusable smem@4ab00000
+[16:17:14] [    0.000000] OF: reserved mem: 0x000000004ac00000..0x000000004adfffff (2048 KiB) nomap non-reusable tz@4ac00000
+[16:17:14] [    0.000000] OF: reserved mem: 0x000000004b000000..0x000000004dffffff (49152 KiB) nomap non-reusable wcss@4b000000
+[16:17:14] [    0.000000] Zone ranges:
+[16:17:14] [    0.000000]   DMA      [mem 0x0000000040000000-0x000000004fffffff]
+[16:17:14] [    0.000000]   DMA32    empty
+[16:17:14] [    0.000000]   Normal   empty
+[16:17:14] [    0.000000] Movable zone start for each node
+[16:17:14] [    0.000000] Early memory node ranges
+[16:17:14] [    0.000000]   node   0: [mem 0x0000000040000000-0x000000004a3fffff]
+[16:17:14] [    0.000000]   node   0: [mem 0x000000004a400000-0x000000004adfffff]
+[16:17:14] [    0.000000]   node   0: [mem 0x000000004ae00000-0x000000004affffff]
+[16:17:14] [    0.000000]   node   0: [mem 0x000000004b000000-0x000000004dffffff]
+[16:17:14] [    0.000000]   node   0: [mem 0x000000004e000000-0x000000004fffffff]
+[16:17:14] [    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000004fffffff]
+[16:17:14] [    0.000000] psci: probing for conduit method from DT.
+[16:17:14] [    0.000000] psci: PSCIv1.0 detected in firmware.
+[16:17:14] [    0.000000] psci: Using standard PSCI v0.2 function IDs
+[16:17:14] [    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[16:17:14] [    0.000000] psci: SMC Calling Convention v1.0
+[16:17:14] [    0.000000] psci: OSI mode supported.
+[16:17:14] [    0.000000] psci: [Firmware Bug]: failed to set PC mode: -1
+[16:17:14] [    0.000000] percpu: Embedded 21 pages/cpu s46808 r8192 d31016 u86016
+[16:17:14] [    0.000000] Detected VIPT I-cache on CPU0
+[16:17:14] [    0.000000] CPU features: detected: Spectre-v4
+[16:17:14] [    0.000000] alternatives: applying boot alternatives
+[16:17:14] [    0.000000] Kernel command line:  root=/dev/ubiblock0_1 swiotlb=1 coherent_pool=512K
+[16:17:14] [    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[16:17:14] [    0.000000] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[16:17:14] [    0.000000] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[16:17:14] [    0.000000] software IO TLB: area num 2.
+[16:17:14] [    0.000000] software IO TLB: SWIOTLB bounce buffer size roundup to 0MB
+[16:17:14] [    0.000000] software IO TLB: mapped [mem 0x000000004fe5f000-0x000000004fedf000] (0MB)
+[16:17:14] [    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 65536
+[16:17:14] [    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[16:17:14] [    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[16:17:14] [    0.000000] rcu: Hierarchical RCU implementation.
+[16:17:14] [    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=4 to nr_cpu_ids=2.
+[16:17:14] [    0.000000] 	Tracing variant of Tasks RCU enabled.
+[16:17:14] [    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[16:17:14] [    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[16:17:14] [    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[16:17:14] [    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[16:17:14] [    0.000000] Root IRQ handler: gic_handle_irq
+[16:17:14] [    0.000000] GICv2m: range[mem 0x0b00a000-0x0b00aff7], SPI[448:479]
+[16:17:14] [    0.000000] GICv2m: range[mem 0x0b00b000-0x0b00bff7], SPI[480:511]
+[16:17:14] [    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[16:17:14] [    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[16:17:14] [    0.000000] arch_timer: cp15 timer running at 24.00MHz (virt).
+[16:17:14] [    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[16:17:14] [    0.000001] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[16:17:14] [    0.000409] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=240000)
+[16:17:14] [    0.000430] pid_max: default: 32768 minimum: 301
+[16:17:14] [    0.004668] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[16:17:14] [    0.004686] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[16:17:14] [    0.015494] rcu: Hierarchical SRCU implementation.
+[16:17:14] [    0.015509] rcu: 	Max phase no-delay instances is 1000.
+[16:17:14] [    0.016157] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[16:17:14] [    0.016781] smp: Bringing up secondary CPUs ...
+[16:17:14] [    0.017908] Detected VIPT I-cache on CPU1
+[16:17:14] [    0.018079] CPU1: Booted secondary processor 0x0000000001 [0x51af8014]
+[16:17:14] [    0.018292] smp: Brought up 1 node, 2 CPUs
+[16:17:14] [    0.018311] SMP: Total of 2 processors activated.
+[16:17:14] [    0.018316] CPU: All CPU(s) started at EL1
+[16:17:14] [    0.018322] CPU features: detected: 32-bit EL0 Support
+[16:17:14] [    0.018329] CPU features: detected: CRC32 instructions
+[16:17:14] [    0.018342] CPU features: detected: PMUv3
+[16:17:14] [    0.018401] alternatives: applying system-wide alternatives
+[16:17:14] [    0.018678] CPU features: emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching
+[16:17:14] [    0.018987] Memory: 171320K/262144K available (9024K kernel code, 916K rwdata, 3000K rodata, 10560K init, 276K bss, 89184K reserved, 0K cma-reserved)
+[16:17:14] [    0.025838] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[16:17:14] [    0.025918] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[16:17:14] [    0.026066] 26768 pages in range for non-PLT usage
+[16:17:14] [    0.026074] 518288 pages in range for PLT usage
+[16:17:14] [    0.028423] pinctrl core: initialized pinctrl subsystem
+[16:17:14] [    0.033890] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[16:17:14] [    0.034729] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+[16:17:14] [    0.034836] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[16:17:14] [    0.034929] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[16:17:14] [    0.035530] thermal_sys: Registered thermal governor 'step_wise'
+[16:17:14] [    0.035721] cpuidle: using governor menu
+[16:17:14] [    0.036036] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[16:17:14] [    0.036153] ASID allocator initialised with 65536 entries
+[16:17:14] [    0.040857] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@9b000
+[16:17:14] [    0.040893] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[16:17:14] [    0.040915] /soc@0/clock-controller@9b000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[16:17:14] [    0.041015] /soc@0/clock-controller@1800000: Fixed dependency cycle(s) with /soc@0/ethernet-pcs@98000
+[16:17:14] [    0.041099] /soc@0/interrupt-controller@b000000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@b000000
+[16:17:14] [    0.041934] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@9b000
+[16:17:14] [    0.041960] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[16:17:14] [    0.042147] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@9b000
+[16:17:14] [    0.042289] /soc@0/clock-controller@9b000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[16:17:14] [    0.046309] /soc@0/clock-controller@9b000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[16:17:14] [    0.046410] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[16:17:14] [    0.046656] /soc@0/clock-controller@1800000: Fixed dependency cycle(s) with /soc@0/ethernet-pcs@98000
+[16:17:14] [    0.079787] SCSI subsystem initialized
+[16:17:14] [    0.080152] usbcore: registered new interface driver usbfs
+[16:17:14] [    0.080208] usbcore: registered new interface driver hub
+[16:17:14] [    0.080265] usbcore: registered new device driver usb
+[16:17:14] [    0.080345] pps_core: LinuxPPS API ver. 1 registered
+[16:17:14] [    0.080353] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[16:17:14] [    0.080379] PTP clock support registered
+[16:17:14] [    0.080789] qcom_scm: convention: smc arm 64
+[16:17:14] [    0.083784] clocksource: Switched to clocksource arch_sys_counter
+[16:17:14] [    0.088566] NET: Registered PF_INET protocol family
+[16:17:14] [    0.088877] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[16:17:14] [    0.090958] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+[16:17:14] [    0.090996] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[16:17:14] [    0.091039] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[16:17:14] [    0.091074] TCP bind hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[16:17:14] [    0.091162] TCP: Hash tables configured (established 2048 bind 2048)
+[16:17:14] [    0.091660] MPTCP token hash table entries: 256 (order: 1, 6144 bytes, linear)
+[16:17:14] [    0.091900] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+[16:17:14] [    0.091944] UDP-Lite hash table entries: 256 (order: 2, 16384 bytes, linear)
+[16:17:14] [    0.092533] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[16:17:14] [    0.092622] PCI: CLS 0 bytes, default 64
+[16:17:14] [    0.105116] workingset: timestamp_bits=46 max_order=16 bucket_order=0
+[16:17:14] [    0.106124] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[16:17:14] [    0.106146] jffs2: version 2.2 (NAND) (SUMMARY) (LZMA) (RTIME) (CMODE_PRIORITY) (c) 2001-2006 Red Hat, Inc.
+[16:17:14] [    0.135984] Serial: 8250/16550 driver, 2 ports, IRQ sharing disabled
+[16:17:14] [    0.137686] msm_serial 78af000.serial: msm_serial: detected port #0
+[16:17:14] [    0.137829] msm_serial 78af000.serial: uartclk = 1843199
+[16:17:14] [    0.138683] 78af000.serial: ttyMSM0 at MMIO 0x78af000 (irq = 19, base_baud = 115199) is a MSM
+[16:17:14] [    0.138826] msm_serial: console setup on port #0
+[16:17:14] [    0.138896] printk: legacy console [ttyMSM0] enabled
+[16:17:14] [    1.003280] msm_serial: driver initialized
+[16:17:14] [    1.020685] loop: module loaded
+[16:17:14] [    1.028613] spi-nand spi0.0: ESMT SPI NAND was found.
+[16:17:14] [    1.028678] spi-nand spi0.0: 128 MiB, block size: 128 KiB, page size: 2048, OOB size: 64
+[16:17:15] [    1.199885] ipq5018-gmac-dwmac 39c00000.ethernet: IRQ eth_wake_irq not found
+[16:17:15] [    1.199965] ipq5018-gmac-dwmac 39c00000.ethernet: IRQ sfty not found
+[16:17:15] [    1.207074] ipq5018-gmac-dwmac 39c00000.ethernet: User ID: 0x11, Synopsys ID: 0x37
+[16:17:15] [    1.212388] ipq5018-gmac-dwmac 39c00000.ethernet: 	DWMAC1000
+[16:17:15] [    1.219810] ipq5018-gmac-dwmac 39c00000.ethernet: DMA HW capability register supported
+[16:17:15] [    1.225634] ipq5018-gmac-dwmac 39c00000.ethernet: RX Checksum Offload Engine supported
+[16:17:15] [    1.233290] ipq5018-gmac-dwmac 39c00000.ethernet: COE Type 2
+[16:17:15] [    1.241246] ipq5018-gmac-dwmac 39c00000.ethernet: TX Checksum insertion supported
+[16:17:15] [    1.247039] ipq5018-gmac-dwmac 39c00000.ethernet: Wake-Up On Lan supported
+[16:17:15] [    1.254408] ipq5018-gmac-dwmac 39c00000.ethernet: Enhanced/Alternate descriptors
+[16:17:15] [    1.261155] ipq5018-gmac-dwmac 39c00000.ethernet: Enabled extended descriptors
+[16:17:15] [    1.268720] ipq5018-gmac-dwmac 39c00000.ethernet: Ring mode enabled
+[16:17:15] [    1.275750] ipq5018-gmac-dwmac 39c00000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[16:17:15] [    1.281908] ipq5018-gmac-dwmac 39c00000.ethernet: device MAC address 00:11:22:xx:xx:xx
+[16:17:15] [    1.293206] ipq5018-gmac-dwmac 39d00000.ethernet: IRQ eth_wake_irq not found
+[16:17:15] [    1.298383] ipq5018-gmac-dwmac 39d00000.ethernet: IRQ sfty not found
+[16:17:15] [    1.306576] ipq5018-gmac-dwmac 39d00000.ethernet: User ID: 0x11, Synopsys ID: 0x37
+[16:17:15] [    1.311861] ipq5018-gmac-dwmac 39d00000.ethernet: 	DWMAC1000
+[16:17:15] [    1.319284] ipq5018-gmac-dwmac 39d00000.ethernet: DMA HW capability register supported
+[16:17:15] [    1.325090] ipq5018-gmac-dwmac 39d00000.ethernet: RX Checksum Offload Engine supported
+[16:17:15] [    1.332770] ipq5018-gmac-dwmac 39d00000.ethernet: COE Type 2
+[16:17:15] [    1.340712] ipq5018-gmac-dwmac 39d00000.ethernet: TX Checksum insertion supported
+[16:17:15] [    1.346507] ipq5018-gmac-dwmac 39d00000.ethernet: Wake-Up On Lan supported
+[16:17:15] [    1.353887] ipq5018-gmac-dwmac 39d00000.ethernet: Enhanced/Alternate descriptors
+[16:17:15] [    1.360634] ipq5018-gmac-dwmac 39d00000.ethernet: Enabled extended descriptors
+[16:17:15] [    1.368204] ipq5018-gmac-dwmac 39d00000.ethernet: Ring mode enabled
+[16:17:15] [    1.375232] ipq5018-gmac-dwmac 39d00000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[16:17:15] [    1.381406] ipq5018-gmac-dwmac 39d00000.ethernet: device MAC address fa:25:08:xx:xx:xx
+[16:17:15] [    1.392332] i2c_dev: i2c /dev entries driver
+[16:17:15] [    1.402763] sdhci: Secure Digital Host Controller Interface driver
+[16:17:15] [    1.402822] sdhci: Copyright(c) Pierre Ossman
+[16:17:15] [    1.408282] sdhci-pltfm: SDHCI platform and OF driver helper
+[16:17:15] [    1.413105] qcom_rng e3000.rng: TRNG support not detected
+[16:17:15] [    1.419730] clocksource: arch_mmio_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[16:17:15] [    1.423669] arch-timer-mmio b120000.timer: mmio timer running at 24.00MHz (virt)
+[16:17:15] [    1.436992] remoteproc remoteproc0: releasing cd00000.remoteproc
+[16:17:15] [    1.443680] hw perfevents: enabled with armv8_cortex_a53 PMU driver, 7 (0,8000003f) counters available
+[16:17:15] [    1.451369] NET: Registered PF_PACKET protocol family
+[16:17:15] [    1.457826] 8021q: 802.1Q VLAN Support v1.8
+[16:17:15] [    1.509008] spi-nand spi0.0: ESMT SPI NAND was found.
+[16:17:15] [    1.509061] spi-nand spi0.0: 128 MiB, block size: 128 KiB, page size: 2048, OOB size: 64
+[16:17:15] [    1.522298] 16 qcomsmem partitions found on MTD device spi0.0
+[16:17:15] [    1.522359] Creating 16 MTD partitions on "spi0.0":
+[16:17:15] [    1.527261] 0x000000000000-0x000000080000 : "0:sbl1"
+[16:17:15] [    1.535137] 0x000000080000-0x000000100000 : "0:mibib"
+[16:17:15] [    1.539133] 0x000000100000-0x000000140000 : "0:bootconfig"
+[16:17:15] [    1.543534] 0x000000140000-0x000000180000 : "0:bootconfig1"
+[16:17:15] [    1.549050] 0x000000180000-0x000000280000 : "0:qsee"
+[16:17:15] [    1.555977] 0x000000280000-0x0000002c0000 : "0:devcfg"
+[16:17:15] [    1.559601] 0x0000002c0000-0x000000300000 : "0:cdt"
+[16:17:15] [    1.564936] 0x000000300000-0x000000380000 : "0:appsblenv"
+[16:17:15] [    1.569797] 0x000000380000-0x0000004c0000 : "0:appsbl"
+[16:17:15] [    1.576895] 0x0000004c0000-0x0000005c0000 : "0:art"
+[16:17:15] [    1.581848] 0x0000005c0000-0x000000640000 : "0:training"
+[16:17:15] [    1.585345] 0x000000640000-0x000003040000 : "rootfs"
+[16:17:15] [    1.667498] mtd: setting mtd11 (rootfs) as root device
+[16:17:15] [    1.668295] mtdsplit: no squashfs found in "rootfs"
+[16:17:15] [    1.671625] 0x000003040000-0x000005a40000 : "rootfs_1"
+[16:17:15] [    1.754379] 0x000005a40000-0x000006280000 : "tp_data"
+[16:17:15] [    1.770898] 0x000006280000-0x0000066c0000 : "radio"
+[16:17:15] [    1.780131] 0x0000066c0000-0x000006740000 : "data"
+[16:17:15] [    1.799591] cpufreq: cpufreq_policy_online: CPU0: Running at unlisted initial frequency: 799999 kHz, changing to: 1008000 kHz
+[16:17:15] [    1.802455] remoteproc remoteproc0: cd00000.remoteproc is available
+[16:17:15] [    1.810054] qcom-q6-mpd cd00000.remoteproc: pd-1 node found
+[16:17:15] [    1.817491] remoteproc remoteproc1: pd-1 is available
+[16:17:15] [    1.821690] qcom-q6-mpd cd00000.remoteproc: pd-2 node found
+[16:17:15] [    1.828246] remoteproc remoteproc2: pd-2 is available
+[16:17:15] [    1.832204] qcom-q6-mpd cd00000.remoteproc: pd-3 node found
+[16:17:15] [    1.838772] remoteproc remoteproc3: pd-3 is available
+[16:17:15] [    1.845293] UBI: auto-attach mtd15
+[16:17:15] [    1.847920] ubi0: attaching mtd15
+[16:17:15] [    1.856362] ubi0: scanning is finished
+[16:17:15] [    1.868815] ubi0 warning: ubi_eba_init: cannot reserve enough PEBs for bad PEB handling, reserved 0, need 20
+[16:17:15] [    1.914625] ubi0: attached mtd15 (name "data", size 0 MiB)
+[16:17:15] [    1.914679] ubi0: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+[16:17:15] [    1.919022] ubi0: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+[16:17:15] [    1.925936] ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+[16:17:15] [    1.932738] ubi0: good PEBs: 4, bad PEBs: 0, corrupted PEBs: 0
+[16:17:15] [    1.939528] ubi0: user volume: 0, internal volumes: 1, max. volumes count: 128
+[16:17:15] [    1.945436] ubi0: max/mean erase counter: 1/1, WL threshold: 4096, image sequence number: 2726508014
+[16:17:15] [    1.952619] ubi0: available PEBs: 0, total reserved PEBs: 4, PEBs reserved for bad PEB handling: 0
+[16:17:15] [    1.961956] ubi0: background thread "ubi_bgt0d" started, PID 59�[    1.985201] Freeing unused kernel memory: 10560K
+[16:17:15] [    1.985427] Run /init as init process
+[16:17:16] [    2.391265] init: Console is alive
+[16:17:16] [    2.391635] init: - watchdog -
+[16:17:16] [    2.403358] kmodloader: loading kernel modules from /etc/modules-boot.d/*
+[16:17:16] [    2.412845] gpio_button_hotplug: loading out-of-tree module taints kernel.
+[16:17:16] [    2.564125] rtl8365mb-mdio 90000.mdio-1:1d: found an RTL8367S switch
+[16:17:17] [    3.676378] rtl8365mb-mdio 90000.mdio-1:1d: missing child interrupt-controller node
+[16:17:17] [    3.676424] rtl8365mb-mdio 90000.mdio-1:1d: no interrupt support
+[16:17:17] [    3.910255] rtl8365mb-mdio 90000.mdio-1:1d: configuring for fixed/2500base-x link mode
+[16:17:17] [    3.910775] rtl8365mb-mdio 90000.mdio-1:1d: Link is Up - 2.5Gbps/Full - flow control rx/tx
+[16:17:17] [    3.918272] rtl8365mb-mdio 90000.mdio-1:1d wan (uninitialized): PHY [90000.mdio-1:1d:user_mii:00] driver [RTL8365MB-VC Gigabit Ethernet] (irq=POLL)
+[16:17:17] [    3.929669] rtl8365mb-mdio 90000.mdio-1:1d lan1 (uninitialized): PHY [90000.mdio-1:1d:user_mii:01] driver [RTL8365MB-VC Gigabit Ethernet] (irq=POLL)
+[16:17:17] [    3.942564] rtl8365mb-mdio 90000.mdio-1:1d lan2 (uninitialized): PHY [90000.mdio-1:1d:user_mii:02] driver [RTL8365MB-VC Gigabit Ethernet] (irq=POLL)
+[16:17:17] [    3.956299] rtl8365mb-mdio 90000.mdio-1:1d lan3 (uninitialized): PHY [90000.mdio-1:1d:user_mii:03] driver [RTL8365MB-VC Gigabit Ethernet] (irq=POLL)
+[16:17:17] [    3.969012] DSA: tree 0 setup
+[16:17:17] [    3.984621] kmodloader: done loading kernel modules from /etc/modules-boot.d/*
+[16:17:17] [    3.990940] init: - preinit -
+[16:17:18] [    4.188152] ubi1: attaching mtd13
+[16:17:18] [    4.265836] ubi1: scanning is finished
+[16:17:18] [    4.278736] ubi1 warning: ubi_eba_init: cannot reserve enough PEBs for bad PEB handling, reserved 10, need 20
+[16:17:18] [    4.314974] ubi1: attached mtd13 (name "tp_data", size 8 MiB)
+[16:17:18] [    4.315028] ubi1: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+[16:17:18] [    4.319718] ubi1: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+[16:17:18] [    4.326546] ubi1: VID header offset: 2048 (aligned 2048), data offset: 4096
+[16:17:18] [    4.333345] ubi1: good PEBs: 66, bad PEBs: 0, corrupted PEBs: 0
+[16:17:18] [    4.340139] ubi1: user volume: 1, internal volumes: 1, max. volumes count: 128
+[16:17:18] [    4.346038] ubi1: max/mean erase counter: 10/5, WL threshold: 4096, image sequence number: 1395632162
+[16:17:18] [    4.353313] ubi1: available PEBs: 0, total reserved PEBs: 66, PEBs reserved for bad PEB handling: 10
+[16:17:18] [    4.362663] ubi1: background thread "ubi_bgt1d" started, PID 738
+[16:17:18] [    4.381896] UBIFS (ubi1:0): Mounting in unauthenticated mode
+[16:17:18] [    4.457270] UBIFS (ubi1:0): recovery needed
+[16:17:18] [    4.549492] UBIFS (ubi1:0): recovery deferred
+[16:17:18] [    4.549663] UBIFS (ubi1:0): UBIFS: mounted UBI device 1, volume 0, name "tp_data", R/O mode
+[16:17:18] [    4.552845] UBIFS (ubi1:0): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[16:17:18] [    4.561054] UBIFS (ubi1:0): FS size: 5332992 bytes (5 MiB, 42 LEBs), max 66 LEBs, journal size 1396736 bytes (1 MiB, 11 LEBs)
+[16:17:18] [    4.571103] UBIFS (ubi1:0): reserved for root: 0 bytes (0 KiB)
+[16:17:18] [    4.582373] UBIFS (ubi1:0): media format: w4/r0 (latest is w5/r0), UUID 910D4A6D-52F5-492B-8413-A616B134392D, small LPT model
+[16:17:20] [    6.273784] random: crng init done
+[16:17:20] [    6.544690] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Register MEM_TYPE_PAGE_POOL RxQ-0
+[16:17:20] [    6.545861] ipq5018-gmac-dwmac 39d00000.ethernet eth1: No Safety Features support found
+[16:17:20] [    6.554934] ipq5018-gmac-dwmac 39d00000.ethernet eth1: IEEE 1588-2008 Advanced Timestamp supported
+[16:17:20] [    6.559927] ipq5018-gmac-dwmac 39d00000.ethernet eth1: registered PTP clock
+[16:17:20] [    6.568706] ipq5018-gmac-dwmac 39d00000.ethernet eth1: configuring for fixed/2500base-x link mode
+[16:17:20] [    6.911498] rtl8365mb-mdio 90000.mdio-1:1d lan1: configuring for phy/gmii link mode
+[16:17:20] [    6.912109] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Up - 2.5Gbps/Full - flow control rx/tx
+[16:17:20] [    7.026559] rtl8365mb-mdio 90000.mdio-1:1d: SerDes brought up after eth1 link up
+[16:17:20] Press the [f] key and hit [enter] to enter failsafe mode
+[16:17:20] Press the [1], [2], [3] or [4] key and hit [enter] to select the debug level
+[16:17:23] [   10.077320] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Up - 1Gbps/Full - flow control off
+[16:17:25] - generating board file -
+[16:17:25] [   11.480718] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Down
+[16:17:25] [   11.489323] procd: - early -
+[16:17:25] [   11.489511] procd: - watchdog -
+[16:17:25] [   12.075200] procd: - watchdog -
+[16:17:25] [   12.075558] procd: - ubus -
+[16:17:25] [   12.131259] procd: - init -
+[16:17:25] Please press Enter to activate this console.
+[16:17:26] [   12.516557] kmodloader: loading kernel modules from /etc/modules.d/*
+[16:17:26] [   12.686895] urngd: v1.0.2 started.
+[16:17:26] [   12.787689] Loading modules backported from Linux version v7.2-0-g8d3ae59288f1
+[16:17:26] [   12.787738] Backport generated by backports.git v5.15.58-1-198-g2580fa90cb79
+[16:17:26] [   12.811127] NET: Registered PF_QIPCRTR protocol family
+[16:17:26] [   12.913371] ath11k c000000.wifi: ipq5018 hw1.0
+[16:17:26] [   12.913424] ath11k c000000.wifi: FW memory mode: 1
+[16:17:26] [   12.963624] remoteproc remoteproc1: powering up pd-1
+[16:17:26] [   12.964028] remoteproc remoteproc1: Booting fw image ath11k/IPQ5018/hw1.0/q6_fw.mdt, size 1820
+[16:17:26] [   12.967686] remoteproc remoteproc0: powering up cd00000.remoteproc
+[16:17:26] [   12.976145] remoteproc remoteproc0: Booting fw image ath11k/IPQ5018/hw1.0/q6_fw.mdt, size 1820
+[16:17:26] [   13.001632] qcom-q6-mpd cd00000.remoteproc: Direct firmware load for ath11k/QCN6122/hw1.0/m3_fw.mdt failed with error -2
+[16:17:26] [   13.001712] qcom-q6-mpd cd00000.remoteproc: Falling back to sysfs fallback for: ath11k/QCN6122/hw1.0/m3_fw.mdt
+[16:17:27] [   13.168980] remoteproc remoteproc0: remote processor cd00000.remoteproc is now up
+[16:17:27] [   13.187141] remoteproc remoteproc1: remote processor pd-1 is now up
+[16:17:27] [   13.190834] kmodloader: done loading kernel modules from /etc/modules.d/*
+[16:17:27] [   13.222474] ath11k c000000.wifi: chip_id 0x0 chip_family 0x4 board_id 0xff soc_id 0xffffffff
+[16:17:27] [   13.222552] ath11k c000000.wifi: fw_version 0x270206d0 fw_build_timestamp 2022-08-04 13:28 fw_build_id WLAN.HK.2.7.0.1-01744-QCAHKSWPL_SILICONZ-1
+[16:17:31] [   17.358599] br-lan: failed to start userspace STP (1024)
+[16:17:31] [   17.360149] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Down
+[16:17:31] [   17.395015] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Register MEM_TYPE_PAGE_POOL RxQ-0
+[16:17:31] [   17.396464] ipq5018-gmac-dwmac 39d00000.ethernet eth1: No Safety Features support found
+[16:17:31] [   17.402266] ipq5018-gmac-dwmac 39d00000.ethernet eth1: IEEE 1588-2008 Advanced Timestamp supported
+[16:17:31] [   17.410563] ipq5018-gmac-dwmac 39d00000.ethernet eth1: registered PTP clock
+[16:17:31] [   17.419147] ipq5018-gmac-dwmac 39d00000.ethernet eth1: configuring for fixed/2500base-x link mode
+[16:17:31] [   17.428296] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Up - 2.5Gbps/Full - flow control rx/tx
+[16:17:31] [   17.436522] rtl8365mb-mdio 90000.mdio-1:1d lan1: configuring for phy/gmii link mode
+[16:17:31] [   17.459566] br-lan: port 1(lan1) entered blocking state
+[16:17:31] [   17.459633] br-lan: port 1(lan1) entered disabled state
+[16:17:31] [   17.463676] rtl8365mb-mdio 90000.mdio-1:1d lan1: entered allmulticast mode
+[16:17:31] [   17.469082] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered allmulticast mode
+[16:17:31] [   17.481917] rtl8365mb-mdio 90000.mdio-1:1d lan1: entered promiscuous mode
+[16:17:31] [   17.483348] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered promiscuous mode
+[16:17:31] [   17.525009] rtl8365mb-mdio 90000.mdio-1:1d lan2: configuring for phy/gmii link mode
+[16:17:31] [   17.546066] br-lan: port 2(lan2) entered blocking state
+[16:17:31] [   17.546133] br-lan: port 2(lan2) entered disabled state
+[16:17:31] [   17.550206] rtl8365mb-mdio 90000.mdio-1:1d lan2: entered allmulticast mode
+[16:17:31] [   17.573418] rtl8365mb-mdio 90000.mdio-1:1d lan2: entered promiscuous mode
+[16:17:31] [   17.593238] rtl8365mb-mdio 90000.mdio-1:1d lan3: configuring for phy/gmii link mode
+[16:17:31] [   17.621767] br-lan: port 3(lan3) entered blocking state
+[16:17:31] [   17.621848] br-lan: port 3(lan3) entered disabled state
+[16:17:31] [   17.626043] rtl8365mb-mdio 90000.mdio-1:1d lan3: entered allmulticast mode
+[16:17:31] [   17.635506] rtl8365mb-mdio 90000.mdio-1:1d lan3: entered promiscuous mode
+[16:17:31] [   17.658100] rtl8365mb-mdio 90000.mdio-1:1d wan: configuring for phy/gmii link mode
+[16:17:31] [   17.673222] br-lan: port 4(wan) entered blocking state
+[16:17:31] [   17.673285] br-lan: port 4(wan) entered disabled state
+[16:17:31] [   17.677436] rtl8365mb-mdio 90000.mdio-1:1d wan: entered allmulticast mode
+[16:17:31] [   17.689010] rtl8365mb-mdio 90000.mdio-1:1d wan: entered promiscuous mode
+[16:17:33] [   19.520243] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Up - 1Gbps/Full - flow control off
+[16:17:33] [   19.520439] br-lan: port 1(lan1) entered blocking state
+[16:17:35] [   21.920911] br-lan: port 1(lan1) entered learning state
+[16:17:35] [   21.921145] br-lan: port 1(lan1) entered forwarding state
+[16:18:30] 
+[16:18:30] 
+[16:18:30] 
+[16:18:30] BusyBox v1.38.0 (2026-05-13 02:19:59 UTC) built-in shell (ash)
+[16:18:30] 
+[16:18:30]   _______                     ________        __
+[16:18:30]  |       |.-----.-----.-----.|  |  |  |.----.|  |_
+[16:18:30]  |   -   ||  _  |  -__|     ||  |  |  ||   _||   _|
+[16:18:30]  |_______||   __|_____|__|__||________||__|  |____|
+[16:18:30]           |__| W I R E L E S S   F R E E D O M
+[16:18:30]  -----------------------------------------------------
+[16:18:30]  OpenWrt SNAPSHOT, r0-22c74e20
+[16:18:30]  -----------------------------------------------------
+[16:18:30] 
+[16:18:30]  === WARNING! =====================================
+[16:18:30]  There is no root password defined on this device!
+[16:18:30]  Use the "passwd" command to set up a new password
+[16:18:30]  in order to prevent unauthorized SSH logins.
+[16:18:30]  --------------------------------------------------
+[16:18:30] 
+[16:18:30] root@MR80X-AP:~# cut -d' ' -f1 /proc/uptime; cat /etc/mr80x-variant; ip -4 -o ad
+[16:18:31] dr show br-lan | awk '{print $4}'; dmesg | grep -E 'eth1: Link|lan.: Link' | tai
+[16:18:31] l -3; cat /sys/class/net/eth1/statistics/rx_packets /sys/class/net/eth1/statisti
+[16:18:31] cs/tx_packets
+[16:18:31] 77.37
+[16:18:31] 2g-dumbap-best-6.18.66
+[16:18:31] 192.168.1.120/24
+[16:18:31] [   17.360149] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Down
+[16:18:31] [   17.428296] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Up - 2.5Gbps/Full - flow control rx/tx
+[16:18:31] [   19.520243] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Up - 1Gbps/Full - flow control off
+[16:18:31] 149
+[16:18:31] 81
+[16:18:31] root@MR80X-AP:~# 
+[16:18:47] root@MR80X-AP:~# cat /sys/class/net/eth1/statistics/rx_packets /sys/class/net/et
+[16:18:48] h1/statistics/tx_packets; ping -c2 -W1 192.168.1.44 | tail -2; cat /sys/class/net
+[16:18:48] /eth1/statistics/rx_packets /sys/class/net/eth1/statistics/tx_packets; ethtool -
+[16:18:48] S eth1 2>/dev/null | grep -iE 'rx_(pkt|bytes|err)|mmc_rx_(good|crc)' | head -6
+[16:18:48] 186
+[16:18:48] 104
+[16:18:50] --- 192.168.1.44 ping statistics ---
+[16:18:50] 2 packets transmitted, 0 packets received, 100% packet loss
+[16:18:50] 192
+[16:18:50] 109
+[16:18:50] root@MR80X-AP:~# 
+[16:19:01] root@MR80X-AP:~# ip neigh | head -5; for i in lan1 lan2 lan3 wan; do echo $i $(c
+[16:19:02] at /sys/class/net/$i/statistics/rx_packets) $(cat /sys/class/net/$i/statistics/t
+[16:19:02] x_packets) $(cat /sys/class/net/$i/operstate); done; ethtool -S lan1 | grep -iE 
+[16:19:02] 'drop|err|InUnicast|OutUnicast|InBroad' | head -8
+[16:19:02] 192.168.1.44 dev br-lan lladdr bc:24:11:xx:xx:xx ref 1 used 0/0/0 probes 2 REACHABLE
+[16:19:02] lan1 224 126 up
+[16:19:02] lan2 0 0 lowerlayerdown
+[16:19:02] lan3 0 0 lowerlayerdown
+[16:19:02] wan 0 0 lowerlayerdown
+[16:19:02] -ash: ethtool: not found
+[16:19:02] root@MR80X-AP:~# 
+[16:19:15] root@MR80X-AP:~# grep '^Icmp:' /proc/net/snmp | tail -1 | cut -d' ' -f2-10
+[16:19:16] 24 0 0 24 0 0 0 0 0
+[16:19:16] root@MR80X-AP:~# 
+[16:19:21] root@MR80X-AP:~# grep '^Icmp:' /proc/net/snmp | tail -1 | cut -d' ' -f2-10; ping
+[16:19:22]  -c2 -W1 192.168.1.1 | tail -1
+[16:19:22] 27 0 0 27 0 0 0 0 0
+[16:19:24] 2 packets transmitted, 0 packets received, 100% packet loss
+[16:19:24] root@MR80X-AP:~# 
+[16:19:40] root@MR80X-AP:~# dmesg | grep -iE 'rtl8365|serdes|eth1' | tail -12
+[16:19:42] [   17.481917] rtl8365mb-mdio 90000.mdio-1:1d lan1: entered promiscuous mode
+[16:19:42] [   17.483348] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered promiscuous mode
+[16:19:42] [   17.525009] rtl8365mb-mdio 90000.mdio-1:1d lan2: configuring for phy/gmii link mode
+[16:19:42] [   17.550206] rtl8365mb-mdio 90000.mdio-1:1d lan2: entered allmulticast mode
+[16:19:42] [   17.573418] rtl8365mb-mdio 90000.mdio-1:1d lan2: entered promiscuous mode
+[16:19:42] [   17.593238] rtl8365mb-mdio 90000.mdio-1:1d lan3: configuring for phy/gmii link mode
+[16:19:42] [   17.626043] rtl8365mb-mdio 90000.mdio-1:1d lan3: entered allmulticast mode
+[16:19:42] [   17.635506] rtl8365mb-mdio 90000.mdio-1:1d lan3: entered promiscuous mode
+[16:19:42] [   17.658100] rtl8365mb-mdio 90000.mdio-1:1d wan: configuring for phy/gmii link mode
+[16:19:42] [   17.677436] rtl8365mb-mdio 90000.mdio-1:1d wan: entered allmulticast mode
+[16:19:42] [   17.689010] rtl8365mb-mdio 90000.mdio-1:1d wan: entered promiscuous mode
+[16:19:42] [   19.520243] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Up - 1Gbps/Full - flow control off
+[16:19:42] root@MR80X-AP:~# 
+[16:19:55] root@MR80X-AP:~# reboot
+[16:20:01] [  162.091453] procd: - shutdown -
+[16:20:01]              [  162.748392] br-lan: port 1(lan1) entered disabled state
+[16:20:01] [  162.750454] br-lan: port 1(lan1) entered disabled state
+[16:20:01] [  162.752823] br-lan: port 2(lan2) entered disabled state
+[16:20:01] [  162.758183] rtl8365mb-mdio 90000.mdio-1:1d lan1: left allmulticast mode
+[16:20:01] [  162.762893] rtl8365mb-mdio 90000.mdio-1:1d lan1: left promiscuous mode
+[16:20:01] [  162.769775] br-lan: port 1(lan1) entered disabled state
+[16:20:01] [  162.781149] br-lan: port 3(lan3) entered disabled state
+[16:20:01] [  162.781585] br-lan: port 4(wan) entered disabled state
+[16:20:01] [  162.786959] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Down
+[16:20:01]  [  162.804262] rtl8365mb-mdio 90000.mdio-1:1d lan2: left allmulticast mode
+[16:20:01] [  162.804349] rtl8365mb-mdio 90000.mdio-1:1d lan2: left promiscuous mode
+[16:20:01] [  162.809945] br-lan: port 2(lan2) entered disabled state
+[16:20:01] [  162.828338] rtl8365mb-mdio 90000.mdio-1:1d lan3: left allmulticast mode
+[16:20:01] [  162.828411] rtl8365mb-mdio 90000.mdio-1:1d lan3: left promiscuous mode
+[16:20:01] [  162.834202] br-lan: port 3(lan3) entered disabled state
+[16:20:01]  [  162.853559] rtl8365mb-mdio 90000.mdio-1:1d wan: left allmulticast mode
+[16:20:01] [  162.853618] ipq5018-gmac-dwmac 39d00000.ethernet eth1: left allmulticast mode
+[16:20:01] [  162.859129] rtl8365mb-mdio 90000.mdio-1:1d wan: left promiscuous mode
+[16:20:01] [  162.866236] ipq5018-gmac-dwmac 39d00000.ethernet eth1: left promiscuous mode
+[16:20:01] [  162.872787] br-lan: port 4(wan) entered disabled state
+[16:20:01]  [  162.891870] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Down
+[16:20:01]                  [  163.773070] procd: /etc/rc.d/K90umount: umount: tmpfs busy - remounted read-only
+[16:20:01] [  163.773484] UBIFS (ubi1:0): un-mount UBI device 1
+[16:20:01]  [  163.783632] procd: /etc/rc.d/K90umount: umount: can't remount tmpfs read-only
+[16:20:01] [  163.801990] procd: - SIGTERM processes -
+[16:20:01]                     [  164.814285] procd: - SIGKILL processes -
+[16:20:01]                     [  165.814764] procd: - reboot -
+[16:20:01]                        [  166.987239] remoteproc remoteproc0: stopped remote processor cd00000.remoteproc
+[16:20:01] [  166.987304] remoteproc remoteproc1: stopped remote processor pd-1
+[16:20:01]       [�
+[16:20:02] 
+[16:20:02] U-Boot 2016.01 (Sep 20 2024 - 11:15:06 +0800)
+[16:20:02] 
+[16:20:02] DRAM:  smem ram ptable found: ver: 1 len: 4
+[16:20:02] 256 MiB
+[16:20:02] USB: Node Not found, skipping initialization
+[16:20:02] NAND:  QPIC controller support serial NAND
+[16:20:02] ID = 7f7f11c8
+[16:20:02] Vendor = c8
+[16:20:02] Device = 11
+[16:20:02] Serial Nand Device Found With ID : 0xc8 0x11
+[16:20:02] Serial NAND device Manufacturer:F50D1G41LB(2M)
+[16:20:02] Device Size:128 MiB, Page size:2048, Spare Size:64, ECC:4-bit
+[16:20:02] SF: Unsupported flash IDs: manuf 00, jedec 0000, ext_jedec 0000
+[16:20:02] ipq_spi: SPI Flash not found (bus/cs/speed/mode) = (0/0/48000000/0)
+[16:20:02] 128 MiB
+[16:20:02] MMC:   sdhci: Node Not found, skipping initialization
+[16:20:02] 
+[16:20:02] PCI0 is not defined in the device tree
+[16:20:02] PCI1 is not defined in the device tree
+[16:20:02] In:    serial@78AF000
+[16:20:02] Out:   serial@78AF000
+[16:20:02] Err:   serial@78AF000
+[16:20:02] machid: 8040000
+[16:20:02] eth0 MAC Address from ART is not valid
+[16:20:02] eth1 MAC Address from ART is not valid
+[16:20:02] led_gpio init done~
+[16:20:02] button_init done~
+[16:20:02] Hit any key to stop autoboot:  1  0 
+[16:20:04] 
+[16:20:04] Net:   cmbblk is stable 5
+[16:20:04] MAC0 addr:0:11:22:33:44:55
+[16:20:04] PHY ID1: 0x4d
+[16:20:04] PHY ID2: 0xd0c0
+[16:20:04] MAC1 addr:0:11:22:33:44:56
+[16:20:04] rtk_switch_init ret = 0!!!!!!!!!!!!
+[16:20:06] 
+[16:20:31] [client] rozlaczono, ponawiam za 5 s
+
+[16:20:41] [client] timed out, ponawiam za 5 s
+
+[16:20:51] [client] timed out, ponawiam za 5 s
+
+[16:21:01] [client] timed out, ponawiam za 5 s
+
+[16:21:11] [client] timed out, ponawiam za 5 s
+
+[16:21:21] [client] timed out, ponawiam za 5 s
+
+[16:21:31] [client] timed out, ponawiam za 5 s
+
+[16:21:41] [client] timed out, ponawiam za 5 s
+
+[16:21:51] [client] timed out, ponawiam za 5 s
+
+[16:22:01] [client] timed out, ponawiam za 5 s
+
+[16:22:11] [client] timed out, ponawiam za 5 s
+
+[16:22:21] [client] timed out, ponawiam za 5 s
+
+[16:22:31] [client] timed out, ponawiam za 5 s
+
+[16:22:41] [client] timed out, ponawiam za 5 s
+
+[16:22:51] [client] timed out, ponawiam za 5 s
+
+[16:23:01] [client] timed out, ponawiam za 5 s
+
+[16:23:11] [client] timed out, ponawiam za 5 s
+
+[16:23:21] [client] timed out, ponawiam za 5 s
+
+[16:23:31] [client] timed out, ponawiam za 5 s
+
+[16:23:41] [client] timed out, ponawiam za 5 s
+
+[16:23:51] [client] timed out, ponawiam za 5 s
+
+[16:24:01] [client] timed out, ponawiam za 5 s
+
+[16:24:11] [client] timed out, ponawiam za 5 s
+
+[16:24:21] [client] timed out, ponawiam za 5 s
+
+[16:24:31] [client] timed out, ponawiam za 5 s
+
+[16:24:41] [client] timed out, ponawiam za 5 s
+
+[16:24:51] [client] timed out, ponawiam za 5 s
+
+[16:25:01] [client] timed out, ponawiam za 5 s
+
+[16:25:11] [client] timed out, ponawiam za 5 s
+
+[16:25:21] [client] timed out, ponawiam za 5 s
+
+[16:25:31] [client] timed out, ponawiam za 5 s
+
+[16:25:41] [client] timed out, ponawiam za 5 s
+
+[16:25:51] [client] timed out, ponawiam za 5 s
+
+[16:26:01] [client] timed out, ponawiam za 5 s
+
+[16:26:11] [client] timed out, ponawiam za 5 s
+
+[16:26:21] [client] timed out, ponawiam za 5 s
+
+[16:26:31] [client] timed out, ponawiam za 5 s
+
+[16:26:41] [client] timed out, ponawiam za 5 s
+
+[16:26:51] [client] timed out, ponawiam za 5 s
+
+[16:27:01] [client] timed out, ponawiam za 5 s
+
+[16:27:11] [client] timed out, ponawiam za 5 s
+
+[16:27:21] [client] timed out, ponawiam za 5 s
+
+[16:27:31] [client] timed out, ponawiam za 5 s
+
+[16:27:41] [client] timed out, ponawiam za 5 s
+
+[16:27:51] [client] timed out, ponawiam za 5 s
+
+[16:28:01] [client] timed out, ponawiam za 5 s
+
+[16:28:11] [client] timed out, ponawiam za 5 s
+
+[16:28:21] [client] timed out, ponawiam za 5 s
+
+[16:28:31] [client] timed out, ponawiam za 5 s
+
+[16:28:41] [client] timed out, ponawiam za 5 s
+
+[16:28:51] [client] timed out, ponawiam za 5 s
+
+[16:29:01] [client] timed out, ponawiam za 5 s
+
+[16:29:11] [client] timed out, ponawiam za 5 s
+
+[16:29:21] [client] timed out, ponawiam za 5 s
+
+[16:29:31] [client] timed out, ponawiam za 5 s
+
+[16:29:42] [client] timed out, ponawiam za 5 s
+
+[16:29:52] [client] timed out, ponawiam za 5 s
+
+[16:30:02] [client] timed out, ponawiam za 5 s
+
+[16:30:12] [client] timed out, ponawiam za 5 s
+
+[16:30:22] [client] timed out, ponawiam za 5 s
+
+[16:30:32] [client] timed out, ponawiam za 5 s
+
+[16:30:42] [client] timed out, ponawiam za 5 s
+
+[16:30:52] [client] timed out, ponawiam za 5 s
+
+[16:31:02] [client] timed out, ponawiam za 5 s
+
+[16:31:12] [client] timed out, ponawiam za 5 s
+
+[16:31:22] [client] timed out, ponawiam za 5 s
+
+[16:31:32] [client] timed out, ponawiam za 5 s
+
+[16:31:42] [client] timed out, ponawiam za 5 s
+
+[16:31:52] [client] timed out, ponawiam za 5 s
+
+[16:32:02] [client] timed out, ponawiam za 5 s
+
+[16:32:12] [client] timed out, ponawiam za 5 s
+
+[16:32:22] [client] timed out, ponawiam za 5 s
+
+[16:32:32] [client] timed out, ponawiam za 5 s
+
+[16:32:42] [client] timed out, ponawiam za 5 s
+
+[16:32:52] [client] timed out, ponawiam za 5 s
+
+[16:33:02] [client] timed out, ponawiam za 5 s
+
+[16:33:12] [client] timed out, ponawiam za 5 s
+
+[16:33:22] [client] timed out, ponawiam za 5 s
+
+[16:33:32] [client] timed out, ponawiam za 5 s
+
+[16:33:42] [client] timed out, ponawiam za 5 s
+
+[16:33:52] [client] timed out, ponawiam za 5 s
+
+[16:34:02] [client] timed out, ponawiam za 5 s
+
+[16:34:12] [client] timed out, ponawiam za 5 s
+
+[16:34:22] [client] timed out, ponawiam za 5 s
+
+[16:34:32] [client] timed out, ponawiam za 5 s
+
+[16:34:42] [client] timed out, ponawiam za 5 s
+
+[16:34:52] [client] timed out, ponawiam za 5 s
+
+[16:35:02] [client] timed out, ponawiam za 5 s
+
+[16:35:12] [client] timed out, ponawiam za 5 s
+
+[16:35:22] [client] timed out, ponawiam za 5 s
+
+[16:35:32] [client] timed out, ponawiam za 5 s
+
+[16:35:42] [client] timed out, ponawiam za 5 s
+
+[16:35:52] [client] timed out, ponawiam za 5 s
+
+[16:36:02] [client] timed out, ponawiam za 5 s
+
+[16:36:12] [client] timed out, ponawiam za 5 s
+
+[16:36:22] [client] timed out, ponawiam za 5 s
+
+[16:36:32] [client] timed out, ponawiam za 5 s
+
+[16:36:42] [client] timed out, ponawiam za 5 s
+
+[16:36:52] [client] timed out, ponawiam za 5 s
+
+[16:37:02] [client] timed out, ponawiam za 5 s
+
+[16:37:12] [client] timed out, ponawiam za 5 s
+
+[16:37:22] [client] timed out, ponawiam za 5 s
+
+[16:37:32] [client] timed out, ponawiam za 5 s
+
+[16:37:42] [client] timed out, ponawiam za 5 s
+
+[16:37:52] [client] timed out, ponawiam za 5 s
+
+[16:38:02] [client] timed out, ponawiam za 5 s
+
+[16:38:12] [client] timed out, ponawiam za 5 s
+
+[16:38:22] [client] timed out, ponawiam za 5 s
+
+[16:38:32] [client] timed out, ponawiam za 5 s
+
+[16:38:42] [client] timed out, ponawiam za 5 s
+
+[16:38:52] [client] timed out, ponawiam za 5 s
+
+[16:39:02] [client] timed out, ponawiam za 5 s
+
+[16:39:12] [client] timed out, ponawiam za 5 s
+
+[16:39:22] [client] timed out, ponawiam za 5 s
+
+[16:39:32] [client] timed out, ponawiam za 5 s
+
+[16:39:42] [client] timed out, ponawiam za 5 s
+
+[16:39:52] [client] timed out, ponawiam za 5 s
+
+[16:40:02] [client] timed out, ponawiam za 5 s
+
+[16:40:12] [client] timed out, ponawiam za 5 s
+
+[16:40:22] [client] timed out, ponawiam za 5 s
+
+[16:40:32] [client] timed out, ponawiam za 5 s
+
+[16:40:42] [client] timed out, ponawiam za 5 s
+
+[16:40:52] [client] timed out, ponawiam za 5 s
+
+[16:41:02] [client] timed out, ponawiam za 5 s
+
+[16:41:12] [client] timed out, ponawiam za 5 s
+
+[16:41:22] [client] timed out, ponawiam za 5 s
+
+[16:41:32] [client] timed out, ponawiam za 5 s
+
+[16:41:42] [client] timed out, ponawiam za 5 s
+
+[16:41:52] [client] timed out, ponawiam za 5 s
+
+[16:42:02] [client] timed out, ponawiam za 5 s
+
+[16:42:12] [client] timed out, ponawiam za 5 s
+
+[16:42:22] [client] timed out, ponawiam za 5 s
+
+[16:42:32] [client] timed out, ponawiam za 5 s
+
+[16:42:42] [client] timed out, ponawiam za 5 s
+
+[16:42:52] [client] timed out, ponawiam za 5 s
+
+[16:43:02] [client] timed out, ponawiam za 5 s
+
+[16:43:12] [client] timed out, ponawiam za 5 s
+
+[16:43:22] [client] timed out, ponawiam za 5 s
+
+[16:43:32] [client] timed out, ponawiam za 5 s
+
+[16:43:42] [client] timed out, ponawiam za 5 s
+
+[16:43:52] [client] timed out, ponawiam za 5 s
+
+[16:44:02] [client] timed out, ponawiam za 5 s
+
+[16:44:12] [client] timed out, ponawiam za 5 s
+
+[16:44:22] [client] timed out, ponawiam za 5 s
+
+[16:44:32] [client] timed out, ponawiam za 5 s
+
+[16:44:42] [client] timed out, ponawiam za 5 s
+
+[16:44:52] [client] timed out, ponawiam za 5 s
+
+[16:45:02] [client] timed out, ponawiam za 5 s
+
+[16:45:12] [client] timed out, ponawiam za 5 s
+
+[16:45:22] [client] timed out, ponawiam za 5 s
+
+[16:45:32] [client] timed out, ponawiam za 5 s
+
+[16:45:42] [client] timed out, ponawiam za 5 s
+
+[16:45:52] [client] timed out, ponawiam za 5 s
+
+[16:46:02] [client] timed out, ponawiam za 5 s
+
+[16:46:12] [client] timed out, ponawiam za 5 s
+
+[16:46:22] [client] timed out, ponawiam za 5 s
+
+[16:46:32] [client] timed out, ponawiam za 5 s
+
+[16:46:42] [client] timed out, ponawiam za 5 s
+
+[16:46:52] [client] timed out, ponawiam za 5 s
+
+[16:47:02] [client] timed out, ponawiam za 5 s
+
+[16:47:12] [client] timed out, ponawiam za 5 s
+
+[16:47:22] [client] timed out, ponawiam za 5 s
+
+[16:47:32] [client] timed out, ponawiam za 5 s
+
+[16:47:42] [client] timed out, ponawiam za 5 s
+
+[16:47:52] [client] timed out, ponawiam za 5 s
+
+[16:48:02] [client] timed out, ponawiam za 5 s
+
+[16:48:12] [client] timed out, ponawiam za 5 s
+
+[16:48:22] [client] timed out, ponawiam za 5 s
+
+[16:48:32] [client] timed out, ponawiam za 5 s
+
+[16:48:42] [client] timed out, ponawiam za 5 s
+
+[16:48:52] [client] timed out, ponawiam za 5 s
+
+[16:49:02] [client] timed out, ponawiam za 5 s
+
+[16:49:12] [client] timed out, ponawiam za 5 s
+
+[16:49:22] [client] timed out, ponawiam za 5 s
+
+[16:49:32] [client] timed out, ponawiam za 5 s
+
+[16:49:42] [client] timed out, ponawiam za 5 s
+
+[16:49:52] [client] timed out, ponawiam za 5 s
+
+[16:50:02] [client] timed out, ponawiam za 5 s
+
+[16:50:12] [client] timed out, ponawiam za 5 s
+
+[16:50:22] [client] timed out, ponawiam za 5 s
+
+[16:50:32] [client] timed out, ponawiam za 5 s
+
+[16:50:42] [client] timed out, ponawiam za 5 s
+
+[16:50:52] [client] timed out, ponawiam za 5 s
+
+[16:51:02] [client] timed out, ponawiam za 5 s
+
+[16:51:12] [client] timed out, ponawiam za 5 s
+
+[16:51:22] [client] timed out, ponawiam za 5 s
+
+[16:51:32] [client] timed out, ponawiam za 5 s
+
+[16:51:42] [client] timed out, ponawiam za 5 s
+
+[16:51:52] [client] timed out, ponawiam za 5 s
+
+[16:52:02] [client] timed out, ponawiam za 5 s
+
+[16:52:12] [client] timed out, ponawiam za 5 s
+
+[16:52:22] [client] timed out, ponawiam za 5 s
+
+[16:52:32] [client] timed out, ponawiam za 5 s
+
+[16:52:42] [client] timed out, ponawiam za 5 s
+
+[16:52:52] [client] timed out, ponawiam za 5 s
+
+[16:53:02] [client] timed out, ponawiam za 5 s
+
+[16:53:12] [client] timed out, ponawiam za 5 s
+
+[16:53:22] [client] timed out, ponawiam za 5 s
+
+[16:53:32] [client] timed out, ponawiam za 5 s
+
+[16:53:42] [client] timed out, ponawiam za 5 s
+
+[16:53:52] [client] timed out, ponawiam za 5 s
+
+[16:54:02] [client] timed out, ponawiam za 5 s
+
+[16:54:12] [client] timed out, ponawiam za 5 s
+
+[16:54:22] [client] timed out, ponawiam za 5 s
+
+[16:54:32] [client] timed out, ponawiam za 5 s
+
+[16:54:42] [client] timed out, ponawiam za 5 s
+
+[16:54:52] [client] timed out, ponawiam za 5 s
+
+[16:55:02] [client] timed out, ponawiam za 5 s
+
+[16:55:12] [client] timed out, ponawiam za 5 s
+
+[16:55:22] [client] timed out, ponawiam za 5 s
+
+[16:55:32] [client] timed out, ponawiam za 5 s
+
+[16:55:42] [client] timed out, ponawiam za 5 s
+
+[16:55:52] [client] timed out, ponawiam za 5 s
+
+[16:56:02] [client] timed out, ponawiam za 5 s
+
+[16:56:12] [client] timed out, ponawiam za 5 s
+
+[16:56:22] [client] timed out, ponawiam za 5 s
+
+[16:56:32] [client] timed out, ponawiam za 5 s
+
+[16:56:42] [client] timed out, ponawiam za 5 s
+
+[16:56:52] [client] timed out, ponawiam za 5 s
+
+[16:57:02] [client] timed out, ponawiam za 5 s
+
+[16:57:12] [client] timed out, ponawiam za 5 s
+
+[16:57:22] [client] timed out, ponawiam za 5 s
+
+[16:57:32] [client] timed out, ponawiam za 5 s
+
+[16:57:42] [client] timed out, ponawiam za 5 s
+
+[16:57:52] [client] timed out, ponawiam za 5 s
+
+[16:58:02] [client] timed out, ponawiam za 5 s
+
+[16:58:12] [client] timed out, ponawiam za 5 s
+
+[16:58:23] [client] timed out, ponawiam za 5 s
+
+[16:58:33] [client] timed out, ponawiam za 5 s
+
+[16:58:43] [client] timed out, ponawiam za 5 s
+
+[16:58:53] [client] timed out, ponawiam za 5 s
+
+[16:59:03] [client] timed out, ponawiam za 5 s
+
+[16:59:13] [client] timed out, ponawiam za 5 s
+
+[16:59:23] [client] timed out, ponawiam za 5 s
+
+[16:59:33] [client] timed out, ponawiam za 5 s
+
+[16:59:43] [client] timed out, ponawiam za 5 s
+
+[16:59:53] [client] timed out, ponawiam za 5 s
+
+[17:00:03] [client] timed out, ponawiam za 5 s
+
+[17:00:13] [client] timed out, ponawiam za 5 s
+
+[17:00:23] [client] timed out, ponawiam za 5 s
+
+[17:00:33] [client] timed out, ponawiam za 5 s
+
+[17:00:43] [client] timed out, ponawiam za 5 s
+
+[17:00:53] [client] timed out, ponawiam za 5 s
+
+[17:01:03] [client] timed out, ponawiam za 5 s
+
+[17:01:13] [client] timed out, ponawiam za 5 s
+
+[17:01:23] [client] timed out, ponawiam za 5 s
+
+[17:01:33] [client] timed out, ponawiam za 5 s
+
+[17:01:43] [client] timed out, ponawiam za 5 s
+
+[17:01:53] [client] timed out, ponawiam za 5 s
+
+[17:02:03] [client] timed out, ponawiam za 5 s
+
+[17:02:13] [client] timed out, ponawiam za 5 s
+
+[17:02:23] [client] timed out, ponawiam za 5 s
+
+[17:02:33] [client] timed out, ponawiam za 5 s
+
+[17:02:43] [client] timed out, ponawiam za 5 s
+
+[17:02:53] [client] timed out, ponawiam za 5 s
+
+[17:03:03] [client] timed out, ponawiam za 5 s
+
+[17:03:13] [client] timed out, ponawiam za 5 s
+
+[17:03:23] [client] timed out, ponawiam za 5 s
+
+[17:03:33] [client] timed out, ponawiam za 5 s
+
+[17:03:43] [client] timed out, ponawiam za 5 s
+
+[17:03:53] [client] timed out, ponawiam za 5 s
+
+[17:04:03] [client] timed out, ponawiam za 5 s
+
+[17:04:13] [client] timed out, ponawiam za 5 s
+
+[17:04:23] [client] timed out, ponawiam za 5 s
+
+[17:04:33] [client] timed out, ponawiam za 5 s
+
+[17:04:43] [client] timed out, ponawiam za 5 s
+
+[17:04:53] [client] timed out, ponawiam za 5 s
+
+[17:05:03] [client] timed out, ponawiam za 5 s
+
+[17:05:13] [client] timed out, ponawiam za 5 s
+
+[17:05:23] [client] timed out, ponawiam za 5 s
+
+[17:05:33] [client] timed out, ponawiam za 5 s
+
+[17:05:43] [client] timed out, ponawiam za 5 s
+
+[17:05:53] [client] timed out, ponawiam za 5 s
+
+[17:06:03] [client] timed out, ponawiam za 5 s
+
+[17:06:13] [client] timed out, ponawiam za 5 s
+
+[17:06:23] [client] timed out, ponawiam za 5 s
+
+[17:06:33] [client] timed out, ponawiam za 5 s
+
+[17:06:43] [client] timed out, ponawiam za 5 s
+
+[17:06:53] [client] timed out, ponawiam za 5 s
+
+[17:07:03] [client] timed out, ponawiam za 5 s
+
+[17:07:13] [client] timed out, ponawiam za 5 s
+
+[17:07:23] [client] timed out, ponawiam za 5 s
+
+[17:07:33] [client] timed out, ponawiam za 5 s
+
+[17:07:43] [client] timed out, ponawiam za 5 s
+
+[17:07:53] [client] timed out, ponawiam za 5 s
+
+[17:08:03] [client] timed out, ponawiam za 5 s
+
+[17:08:13] [client] timed out, ponawiam za 5 s
+
+[17:08:23] [client] timed out, ponawiam za 5 s
+
+[17:08:33] [client] timed out, ponawiam za 5 s
+
+[17:08:43] [client] timed out, ponawiam za 5 s
+
+[17:08:53] [client] timed out, ponawiam za 5 s
+
+[17:09:03] [client] timed out, ponawiam za 5 s
+
+[17:09:13] [client] timed out, ponawiam za 5 s
+
+[17:09:23] [client] timed out, ponawiam za 5 s
+
+[17:09:33] [client] timed out, ponawiam za 5 s
+
+[17:09:43] [client] timed out, ponawiam za 5 s
+
+[17:09:53] [client] timed out, ponawiam za 5 s
+
+[17:10:03] [client] timed out, ponawiam za 5 s
+
+[17:10:13] [client] timed out, ponawiam za 5 s
+
+[17:10:23] [client] timed out, ponawiam za 5 s
+
+[17:10:33] [client] timed out, ponawiam za 5 s
+
+[17:10:43] [client] timed out, ponawiam za 5 s
+
+[17:10:53] [client] timed out, ponawiam za 5 s
+
+[17:11:03] [client] timed out, ponawiam za 5 s
+
+[17:11:13] [client] timed out, ponawiam za 5 s
+
+[17:11:23] [client] timed out, ponawiam za 5 s
+
+[17:11:33] [client] timed out, ponawiam za 5 s
+
+[17:11:43] [client] timed out, ponawiam za 5 s
+
+[17:11:53] [client] timed out, ponawiam za 5 s
+
+[17:12:03] [client] timed out, ponawiam za 5 s
+
+[17:12:13] [client] timed out, ponawiam za 5 s
+
+[17:12:23] [client] timed out, ponawiam za 5 s
+
+[17:12:33] [client] timed out, ponawiam za 5 s
+
+[17:12:43] [client] timed out, ponawiam za 5 s
+
+[17:12:53] [client] timed out, ponawiam za 5 s
+
+[17:13:03] [client] timed out, ponawiam za 5 s
+
+[17:13:13] [client] timed out, ponawiam za 5 s
+
+[17:13:23] [client] timed out, ponawiam za 5 s
+
+[17:13:33] [client] timed out, ponawiam za 5 s
+
+[17:13:43] [client] timed out, ponawiam za 5 s
+
+[17:13:53] [client] timed out, ponawiam za 5 s
+
+[17:14:03] [client] timed out, ponawiam za 5 s
+
+[17:14:13] [client] timed out, ponawiam za 5 s
+
+[17:14:23] [client] timed out, ponawiam za 5 s
+
+[17:14:33] [client] timed out, ponawiam za 5 s
+
+[17:14:43] [client] timed out, ponawiam za 5 s
+
+[17:14:53] [client] timed out, ponawiam za 5 s
+
+[17:15:03] [client] timed out, ponawiam za 5 s
+
+[17:15:13] [client] timed out, ponawiam za 5 s
+
+[17:15:23] [client] timed out, ponawiam za 5 s
+
+[17:15:33] [client] timed out, ponawiam za 5 s
+
+[17:15:43] [client] timed out, ponawiam za 5 s
+
+[17:15:53] [client] timed out, ponawiam za 5 s
+
+[17:16:03] [client] timed out, ponawiam za 5 s
+
+[17:16:13] [client] timed out, ponawiam za 5 s
+
+[17:16:23] [client] timed out, ponawiam za 5 s
+
+[17:16:33] [client] timed out, ponawiam za 5 s
+
+[17:16:43] [client] timed out, ponawiam za 5 s
+
+[17:16:53] [client] timed out, ponawiam za 5 s
+
+[17:17:03] [client] timed out, ponawiam za 5 s
+
+[17:17:13] [client] timed out, ponawiam za 5 s
+
+[17:17:23] [client] timed out, ponawiam za 5 s
+
+[17:17:33] [client] timed out, ponawiam za 5 s
+
+[17:17:43] [client] timed out, ponawiam za 5 s
+
+[17:17:53] [client] timed out, ponawiam za 5 s
+
+[17:18:03] [client] timed out, ponawiam za 5 s
+
+[17:18:13] [client] timed out, ponawiam za 5 s
+
+[17:18:23] [client] timed out, ponawiam za 5 s
+
+[17:18:33] [client] timed out, ponawiam za 5 s
+
+[17:18:43] [client] timed out, ponawiam za 5 s
+
+[17:18:53] [client] timed out, ponawiam za 5 s
+
+[17:19:03] [client] timed out, ponawiam za 5 s
+
+[17:19:13] [client] timed out, ponawiam za 5 s
+
+[17:19:23] [client] timed out, ponawiam za 5 s
+
+[17:19:33] [client] timed out, ponawiam za 5 s
+
+[17:19:43] [client] timed out, ponawiam za 5 s
+
+[17:19:53] [client] timed out, ponawiam za 5 s
+
+[17:20:03] [client] timed out, ponawiam za 5 s
+
+[17:20:13] [client] timed out, ponawiam za 5 s
+
+[17:20:23] [client] timed out, ponawiam za 5 s
+
+[17:20:33] [client] timed out, ponawiam za 5 s
+
+[17:20:43] [client] timed out, ponawiam za 5 s
+
+[17:20:53] [client] timed out, ponawiam za 5 s
+
+[17:21:03] [client] timed out, ponawiam za 5 s
+
+[17:21:13] [client] timed out, ponawiam za 5 s
+
+[17:21:23] [client] timed out, ponawiam za 5 s
+
+[17:21:33] [client] timed out, ponawiam za 5 s
+
+[17:21:43] [client] timed out, ponawiam za 5 s
+
+[17:21:53] [client] timed out, ponawiam za 5 s
+
+[17:22:03] [client] timed out, ponawiam za 5 s
+
+[17:22:13] [client] timed out, ponawiam za 5 s
+
+[17:22:23] [client] timed out, ponawiam za 5 s
+
+[17:22:33] [client] timed out, ponawiam za 5 s
+
+[17:22:43] [client] timed out, ponawiam za 5 s
+
+[17:22:53] [client] timed out, ponawiam za 5 s
+
+[17:23:03] [client] timed out, ponawiam za 5 s
+
+[17:23:13] [client] timed out, ponawiam za 5 s
+
+[17:23:23] [client] timed out, ponawiam za 5 s
+
+[17:23:33] [client] timed out, ponawiam za 5 s
+
+[17:23:43] [client] timed out, ponawiam za 5 s
+
+[17:23:53] [client] timed out, ponawiam za 5 s
+
+[17:24:03] [client] timed out, ponawiam za 5 s
+
+[17:24:13] [client] timed out, ponawiam za 5 s
+
+[17:24:23] [client] timed out, ponawiam za 5 s
+
+[17:24:33] [client] timed out, ponawiam za 5 s
+
+[17:24:43] [client] timed out, ponawiam za 5 s
+
+[17:24:53] [client] timed out, ponawiam za 5 s
+
+[17:25:03] [client] timed out, ponawiam za 5 s
+
+[17:25:13] [client] timed out, ponawiam za 5 s
+
+[17:25:23] [client] timed out, ponawiam za 5 s
+
+[17:25:33] [client] timed out, ponawiam za 5 s
+
+[17:25:43] [client] timed out, ponawiam za 5 s
+
+[17:25:53] [client] timed out, ponawiam za 5 s
+
+[17:26:03] [client] timed out, ponawiam za 5 s
+
+[17:26:13] [client] timed out, ponawiam za 5 s
+
+[17:26:23] [client] timed out, ponawiam za 5 s
+
+[17:26:33] [client] timed out, ponawiam za 5 s
+
+[17:26:44] [client] timed out, ponawiam za 5 s
+
+[17:26:54] [client] timed out, ponawiam za 5 s
+
+[17:27:04] [client] timed out, ponawiam za 5 s
+
+[17:27:14] [client] timed out, ponawiam za 5 s
+
+[17:27:24] [client] timed out, ponawiam za 5 s
+
+[17:27:34] [client] timed out, ponawiam za 5 s
+
+[17:27:44] [client] timed out, ponawiam za 5 s
+
+[17:27:54] [client] timed out, ponawiam za 5 s
+
+[17:28:04] [client] timed out, ponawiam za 5 s
+
+[17:28:14] [client] timed out, ponawiam za 5 s
+
+[17:28:24] [client] timed out, ponawiam za 5 s
+
+[17:28:34] [client] timed out, ponawiam za 5 s
+
+[17:28:44] [client] timed out, ponawiam za 5 s
+
+[17:28:54] [client] timed out, ponawiam za 5 s
+
+[17:29:04] [client] timed out, ponawiam za 5 s
+
+[17:29:14] [client] timed out, ponawiam za 5 s
+
+[17:29:24] [client] timed out, ponawiam za 5 s
+
+[17:29:34] [client] timed out, ponawiam za 5 s
+
+[17:29:44] [client] timed out, ponawiam za 5 s
+
+[17:29:54] [client] timed out, ponawiam za 5 s
+
+[17:30:04] [client] timed out, ponawiam za 5 s
+
+[17:30:14] [client] timed out, ponawiam za 5 s
+
+[17:30:24] [client] timed out, ponawiam za 5 s
+
+[17:30:34] [client] timed out, ponawiam za 5 s
+
+[17:30:44] [client] timed out, ponawiam za 5 s
+
+[17:30:54] [client] timed out, ponawiam za 5 s
+
+[17:31:04] [client] timed out, ponawiam za 5 s
+
+[17:31:14] [client] timed out, ponawiam za 5 s
+
+[17:31:24] [client] timed out, ponawiam za 5 s
+
+[17:31:34] [client] timed out, ponawiam za 5 s
+
+[17:31:44] [client] timed out, ponawiam za 5 s
+
+[17:31:54] [client] timed out, ponawiam za 5 s
+
+[17:32:04] [client] timed out, ponawiam za 5 s
+
+[17:32:14] [client] timed out, ponawiam za 5 s
+
+[17:32:24] [client] timed out, ponawiam za 5 s
+
+[17:32:34] [client] timed out, ponawiam za 5 s
+
+[17:32:44] [client] timed out, ponawiam za 5 s
+
+[17:32:54] [client] timed out, ponawiam za 5 s
+
+[17:33:04] [client] timed out, ponawiam za 5 s
+
+[17:33:14] [client] timed out, ponawiam za 5 s
+
+[17:33:24] [client] timed out, ponawiam za 5 s
+
+[17:33:34] [client] timed out, ponawiam za 5 s
+
+[17:33:44] [client] timed out, ponawiam za 5 s
+
+[17:33:54] [client] timed out, ponawiam za 5 s
+
+[17:34:04] [client] timed out, ponawiam za 5 s
+
+[17:34:14] [client] timed out, ponawiam za 5 s
+
+[17:34:24] [client] timed out, ponawiam za 5 s
+
+[17:34:34] [client] timed out, ponawiam za 5 s
+
+[17:34:44] [client] timed out, ponawiam za 5 s
+
+[17:34:54] [client] timed out, ponawiam za 5 s
+
+[17:35:04] [client] timed out, ponawiam za 5 s
+
+[17:35:14] [client] timed out, ponawiam za 5 s
+
+[17:35:24] [client] timed out, ponawiam za 5 s
+
+[17:35:34] [client] timed out, ponawiam za 5 s
+
+[17:35:44] [client] timed out, ponawiam za 5 s
+
+[17:35:54] [client] timed out, ponawiam za 5 s
+
+[17:36:04] [client] timed out, ponawiam za 5 s
+
+[17:36:14] [client] timed out, ponawiam za 5 s
+
+[17:36:24] [client] timed out, ponawiam za 5 s
+
+[17:36:34] [client] timed out, ponawiam za 5 s
+
+[17:36:44] [client] timed out, ponawiam za 5 s
+
+[17:36:54] [client] timed out, ponawiam za 5 s
+
+[17:37:04] [client] timed out, ponawiam za 5 s
+
+[17:37:14] [client] timed out, ponawiam za 5 s
+
+[17:37:24] [client] timed out, ponawiam za 5 s
+
+[17:37:34] [client] timed out, ponawiam za 5 s
+
+[17:37:44] [client] timed out, ponawiam za 5 s
+
+[17:37:54] [client] timed out, ponawiam za 5 s
+
+[17:38:04] [client] timed out, ponawiam za 5 s
+
+[17:38:14] [client] timed out, ponawiam za 5 s
+
+[17:38:24] [client] timed out, ponawiam za 5 s
+
+[17:38:34] [client] timed out, ponawiam za 5 s
+
+[17:38:44] [client] timed out, ponawiam za 5 s
+
+[17:38:54] [client] timed out, ponawiam za 5 s
+
+[17:39:04] [client] timed out, ponawiam za 5 s
+
+[17:39:14] [client] timed out, ponawiam za 5 s
+
+[17:39:24] [client] timed out, ponawiam za 5 s
+
+[17:39:34] [client] timed out, ponawiam za 5 s
+
+[17:39:44] [client] timed out, ponawiam za 5 s
+
+[17:39:54] [client] timed out, ponawiam za 5 s
+
+[17:40:04] [client] timed out, ponawiam za 5 s
+
+[17:40:14] [client] timed out, ponawiam za 5 s
+
+[17:40:24] [client] timed out, ponawiam za 5 s
+
+[17:40:34] [client] timed out, ponawiam za 5 s
+
+[17:40:44] [client] timed out, ponawiam za 5 s
+
+[17:40:54] [client] timed out, ponawiam za 5 s
+
+[17:41:04] [client] timed out, ponawiam za 5 s
+
+[17:41:14] [client] timed out, ponawiam za 5 s
+
+[17:41:24] [client] timed out, ponawiam za 5 s
+
+[17:41:34] [client] timed out, ponawiam za 5 s
+
+[17:41:44] [client] timed out, ponawiam za 5 s
+
+[17:41:54] [client] timed out, ponawiam za 5 s
+
+[17:42:04] [client] timed out, ponawiam za 5 s
+
+[17:42:14] [client] timed out, ponawiam za 5 s
+
+[17:42:24] [client] timed out, ponawiam za 5 s
+
+[17:42:34] [client] timed out, ponawiam za 5 s
+
+[17:42:44] [client] timed out, ponawiam za 5 s
+
+[17:42:54] [client] timed out, ponawiam za 5 s
+
+[17:43:04] [client] timed out, ponawiam za 5 s
+
+[17:43:14] [client] timed out, ponawiam za 5 s
+
+[17:43:24] [client] timed out, ponawiam za 5 s
+
+[17:43:34] [client] timed out, ponawiam za 5 s
+
+[17:43:44] [client] timed out, ponawiam za 5 s
+
+[17:43:54] [client] timed out, ponawiam za 5 s
+
+[17:44:04] [client] timed out, ponawiam za 5 s
+
+[17:44:14] [client] timed out, ponawiam za 5 s
+
+[17:44:24] [client] timed out, ponawiam za 5 s
+
+[17:44:34] [client] timed out, ponawiam za 5 s
+
+[17:44:44] [client] timed out, ponawiam za 5 s
+
+[17:44:54] [client] timed out, ponawiam za 5 s
+
+[17:45:04] [client] timed out, ponawiam za 5 s
+
+[17:45:14] [client] timed out, ponawiam za 5 s
+
+[17:45:24] [client] timed out, ponawiam za 5 s
+
+[17:45:34] [client] timed out, ponawiam za 5 s
+
+[17:45:44] [client] timed out, ponawiam za 5 s
+
+[17:45:54] [client] timed out, ponawiam za 5 s
+
+[17:46:04] [client] timed out, ponawiam za 5 s
+
+[17:46:14] [client] timed out, ponawiam za 5 s
+
+[17:46:24] [client] timed out, ponawiam za 5 s
+
+[17:46:34] [client] timed out, ponawiam za 5 s
+
+[17:46:44] [client] timed out, ponawiam za 5 s
+
+[17:46:54] [client] timed out, ponawiam za 5 s
+
+[17:47:04] [client] timed out, ponawiam za 5 s
+
+[17:47:14] [client] timed out, ponawiam za 5 s
+
+[17:47:24] [client] timed out, ponawiam za 5 s
+
+[17:47:34] [client] timed out, ponawiam za 5 s
+
+[17:47:44] [client] timed out, ponawiam za 5 s
+
+[17:47:54] [client] timed out, ponawiam za 5 s
+
+[17:48:04] [client] timed out, ponawiam za 5 s
+
+[17:48:14] [client] timed out, ponawiam za 5 s
+
+[17:48:24] [client] timed out, ponawiam za 5 s
+
+[17:48:34] [client] timed out, ponawiam za 5 s
+
+[17:48:44] [client] timed out, ponawiam za 5 s
+
+[17:48:54] [client] timed out, ponawiam za 5 s
+
+[17:49:04] [client] timed out, ponawiam za 5 s
+
+[17:49:14] [client] timed out, ponawiam za 5 s
+
+[17:49:24] [client] timed out, ponawiam za 5 s
+
+[17:49:34] [client] timed out, ponawiam za 5 s
+
+[17:49:44] [client] timed out, ponawiam za 5 s
+
+[17:49:54] [client] timed out, ponawiam za 5 s
+
+[17:50:04] [client] timed out, ponawiam za 5 s
+
+[17:50:14] [client] timed out, ponawiam za 5 s
+
+[17:50:24] [client] timed out, ponawiam za 5 s
+
+[17:50:34] [client] timed out, ponawiam za 5 s
+
+[17:50:44] [client] timed out, ponawiam za 5 s
+
+[17:50:54] [client] timed out, ponawiam za 5 s
+
+[17:51:04] [client] timed out, ponawiam za 5 s
+
+[17:51:14] [client] timed out, ponawiam za 5 s
+
+[17:51:24] [client] timed out, ponawiam za 5 s
+
+[17:51:34] [client] timed out, ponawiam za 5 s
+
+[17:51:44] [client] timed out, ponawiam za 5 s
+
+[17:51:54] [client] timed out, ponawiam za 5 s
+
+[17:52:04] [client] timed out, ponawiam za 5 s
+
+[17:52:14] [client] timed out, ponawiam za 5 s
+
+[17:52:24] [client] timed out, ponawiam za 5 s
+
+[17:52:34] [client] timed out, ponawiam za 5 s
+
+[17:52:44] [client] timed out, ponawiam za 5 s
+
+[17:52:54] [client] timed out, ponawiam za 5 s
+
+[17:53:04] [client] timed out, ponawiam za 5 s
+
+[17:53:14] [client] timed out, ponawiam za 5 s
+
+[17:53:24] [client] timed out, ponawiam za 5 s
+
+[17:53:34] [client] timed out, ponawiam za 5 s
+
+[17:53:44] [client] timed out, ponawiam za 5 s
+
+[17:53:54] [client] timed out, ponawiam za 5 s
+
+[17:54:04] [client] timed out, ponawiam za 5 s
+
+[17:54:14] [client] timed out, ponawiam za 5 s
+
+[17:54:24] [client] timed out, ponawiam za 5 s
+
+[17:54:34] [client] timed out, ponawiam za 5 s
+
+[17:54:44] [client] timed out, ponawiam za 5 s
+
+[17:54:54] [client] timed out, ponawiam za 5 s
+
+[17:55:04] [client] timed out, ponawiam za 5 s
+
+[17:55:15] [client] timed out, ponawiam za 5 s
+
+[17:55:25] [client] timed out, ponawiam za 5 s
+
+[17:55:35] [client] timed out, ponawiam za 5 s
+
+[17:55:45] [client] timed out, ponawiam za 5 s
+
+[17:55:55] [client] timed out, ponawiam za 5 s
+
+[17:56:05] [client] timed out, ponawiam za 5 s
+
+[17:56:15] [client] timed out, ponawiam za 5 s
+
+[17:56:25] [client] timed out, ponawiam za 5 s
+
+[17:56:35] [client] timed out, ponawiam za 5 s
+
+[17:56:45] [client] timed out, ponawiam za 5 s
+
+[17:56:55] [client] timed out, ponawiam za 5 s
+
+[17:57:05] [client] timed out, ponawiam za 5 s
+
+[17:57:15] [client] timed out, ponawiam za 5 s
+
+[17:57:25] [client] timed out, ponawiam za 5 s
+
+[17:57:35] [client] timed out, ponawiam za 5 s
+
+[17:57:45] [client] timed out, ponawiam za 5 s
+
+[17:57:55] [client] timed out, ponawiam za 5 s
+
+[17:58:05] [client] timed out, ponawiam za 5 s
+
+[17:58:15] [client] timed out, ponawiam za 5 s
+
+[17:58:25] [client] timed out, ponawiam za 5 s
+
+[17:58:35] [client] timed out, ponawiam za 5 s
+
+[17:58:45] [client] timed out, ponawiam za 5 s
+
+[17:58:55] [client] timed out, ponawiam za 5 s
+
+[17:59:05] [client] timed out, ponawiam za 5 s
+
+[17:59:15] [client] timed out, ponawiam za 5 s
+
+[17:59:25] [client] timed out, ponawiam za 5 s
+
+[17:59:35] [client] timed out, ponawiam za 5 s
+
+[17:59:45] [client] timed out, ponawiam za 5 s
+
+[17:59:55] [client] timed out, ponawiam za 5 s
+
+[18:00:05] [client] timed out, ponawiam za 5 s
+
+[18:00:15] [client] timed out, ponawiam za 5 s
+
+[18:00:25] [client] timed out, ponawiam za 5 s
+
+[18:00:35] [client] timed out, ponawiam za 5 s
+
+[18:00:45] [client] timed out, ponawiam za 5 s
+
+[18:00:55] [client] timed out, ponawiam za 5 s
+
+[18:01:05] [client] timed out, ponawiam za 5 s
+
+[18:01:15] [client] timed out, ponawiam za 5 s
+
+[18:01:25] [client] timed out, ponawiam za 5 s
+
+[18:01:35] [client] timed out, ponawiam za 5 s
+
+[18:01:45] [client] timed out, ponawiam za 5 s
+
+[18:01:55] [client] timed out, ponawiam za 5 s
+
+[18:02:05] [client] timed out, ponawiam za 5 s
+
+[18:02:15] [client] timed out, ponawiam za 5 s
+
+[18:02:25] [client] timed out, ponawiam za 5 s
+
+[18:02:35] [client] timed out, ponawiam za 5 s
+
+[18:02:45] [client] timed out, ponawiam za 5 s
+
+[18:02:55] [client] timed out, ponawiam za 5 s
+
+[18:03:05] [client] timed out, ponawiam za 5 s
+
+[18:03:15] [client] timed out, ponawiam za 5 s
+
+[18:03:25] [client] timed out, ponawiam za 5 s
+
+[18:03:35] [client] timed out, ponawiam za 5 s
+
+[18:03:45] [client] timed out, ponawiam za 5 s
+
+[18:03:55] [client] timed out, ponawiam za 5 s
+
+[18:04:05] [client] timed out, ponawiam za 5 s
+
+[18:04:15] [client] timed out, ponawiam za 5 s
+
+[18:04:25] [client] timed out, ponawiam za 5 s
+
+[18:04:35] [client] timed out, ponawiam za 5 s
+
+[18:04:45] [client] timed out, ponawiam za 5 s
+
+[18:04:55] [client] timed out, ponawiam za 5 s
+
+[18:05:05] [client] timed out, ponawiam za 5 s
+
+[18:05:15] [client] timed out, ponawiam za 5 s
+
+[18:05:25] [client] timed out, ponawiam za 5 s
+
+[18:05:35] [client] timed out, ponawiam za 5 s
+
+[18:05:45] [client] timed out, ponawiam za 5 s
+
+[18:05:55] [client] timed out, ponawiam za 5 s
+
+[18:06:05] [client] timed out, ponawiam za 5 s
+
+[18:06:15] [client] timed out, ponawiam za 5 s
+
+[18:06:25] [client] timed out, ponawiam za 5 s
+
+[18:06:35] [client] timed out, ponawiam za 5 s
+
+[18:06:45] [client] timed out, ponawiam za 5 s
+
+[18:06:55] [client] timed out, ponawiam za 5 s
+
+[18:07:05] [client] timed out, ponawiam za 5 s
+
+[18:07:15] [client] timed out, ponawiam za 5 s
+
+[18:07:25] [client] timed out, ponawiam za 5 s
+
+[18:07:35] [client] timed out, ponawiam za 5 s
+
+[18:07:45] [client] timed out, ponawiam za 5 s
+
+[18:07:55] [client] timed out, ponawiam za 5 s
+
+[18:08:05] [client] timed out, ponawiam za 5 s
+
+[18:08:15] [client] timed out, ponawiam za 5 s
+
+[18:08:25] [client] timed out, ponawiam za 5 s
+
+[18:08:35] [client] timed out, ponawiam za 5 s
+
+[18:08:45] [client] timed out, ponawiam za 5 s
+
+[18:08:55] [client] timed out, ponawiam za 5 s
+
+[18:09:05] [client] timed out, ponawiam za 5 s
+
+[18:09:15] [client] timed out, ponawiam za 5 s
+
+[18:09:25] [client] timed out, ponawiam za 5 s
+
+[18:09:35] [client] timed out, ponawiam za 5 s
+
+[18:09:45] [client] timed out, ponawiam za 5 s
+
+[18:09:55] [client] timed out, ponawiam za 5 s
+
+[18:10:05] [client] timed out, ponawiam za 5 s
+
+[18:10:15] [client] timed out, ponawiam za 5 s
+
+[18:10:25] [client] timed out, ponawiam za 5 s
+
+[18:10:35] [client] timed out, ponawiam za 5 s
+
+[18:10:45] [client] timed out, ponawiam za 5 s
+
+[18:10:55] [client] timed out, ponawiam za 5 s
+
+[18:11:05] [client] timed out, ponawiam za 5 s
+
+[18:11:15] [client] timed out, ponawiam za 5 s
+
+[18:11:25] [client] timed out, ponawiam za 5 s
+
+[18:11:35] [client] timed out, ponawiam za 5 s
+
+[18:11:45] [client] timed out, ponawiam za 5 s
+
+[18:11:55] [client] timed out, ponawiam za 5 s
+
+[18:12:05] [client] timed out, ponawiam za 5 s
+
+[18:12:15] [client] timed out, ponawiam za 5 s
+
+[18:12:25] [client] timed out, ponawiam za 5 s
+
+[18:12:35] [client] timed out, ponawiam za 5 s
+
+[18:12:45] [client] timed out, ponawiam za 5 s
+
+[18:12:55] [client] timed out, ponawiam za 5 s
+
+[18:13:05] [client] timed out, ponawiam za 5 s
+
+[18:13:15] [client] timed out, ponawiam za 5 s
+
+[18:13:25] [client] timed out, ponawiam za 5 s
+
+[18:13:35] [client] timed out, ponawiam za 5 s
+
+[18:13:45] [client] timed out, ponawiam za 5 s
+
+[18:13:55] [client] timed out, ponawiam za 5 s
+
+[18:14:05] [client] timed out, ponawiam za 5 s
+
+[18:14:15] [client] timed out, ponawiam za 5 s
+
+[18:14:25] [client] timed out, ponawiam za 5 s
+
+[18:14:35] [client] timed out, ponawiam za 5 s
+
+[18:14:45] [client] timed out, ponawiam za 5 s
+
+[18:14:55] [client] timed out, ponawiam za 5 s
+
+[18:15:05] [client] timed out, ponawiam za 5 s
+
+[18:15:15] [client] timed out, ponawiam za 5 s

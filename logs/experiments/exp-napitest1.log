@@ -1,0 +1,26 @@
+make[2]: Entering directory '/home/claude/openwrt/scripts/config'
+make[2]: 'conf' is up to date.
+make[2]: Leaving directory '/home/claude/openwrt/scripts/config'
+make[4]: Entering directory '/home/claude/openwrt/target/linux'
+make[5]: Entering directory '/home/claude/openwrt/target/linux/qualcommax'
+make[6]: Entering directory '/home/claude/openwrt/target/linux/qualcommax/image'
+make[6]: Leaving directory '/home/claude/openwrt/target/linux/qualcommax/image'
+make[5]: Leaving directory '/home/claude/openwrt/target/linux/qualcommax'
+make[4]: Leaving directory '/home/claude/openwrt/target/linux'
+time: target/linux/prereq#0.22#0.13#0.36
+ make[1] package/kernel/mac80211/clean
+ make[2] -C package/kernel/mac80211 clean
+OK 01-baza
+ALLDONE
+make[2]: Entering directory '/home/claude/openwrt/scripts/config'
+make[2]: 'conf' is up to date.
+make[2]: Leaving directory '/home/claude/openwrt/scripts/config'
+make[4]: Entering directory '/home/claude/openwrt/target/linux'
+make[5]: Entering directory '/home/claude/openwrt/target/linux/qualcommax'
+make[6]: Entering directory '/home/claude/openwrt/target/linux/qualcommax/image'
+make[6]: Leaving directory '/home/claude/openwrt/target/linux/qualcommax/image'
+make[5]: Leaving directory '/home/claude/openwrt/target/linux/qualcommax'
+make[4]: Leaving directory '/home/claude/openwrt/target/linux'
+time: target/linux/prereq#0.21#0.15#0.34
+ make[1] package/kernel/mac80211/clean
+ make[2] -C package/kernel/mac80211 clean

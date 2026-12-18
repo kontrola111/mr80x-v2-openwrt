@@ -1,0 +1,10 @@
+Klocek: uniphy-probe
+Co: łatka jądra 0790 = PR openwrt #26597 (c127dev, otwarty, zatwierdzony przez namiltd 2026-11-19).
+    Ustawia tryb UNIPHY (2500base-x z DT) już przy probe GMAC, zanim switch zacznie trenować łącze.
+Po co: U-Boot MR80X v2 zostawia UNIPHY w SGMII; autor na MR80X v2: martwy port CPU / FCS w 18/51
+    startów -> 0/32. U nas objaw "martwy trunk = restart".
+Płytki: P1 (dumb AP) i P3 (fork kuncy7: też dwmac-ipq5018 + pcs-qca-uniphy; łatka nakłada się czysto na 97f7eb6, sprawdzone 2026-12-09).
+Zależy od: trunk-2g5 (2500base-x w DTS, łatka 779 w drzewie P1). Nie wyklucza się z niczym.
+Status: przygotowany 2026-12-09, łatka nakłada się czysto (git apply --check na 22c74e20). Niezbudowany.
+Test: 20+ zimnych startów (odłączenie zasilania), liczyć starty bez ruchu przez trunk / z błędami FCS
+    (ethtool -S eth1 | grep -i err, ping .1); porównać z obrazem bez klocka.

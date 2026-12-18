@@ -1,0 +1,53 @@
+# Seed for: cp mr80x-dumbap/config.dumbap .config && make defconfig
+CONFIG_TARGET_qualcommax=y
+CONFIG_TARGET_qualcommax_ipq50xx=y
+CONFIG_TARGET_qualcommax_ipq50xx_DEVICE_mercusys_mr80x-v2=y
+CONFIG_TARGET_ROOTFS_INITRAMFS=y
+# routing / DHCP server / firewall / PPP: done by the main router
+# CONFIG_PACKAGE_dnsmasq is not set
+# CONFIG_PACKAGE_odhcpd-ipv6only is not set
+# CONFIG_PACKAGE_odhcp6c is not set
+# CONFIG_PACKAGE_firewall4 is not set
+# CONFIG_PACKAGE_nftables-json is not set
+# CONFIG_PACKAGE_kmod-nft-offload is not set
+# CONFIG_PACKAGE_ppp is not set
+# CONFIG_PACKAGE_ppp-mod-pppoe is not set
+# hardware not present / not used
+# CONFIG_PACKAGE_kmod-usb3 is not set
+# CONFIG_PACKAGE_kmod-usb-dwc3 is not set
+# CONFIG_PACKAGE_kmod-usb-dwc3-qcom is not set
+# CONFIG_PACKAGE_e2fsprogs is not set
+# CONFIG_PACKAGE_kmod-fs-ext4 is not set
+# CONFIG_PACKAGE_losetup is not set
+# QCN6122 (5 GHz)
+# CONFIG_PACKAGE_ath11k-firmware-ipq5018-qcn6122 is not set
+# sandboxing, U-Boot env tools (apk + signatures stay, see below)
+# CONFIG_USE_SECCOMP is not set
+# CONFIG_PACKAGE_procd-ujail is not set
+# CONFIG_PACKAGE_procd-seccomp is not set
+# CONFIG_PACKAGE_uboot-envtools is not set
+# roaming 802.11r/k/v
+# CONFIG_PACKAGE_wpad-basic-mbedtls is not set
+CONFIG_PACKAGE_wpad-mbedtls=y
+# web admin: LuCI over HTTP + HTTPS, package manager and irqbalance pages
+CONFIG_PACKAGE_luci-mod-admin-full=y
+CONFIG_PACKAGE_luci-theme-bootstrap=y
+CONFIG_PACKAGE_uhttpd=y
+CONFIG_PACKAGE_uhttpd-mod-ubus=y
+CONFIG_PACKAGE_rpcd-mod-rrdns=y
+CONFIG_PACKAGE_libustream-mbedtls=y
+CONFIG_PACKAGE_px5g-mbedtls=y
+CONFIG_PACKAGE_apk-mbedtls=y
+CONFIG_PACKAGE_ca-bundle=y
+CONFIG_SIGNED_PACKAGES=y
+CONFIG_PACKAGE_luci-app-package-manager=y
+CONFIG_PACKAGE_luci-app-irqbalance=y
+# IRQ distribution (instead of packet steering), test tool
+CONFIG_PACKAGE_irqbalance=y
+CONFIG_PACKAGE_iperf3=y
+# no 802.11s mesh on a plain AP
+# CONFIG_PACKAGE_MAC80211_MESH is not set
+# no IPv6 anywhere: kernel stack (KERNEL_IPV6 follows IPV6) and packages
+# CONFIG_IPV6 is not set
+# CONFIG_KERNEL_IPV6 is not set
+# CONFIG_PACKAGE_luci-proto-ipv6 is not set

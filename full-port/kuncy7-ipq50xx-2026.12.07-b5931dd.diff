@@ -1,0 +1,118 @@
+diff --git a/package/firmware/ipq-wifi/Makefile b/package/firmware/ipq-wifi/Makefile
+index 01d8412..c1415b9 100644
+--- a/package/firmware/ipq-wifi/Makefile
++++ b/package/firmware/ipq-wifi/Makefile
+@@ -92,6 +92,7 @@ ALLWIFIBOARDS:= \
+ 	meraki_mr30h \
+ 	meraki_underdog \
+ 	meraki_z3 \
++	mercusys_mr80x-v2 \
+ 	netgear_lbr20 \
+ 	netgear_rax120v2 \
+ 	netgear_rbk20 \
+@@ -330,6 +331,7 @@ $(eval $(call generate-ipq-wifi-package,liteon_wpx8324,Lite-On WPX8324))
+ $(eval $(call generate-ipq-wifi-package,meraki_mr30h,Meraki MR30H))
+ $(eval $(call generate-ipq-wifi-package,meraki_underdog,Meraki underdog))
+ $(eval $(call generate-ipq-wifi-package,meraki_z3,Meraki Z3))
++$(eval $(call generate-ipq-wifi-package,mercusys_mr80x-v2,MERCUSYS MR80X v2))
+ $(eval $(call generate-ipq-wifi-package,netgear_lbr20,Netgear LBR20))
+ $(eval $(call generate-ipq-wifi-package,netgear_rax120v2,Netgear RAX120v2))
+ $(eval $(call generate-ipq-wifi-package,netgear_rbk20,Netgear RBK20))
+diff --git a/target/linux/qualcommax/dts/ipq5018-mr80x-v2.dts b/target/linux/qualcommax/dts/ipq5018-mr80x-v2.dts
+index c36a474..b3ec7a1 100644
+--- a/target/linux/qualcommax/dts/ipq5018-mr80x-v2.dts
++++ b/target/linux/qualcommax/dts/ipq5018-mr80x-v2.dts
+@@ -4,6 +4,7 @@
+ 
+ #include "ipq5018.dtsi"
+ #include "ipq5018-ess.dtsi"
++#include "ipq5018-nss.dtsi"
+ #include "ipq5018-qcn6122.dtsi"
+ 
+ #include <dt-bindings/gpio/gpio.h>
+@@ -255,6 +256,10 @@
+ 		compatible = "spi-nand";
+ 		reg = <0>;
+ 		nand-ecc-engine = <&qpic_nand>;
++		nand-ecc-step-size = <512>;
++		nand-ecc-strength = <4>;	/* F50D1G41LB is a 4-bit ECC part (U-Boot "ECC:4-bit"); with
++					 * the default the caldata from 0:art and UBI on tp_data come
++					 * back with silently flipped bits. Same as our dumb AP DTS. */
+ 		nand-bus-width = <8>;
+ 
+ 		partitions {
+@@ -348,28 +353,55 @@
+  * Archer AX55 v1.
+  */
+ &q6v5_wcss {
+-	status = "disabled";
++	status = "okay";
+ 
+ 	boot-args = <0x2 0x4 0x2 0x1b 0x0 0x0>;
+ 	/* pcie:1, len:4, updid:2, reset:gpio27 */
+ };
+ 
+ &wifi {
+-	status = "disabled";
++	status = "okay";
+ 
+ 	qcom,rproc = <&q6v5_wcss>;
+ 	qcom,ath11k-fw-memory-mode = <2>;
+-	qcom,calibration-variant = "Mercusys-MR80X-v2";
++	qcom,calibration-variant = "MERCUSYS-MR80X-V2";
+ 
+ 	ieee80211-freq-limit = <2400000 2483000>;
+ };
+ 
+ &wifi1 {
+-	status = "disabled";
++	status = "okay";
+ 
+ 	qcom,rproc = <&q6v5_wcss>;
+ 	qcom,ath11k-fw-memory-mode = <2>;
+-	qcom,calibration-variant = "Mercusys-MR80X-v2";
++	qcom,calibration-variant = "MERCUSYS-MR80X-V2";
+ 
+ 	ieee80211-freq-limit = <5150000 5730000>;
++
++	memory-region = <&q6_region_qcn6122_1>, <&q6_region_ipq5018>, <&m3_dump_qcn6122_1>;
++	memory-region-names = "q6-region", "m3-region", "m3-dump";
++};
++
++/* P4 full port (mr80x-full, 2026-12-09): NSS like the fork's 256 MB boards
++ * (Ruijie RG-MA3063 / nsstest11: 8 MiB NSS region) and both radios. The
++ * QCN6122 needs its own q6-region/m3-dump nodes, as on the Archer AX55 v1;
++ * same addresses as the OEM layout (m3 dump 0x4df00000). boot-args above are
++ * the fork's value, left as is. calibration-variant matches our board-2.bin
++ * containers (MERCUSYS-MR80X-V2, case-sensitive). */
++/ {
++	reserved-memory {
++		q6_region_qcn6122_1: q6-region-qcn6122-1@4d200000 {
++			reg = <0x0 0x4d200000 0x0 0xd00000>;
++			no-map;
++		};
++
++		m3_dump_qcn6122_1: m3-dump-qcn6122-1@4df00000 {
++			reg = <0x0 0x4df00000 0x0 0x100000>;
++			no-map;
++		};
++	};
++};
++
++&nss_region {
++	reg = <0x0 0x40000000 0x0 0x800000>;
+ };
+diff --git a/target/linux/qualcommax/image/ipq50xx.mk b/target/linux/qualcommax/image/ipq50xx.mk
+index 1f4fb5b..c705dce 100644
+--- a/target/linux/qualcommax/image/ipq50xx.mk
++++ b/target/linux/qualcommax/image/ipq50xx.mk
+@@ -671,7 +671,8 @@ define Device/mercusys_mr80x-v2
+ 	NAND_SIZE := 128m
+ 	KERNEL_IN_UBI := 1
+ 	IMAGE_SIZE := 43008k
+-	DEVICE_PACKAGES := kmod-dsa-rtl8365mb
++	DEVICE_PACKAGES := ath11k-firmware-ipq5018-qcn6122 ipq-wifi-mercusys_mr80x-v2 \
++		kmod-dsa-rtl8365mb
+ 	IMAGES += factory.bin
+ 	IMAGE/factory.bin := append-ubi | check-size | mercusys-fwup MR80X
+ 	MERCUSYS_SUPPORT_STRING := SupportList:\n \

@@ -1,0 +1,4 @@
+VERIFY FAIL 01-baza
+itb: 11285636 B sha256 3549b6d49dec73429a34033f90444b53a13793eaf6563439e42b3453f3334f71
+kernel: linux-6.18.66.init-cpio-list
+mr80x-dumbap/verify-image.sh: linia 18: build_dir/target-aarch64_cortex-a53_musl/linux-qualcommax_ipq50xx/linux-6.18.66.init-cpio-list/scripts/dtc/dtc: Nie jest katalogiem

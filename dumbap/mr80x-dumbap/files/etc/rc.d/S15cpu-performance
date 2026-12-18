@@ -1,0 +1,12 @@
+#!/bin/sh /etc/rc.common
+# Pin both A53 cores to the performance governor: the 2.4 GHz data path is
+# CPU bound on IPQ5018 (no NSS offload), schedutil ramp-up costs throughput.
+
+START=15
+
+boot() {
+	local g
+	for g in /sys/devices/system/cpu/cpufreq/policy*/scaling_governor; do
+		[ -w "$g" ] && echo performance > "$g"
+	done
+}

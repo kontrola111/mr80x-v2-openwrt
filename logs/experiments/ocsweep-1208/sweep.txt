@@ -1,0 +1,6 @@
+23:47:27 1008 MHz | ustawione 1008 MHz, realnie 1.008 GHz, temp 38C | CoreMark 6778.129236 | 17.704000s | validated | temp po 40C | rc=0
+23:47:54 1104 MHz | ustawione 1104 MHz, realnie 1.103 GHz, temp 39C | CoreMark 7426.202116 | 16.159000s | validated | temp po 40C | rc=0
+23:48:18 1200 MHz | ustawione 1200 MHz, realnie 1.200 GHz, temp 39C | CoreMark 8060.724122 | 14.887000s | validated | temp po 41C | rc=0
+23:48:39 1296 MHz | ustawione 1296 MHz, realnie 1.296 GHz, temp 40C | CoreMark 8715.229864 | 13.769000s | validated | temp po 42C | rc=0
+23:49:01 1392 MHz | ustawione 1392 MHz, realnie 1.390 GHz, temp 40C | CoreMark 9350.163628 | 12.834000s | validated | temp po 42C | rc=0
+23:49:33 1512 MHz | ustawione 1512 MHz, realnie 1.512 GHz, temp 40C | CoreMark 10169.178146 | 21.634000s | validated | temp po 43C | rc=0

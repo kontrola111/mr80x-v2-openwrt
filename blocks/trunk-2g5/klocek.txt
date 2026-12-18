@@ -1,0 +1,7 @@
+Klocek: trunk-2g5
+Co: łącze CPU <-> switch (gmac1 i port 6 RTL8367S, fixed-link) z sgmii 1G na 2500base-x 2.5G.
+    Dla DTS z upstreamu/forka (sgmii); DTS dumb AP (P1) ma 2500base-x na stałe, tam klocek niepotrzebny.
+Płytki: P1 (wbudowane w DTS, działa), P3 (nssmax, sed w build-exp.sh, działa: 1.69 Gbit/s z pause),
+    P4 (klocek, od full-01, 2026-12-09).
+Zależy od: łatka 779 (jest w P1 i w forku). Zwykle razem z klockiem pause (po nim w kolejności).
+Status: wydzielony jako klocek 2026-12-09 (wcześniej sed w build-exp.sh nssmax).

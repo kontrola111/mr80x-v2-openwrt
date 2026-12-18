@@ -1,0 +1,30 @@
+From: MR80X dumb AP experiments
+Subject: [PATCH] clk: qcom: apss-ipq6018: park IPQ50xx CPUs on GPLL0 while
+ the A53 PLL relocks
+
+IPQ5018 ships with a single 1.008 GHz OPP, so the Stromer A53 PLL is
+never reprogrammed at runtime. For CPU frequency experiments (extra OPPs
+marked turbo-mode in the board DTS) reuse the IPQ53xx notifier: switch
+the APSS mux to GPLL0 (800 MHz) before the PLL rate changes and back to
+the PLL once it reports lock, so the cores never run from a PLL that is
+relocking.
+
+EXPERIMENTAL, not for upstream.
+---
+--- a/drivers/clk/qcom/apss-ipq6018.c
++++ b/drivers/clk/qcom/apss-ipq6018.c
+@@ -131,6 +131,14 @@ static int apss_ipq6018_probe(struct pla
+ 	case QCOM_ID_IPQ5332:
+ 	case QCOM_ID_IPQ5322:
+ 	case QCOM_ID_IPQ5300:
++	/* IPQ50xx: experimental CPU frequency scaling (MR80X v2 tests) */
++	case QCOM_ID_IPQ5010:
++	case QCOM_ID_IPQ5018:
++	case QCOM_ID_IPQ5028:
++	case QCOM_ID_IPQ5000:
++	case QCOM_ID_IPQ0509:
++	case QCOM_ID_IPQ0518:
++	case QCOM_ID_IPQ5016:
+ 		cpu_clk_notifier = devm_kzalloc(&pdev->dev,
+ 						sizeof(*cpu_clk_notifier),
+ 						GFP_KERNEL);

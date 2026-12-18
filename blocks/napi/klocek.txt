@@ -1,0 +1,5 @@
+napi: łatka 990 (exp/napi), threaded NAPI dla grup ext IRQ ath11k_ahb (kthready zamiast softirq, scheduler
+może przenieść odbiór Wi-Fi z CPU0 na CPU1). Parametr modułu ath11k_ahb napi_threaded (domyślnie 1);
+wyłączenie: "options ath11k_ahb napi_threaded=0" w /etc/modules.conf i restart. Powód: przy uploadzie przez
+Wi-Fi CPU0 ok. 0.21%/Mbit (limit ok. 470 Mbit/s), CPU1 częściowo wolny. Płytki: P1 (napitest1 zbudowany na
+01-baza, nietestowany). Do pomiaru: te same testy iperf co 2026-12-09, CPU per rdzeń.

@@ -1,0 +1,4 @@
+oc: 0999 (CPU na GPLL0 przy zmianie zegara) + 1001 (pełny relock Stromer) + OPP 1104-1512 turbo-mode
++ /usr/sbin/mr80x-oc (ubi_off przed OC, ghz przez perf) + perf. Start i domyślnie 1008 MHz.
+Płytki: P2 (Overclock2), P3 (tylko OPP + mr80x-oc, fork ma 0973/0975); P1 nowe.
+Do pracy 1392 (60 min pod ruchem OK, max 51 C); 1512 tylko benchmark. Krok: mr80x-exp 16-17, 21, 24.

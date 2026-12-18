@@ -1,0 +1,37 @@
+From: MR80X dumb AP experiments
+Subject: [PATCH] wifi: ath11k: ahb: optional threaded NAPI for the ext IRQ groups
+
+The AHB data path NAPI instances live on dummy netdevs, so the usual
+/sys/class/net/<dev>/threaded switch is not reachable. On a dual-core
+IPQ5018 the ath11k IRQs tend to stay on CPU0 while CPU1 idles; threaded
+NAPI turns every ext group poll into a kthread the scheduler can move.
+
+Module parameter napi_threaded (default 1); load with
+"options ath11k_ahb napi_threaded=0" to get the stock softirq path.
+
+EXPERIMENTAL, not for upstream.
+---
+--- a/drivers/net/wireless/ath/ath11k/ahb.c
++++ b/drivers/net/wireless/ath/ath11k/ahb.c
+@@ -48,6 +48,10 @@ static const struct of_device_id ath11k_
+ 
+ MODULE_DEVICE_TABLE(of, ath11k_ahb_of_match);
+ 
++static bool ath11k_ahb_napi_threaded = true;
++module_param_named(napi_threaded, ath11k_ahb_napi_threaded, bool, 0444);
++MODULE_PARM_DESC(napi_threaded, "Run the data path NAPI polls in kthreads (default: 1)");
++
+ #define ATH11K_IRQ_CE0_OFFSET 4
+ 
+ static const char *irq_name[ATH11K_IRQ_NUM_MAX] = {
+@@ -572,6 +576,10 @@ static int ath11k_ahb_config_ext_irq(str
+ 
+ 		netif_napi_add(irq_grp->napi_ndev, &irq_grp->napi,
+ 			       ath11k_ahb_ext_grp_napi_poll);
++		if (ath11k_ahb_napi_threaded &&
++		    dev_set_threaded(irq_grp->napi_ndev, NETDEV_NAPI_THREADED_ENABLED))
++			ath11k_warn(ab, "failed to enable threaded NAPI for ext group %d\n",
++				    i);
+ 
+ 		for (j = 0; j < ATH11K_EXT_IRQ_NUM_MAX; j++) {
+ 			if (ab->hw_params.ring_mask->tx[i] & BIT(j)) {

@@ -1,0 +1,581 @@
+[23:55:21] Tue Dec  8 22:55:21 2026 authpriv.info dropbear[3015]: Child connection from 192.168.1.44:44922
+[23:55:21] Tue Dec  8 22:55:21 2026 authpriv.notice dropbear[3015]: Auth succeeded with blank password for 'root' from 192.168.1.44:44922
+[23:55:21] Tue Dec  8 22:55:21 2026 authpriv.info dropbear[3015]: Exit (root) from <192.168.1.44:44922>: Disconnect received
+[23:55:50] Tue Dec  8 22:55:50 2026 daemon.info hostapd: phy0-ap0: STA 4a:63:44:xx:xx:xx IEEE 802.11: authenticated
+[23:55:50] Tue Dec  8 22:55:50 2026 daemon.info hostapd: phy0-ap0: STA 4a:63:44:xx:xx:xx IEEE 802.11: associated (aid 1)
+[23:55:51] Tue Dec  8 22:55:51 2026 daemon.notice hostapd: phy0-ap0: AP-STA-CONNECTED 4a:63:44:xx:xx:xx auth_alg=open
+[23:55:51] Tue Dec  8 22:55:51 2026 daemon.info hostapd: phy0-ap0: STA 4a:63:44:xx:xx:xx RADIUS: starting accounting session D4512DB62C0C9A3C
+[23:55:51] Tue Dec  8 22:55:51 2026 daemon.info hostapd: phy0-ap0: STA 4a:63:44:xx:xx:xx WPA: pairwise key handshake completed (RSN)
+[23:55:51] Tue Dec  8 22:55:51 2026 daemon.notice hostapd: phy0-ap0: EAPOL-4WAY-HS-COMPLETED 4a:63:44:xx:xx:xx
+[23:57:58] Tue Dec  8 22:57:58 2026 auth.info login[3037]: root login on 'console'
+[23:58:38] Tue Dec  8 22:58:38 2026 authpriv.info dropbear[3045]: Child connection from 192.168.1.44:33998
+[23:58:38] Tue Dec  8 22:58:38 2026 authpriv.notice dropbear[3045]: Auth succeeded with blank password for 'root' from 192.168.1.44:33998
+[23:58:38] Tue Dec  8 22:58:38 2026 authpriv.info dropbear[3045]: Exit (root) from <192.168.1.44:33998>: Disconnect received
+[00:00:19] Tue Dec  8 23:00:19 2026 authpriv.info dropbear[3052]: Child connection from 192.168.1.44:58176
+[00:00:19] Tue Dec  8 23:00:19 2026 authpriv.notice dropbear[3052]: Auth succeeded with blank password for 'root' from 192.168.1.44:58176
+[00:00:26] Tue Dec  8 23:00:26 2026 authpriv.info dropbear[3052]: Exit (root) from <192.168.1.44:58176>: Disconnect received
+[00:00:28] Tue Dec  8 23:00:28 2026 authpriv.info dropbear[3063]: Child connection from 192.168.1.44:53314
+[00:00:28] Tue Dec  8 23:00:28 2026 authpriv.notice dropbear[3063]: Auth succeeded with blank password for 'root' from 192.168.1.44:53314
+[00:03:11] Tue Dec  8 23:03:11 2026 authpriv.info dropbear[3311]: Child connection from 192.168.1.44:43918
+[00:03:11] Tue Dec  8 23:03:11 2026 authpriv.notice dropbear[3311]: Auth succeeded with blank password for 'root' from 192.168.1.44:43918
+[00:03:11] Tue Dec  8 23:03:11 2026 authpriv.info dropbear[3311]: Exit (root) from <192.168.1.44:43918>: Disconnect received
+[00:04:26] Tue Dec  8 23:04:26 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: authenticated
+[00:04:26] Tue Dec  8 23:04:26 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: associated (aid 2)
+[00:04:26] Tue Dec  8 23:04:26 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:04:27] Tue Dec  8 23:04:27 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:04:28] Tue Dec  8 23:04:28 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:04:29] Tue Dec  8 23:04:29 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:04:33] Tue Dec  8 23:04:33 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: authenticated
+[00:04:33] Tue Dec  8 23:04:33 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: associated (aid 2)
+[00:04:33] Tue Dec  8 23:04:33 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:04:34] Tue Dec  8 23:04:34 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:04:35] Tue Dec  8 23:04:35 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:04:36] Tue Dec  8 23:04:36 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:04:42] Tue Dec  8 23:04:42 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: deauthenticated due to local deauth request
+[00:04:46] Tue Dec  8 23:04:46 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: authenticated
+[00:04:46] Tue Dec  8 23:04:46 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: associated (aid 2)
+[00:04:46] Tue Dec  8 23:04:46 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:04:47] Tue Dec  8 23:04:47 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:04:48] Tue Dec  8 23:04:48 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:04:49] Tue Dec  8 23:04:49 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:04:54] Tue Dec  8 23:04:54 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: authenticated
+[00:04:54] Tue Dec  8 23:04:54 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: associated (aid 2)
+[00:04:54] Tue Dec  8 23:04:54 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:04:55] Tue Dec  8 23:04:55 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:04:56] Tue Dec  8 23:04:56 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:04:57] Tue Dec  8 23:04:57 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:05:01] Tue Dec  8 23:05:01 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: authenticated
+[00:05:01] Tue Dec  8 23:05:01 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: associated (aid 2)
+[00:05:01] Tue Dec  8 23:05:01 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:05:02] Tue Dec  8 23:05:02 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:05:03] Tue Dec  8 23:05:03 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:05:04] Tue Dec  8 23:05:04 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:05:09] Tue Dec  8 23:05:09 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: authenticated
+[00:05:09] Tue Dec  8 23:05:09 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: associated (aid 2)
+[00:05:09] Tue Dec  8 23:05:09 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:05:10] Tue Dec  8 23:05:10 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:05:11] Tue Dec  8 23:05:11 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:05:12] Tue Dec  8 23:05:12 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:05:17] Tue Dec  8 23:05:17 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: authenticated
+[00:05:17] Tue Dec  8 23:05:17 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: associated (aid 2)
+[00:05:17] Tue Dec  8 23:05:17 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:05:18] Tue Dec  8 23:05:18 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:05:19] Tue Dec  8 23:05:19 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:05:20] Tue Dec  8 23:05:20 2026 daemon.notice hostapd: phy0-ap0: AP-STA-POSSIBLE-PSK-MISMATCH 4c:82:a9:xx:xx:xx
+[00:05:26] Tue Dec  8 23:05:26 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: deauthenticated due to local deauth request
+[00:05:42] Tue Dec  8 23:05:42 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: authenticated
+[00:05:42] Tue Dec  8 23:05:42 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: associated (aid 2)
+[00:05:42] Tue Dec  8 23:05:42 2026 daemon.notice hostapd: phy0-ap0: AP-STA-CONNECTED 4c:82:a9:xx:xx:xx auth_alg=open
+[00:05:42] Tue Dec  8 23:05:42 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx RADIUS: starting accounting session 26874731D159590B
+[00:05:42] Tue Dec  8 23:05:42 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx WPA: pairwise key handshake completed (RSN)
+[00:05:42] Tue Dec  8 23:05:42 2026 daemon.notice hostapd: phy0-ap0: EAPOL-4WAY-HS-COMPLETED 4c:82:a9:xx:xx:xx
+[00:06:25] Tue Dec  8 23:06:25 2026 authpriv.info dropbear[3063]: Exit (root) from <192.168.1.44:53314>: Disconnect received
+[00:06:30] Tue Dec  8 23:06:30 2026 authpriv.info dropbear[3610]: Child connection from 192.168.1.44:56620
+[00:06:30] Tue Dec  8 23:06:30 2026 authpriv.notice dropbear[3610]: Auth succeeded with blank password for 'root' from 192.168.1.44:56620
+[00:06:41] Tue Dec  8 23:06:41 2026 authpriv.info dropbear[3630]: Child connection from 192.168.1.44:39748
+[00:06:41] Tue Dec  8 23:06:41 2026 authpriv.notice dropbear[3630]: Auth succeeded with blank password for 'root' from 192.168.1.44:39748
+[00:06:41] Tue Dec  8 23:06:41 2026 authpriv.info dropbear[3630]: Exit (root) from <192.168.1.44:39748>: Disconnect received
+[00:07:20] Tue Dec  8 23:07:20 2026 kern.warn kernel: [ 1307.344562] net eth1: non-realtek ethertype 0x8808
+[00:07:20] Tue Dec  8 23:07:20 2026 kern.warn kernel: [ 1307.344636] net eth1: non-realtek ethertype 0x8808
+[00:07:24] Tue Dec  8 23:07:24 2026 kern.warn kernel: [ 1311.176214] net eth1: non-realtek ethertype 0x8808
+[00:07:24] Tue Dec  8 23:07:24 2026 kern.warn kernel: [ 1311.176289] net eth1: non-realtek ethertype 0x8808
+[00:07:24] Tue Dec  8 23:07:24 2026 kern.warn kernel: [ 1311.180080] net eth1: non-realtek ethertype 0x8808
+[00:07:24] Tue Dec  8 23:07:24 2026 kern.warn kernel: [ 1311.184706] net eth1: non-realtek ethertype 0x8808
+[00:07:24] Tue Dec  8 23:07:24 2026 kern.warn kernel: [ 1311.189513] net eth1: non-realtek ethertype 0x8808
+[00:07:24] Tue Dec  8 23:07:24 2026 kern.warn kernel: [ 1311.194249] net eth1: non-realtek ethertype 0x8808
+[00:07:24] Tue Dec  8 23:07:24 2026 kern.warn kernel: [ 1311.200404] net eth1: non-realtek ethertype 0x8808
+[00:07:24] Tue Dec  8 23:07:24 2026 kern.warn kernel: [ 1311.203806] net eth1: non-realtek ethertype 0x8808
+[00:08:37] Tue Dec  8 23:08:37 2026 authpriv.info dropbear[3816]: Child connection from 192.168.1.44:49910
+[00:08:37] Tue Dec  8 23:08:37 2026 authpriv.notice dropbear[3816]: Auth succeeded with blank password for 'root' from 192.168.1.44:49910
+[00:08:37] Tue Dec  8 23:08:37 2026 authpriv.info dropbear[3816]: Exit (root) from <192.168.1.44:49910>: Disconnect received
+[00:10:06] Tue Dec  8 23:10:06 2026 authpriv.info dropbear[3957]: Child connection from 192.168.1.44:53056
+[00:10:06] Tue Dec  8 23:10:06 2026 authpriv.notice dropbear[3957]: Auth succeeded with blank password for 'root' from 192.168.1.44:53056
+[00:10:06] Tue Dec  8 23:10:06 2026 daemon.notice wpa_supplicant[1641]: Set MLD config: [ ]
+[00:10:06] Tue Dec  8 23:10:06 2026 daemon.notice hostapd: Set MLD config: [ ]
+[00:10:06] Tue Dec  8 23:10:06 2026 daemon.notice wpa_supplicant[1641]: Set MLD config: [ ]
+[00:10:06] Tue Dec  8 23:10:06 2026 daemon.notice hostapd: Set MLD config: [ ]
+[00:10:06] Tue Dec  8 23:10:06 2026 daemon.notice netifd: radio0 (3967): wifi-scripts: Tearing down phy0
+[00:10:06] Tue Dec  8 23:10:06 2026 daemon.notice hostapd: Set new config for phy phy0:
+[00:10:06] Tue Dec  8 23:10:06 2026 daemon.notice hostapd: Remove interface 'phy0'
+[00:10:06] Tue Dec  8 23:10:06 2026 daemon.notice hostapd: phy0-ap0: interface state ENABLED->DISABLED
+[00:10:06] Tue Dec  8 23:10:06 2026 daemon.notice hostapd: phy0-ap0: AP-STA-DISCONNECTED 4c:82:a9:xx:xx:xx
+[00:10:06] Tue Dec  8 23:10:06 2026 daemon.notice hostapd: phy0-ap0: AP-STA-DISCONNECTED 4a:63:44:xx:xx:xx
+[00:10:06] Tue Dec  8 23:10:06 2026 daemon.notice hostapd: phy0-ap0: AP-DISABLED
+[00:10:06] Tue Dec  8 23:10:06 2026 daemon.notice hostapd: phy0-ap0: CTRL-EVENT-TERMINATING
+[00:10:06] Tue Dec  8 23:10:06 2026 daemon.notice hostapd: nl80211: deinit ifname=phy0-ap0 disabled_11b_rates=0
+[00:10:06] Tue Dec  8 23:10:06 2026 kern.info kernel: [ 1473.122223] ath11k c000000.wifi phy0-ap0: left allmulticast mode
+[00:10:06] Tue Dec  8 23:10:06 2026 kern.info kernel: [ 1473.122367] ath11k c000000.wifi phy0-ap0: left promiscuous mode
+[00:10:06] Tue Dec  8 23:10:06 2026 kern.info kernel: [ 1473.127499] br-lan: port 5(phy0-ap0) entered disabled state
+[00:10:06] Tue Dec  8 23:10:06 2026 daemon.info ustpd[2028]: Error in get_port_file at ustp-2026.10.28~1be05eb1/netif_utils.c:148 verifying (fd = open(path, O_RDONLY)) >= 0. No such file or directory
+[00:10:06] Tue Dec  8 23:10:06 2026 daemon.notice netifd: Network device 'phy0-ap0' link is down
+[00:10:06] Tue Dec  8 23:10:06 2026 daemon.notice wpa_supplicant[1641]: Set new config for phy phy0
+[00:10:06] Tue Dec  8 23:10:06 2026 daemon.notice netifd: lan (2637): udhcpc: sending renew to server 192.168.1.1
+[00:10:06] Tue Dec  8 23:10:06 2026 daemon.notice netifd: lan (2637): udhcpc: lease of 192.168.1.103 obtained from 192.168.1.1, lease time 4294967295
+[00:10:06] Tue Dec  8 23:10:06 2026 daemon.notice wpa_supplicant[1641]: Set MLD config: [ ]
+[00:10:07] Tue Dec  8 23:10:07 2026 daemon.notice netifd: radio0 (3992): wifi-scripts: Starting
+[00:10:07] Tue Dec  8 23:10:07 2026 daemon.notice hostapd: Set new config for phy phy0:
+[00:10:07] Tue Dec  8 23:10:07 2026 daemon.notice wpa_supplicant[1641]: Set new config for phy phy0
+[00:10:07] Tue Dec  8 23:10:07 2026 daemon.notice wpa_supplicant[1641]: Set new config for phy phy0
+[00:10:07] Tue Dec  8 23:10:07 2026 daemon.notice hostapd: Set new config for phy phy0: /var/run/hostapd-phy0.conf
+[00:10:07] Tue Dec  8 23:10:07 2026 daemon.notice hostapd: Restart interface for phy phy0
+[00:10:07] Tue Dec  8 23:10:07 2026 daemon.notice hostapd: Configuration file: <inline> (phy phy0) --> new PHY
+[00:10:07] Tue Dec  8 23:10:07 2026 daemon.notice hostapd: Configuration file: Reading configuration file '<inline>'
+[00:10:07] Tue Dec  8 23:10:07 2026 daemon.notice hostapd: Configuration file: Reading configuration file '<inline>'
+[00:10:07] Tue Dec  8 23:10:07 2026 kern.info kernel: [ 1474.233384] br-lan: port 5(phy0-ap0) entered blocking state
+[00:10:07] Tue Dec  8 23:10:07 2026 kern.info kernel: [ 1474.233453] br-lan: port 5(phy0-ap0) entered disabled state
+[00:10:07] Tue Dec  8 23:10:07 2026 kern.info kernel: [ 1474.238056] ath11k c000000.wifi phy0-ap0: entered allmulticast mode
+[00:10:07] Tue Dec  8 23:10:07 2026 kern.info kernel: [ 1474.243743] ath11k c000000.wifi phy0-ap0: entered promiscuous mode
+[00:10:07] Tue Dec  8 23:10:07 2026 daemon.notice netifd: radio0 (3992): wifi-scripts: Setting country code to PL
+[00:10:07] Tue Dec  8 23:10:07 2026 daemon.notice netifd: radio0 (3992): wifi-scripts: Configuring 'phy0' distance: 0
+[00:10:07] Tue Dec  8 23:10:07 2026 daemon.notice netifd: radio0 (3992): wifi-scripts: Setting antenna for 'phy0' txantenna: 4294967295, rxantenna: 4294967295
+[00:10:07] Tue Dec  8 23:10:07 2026 daemon.notice netifd: radio0 (3992): wifi-scripts: Preparing interface: phy0-ap0
+[00:10:07] Tue Dec  8 23:10:07 2026 daemon.notice wpa_supplicant[1641]: Start pending MLD interfaces
+[00:10:07] Tue Dec  8 23:10:07 2026 daemon.notice hostapd: phy0-ap0: interface state UNINITIALIZED->COUNTRY_UPDATE
+[00:10:07] Tue Dec  8 23:10:07 2026 daemon.notice netifd: lan (2637): udhcpc: sending renew to server 192.168.1.1
+[00:10:07] Tue Dec  8 23:10:07 2026 daemon.notice netifd: lan (2637): udhcpc: lease of 192.168.1.103 obtained from 192.168.1.1, lease time 4294967295
+[00:10:07] Tue Dec  8 23:10:07 2026 daemon.notice netifd: Network device 'phy0-ap0' link is up
+[00:10:07] Tue Dec  8 23:10:07 2026 kern.info kernel: [ 1474.555313] br-lan: port 5(phy0-ap0) entered blocking state
+[00:10:07] Tue Dec  8 23:10:07 2026 daemon.notice hostapd: phy0-ap0: interface state COUNTRY_UPDATE->ENABLED
+[00:10:07] Tue Dec  8 23:10:07 2026 daemon.notice hostapd: phy0-ap0: AP-ENABLED
+[00:10:10] Tue Dec  8 23:10:10 2026 kern.info kernel: [ 1476.740907] br-lan: port 5(phy0-ap0) entered learning state
+[00:10:10] Tue Dec  8 23:10:10 2026 kern.info kernel: [ 1476.741493] br-lan: port 5(phy0-ap0) entered forwarding state
+[00:10:12] Tue Dec  8 23:10:12 2026 daemon.info hostapd: phy0-ap0: STA 4a:63:44:xx:xx:xx IEEE 802.11: authenticated
+[00:10:12] Tue Dec  8 23:10:12 2026 daemon.info hostapd: phy0-ap0: STA 4a:63:44:xx:xx:xx IEEE 802.11: associated (aid 1)
+[00:10:12] Tue Dec  8 23:10:12 2026 daemon.notice hostapd: phy0-ap0: AP-STA-CONNECTED 4a:63:44:xx:xx:xx auth_alg=open
+[00:10:12] Tue Dec  8 23:10:12 2026 daemon.info hostapd: phy0-ap0: STA 4a:63:44:xx:xx:xx RADIUS: starting accounting session 8241ECBDB0E6A47B
+[00:10:12] Tue Dec  8 23:10:12 2026 daemon.info hostapd: phy0-ap0: STA 4a:63:44:xx:xx:xx WPA: pairwise key handshake completed (RSN)
+[00:10:12] Tue Dec  8 23:10:12 2026 daemon.notice hostapd: phy0-ap0: EAPOL-4WAY-HS-COMPLETED 4a:63:44:xx:xx:xx
+[00:10:13] Tue Dec  8 23:10:13 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: authenticated
+[00:10:13] Tue Dec  8 23:10:13 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: associated (aid 2)
+[00:10:13] Tue Dec  8 23:10:13 2026 daemon.notice hostapd: phy0-ap0: AP-STA-CONNECTED 4c:82:a9:xx:xx:xx auth_alg=open
+[00:10:13] Tue Dec  8 23:10:13 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx RADIUS: starting accounting session E365A0EAFD9EC9EE
+[00:10:13] Tue Dec  8 23:10:13 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx WPA: pairwise key handshake completed (RSN)
+[00:10:13] Tue Dec  8 23:10:13 2026 daemon.notice hostapd: phy0-ap0: EAPOL-4WAY-HS-COMPLETED 4c:82:a9:xx:xx:xx
+[00:10:21] Tue Dec  8 23:10:21 2026 authpriv.info dropbear[3957]: Exit (root) from <192.168.1.44:53056>: Disconnect received
+[00:10:24] Tue Dec  8 23:10:24 2026 authpriv.info dropbear[4066]: Child connection from 192.168.1.44:55378
+[00:10:25] Tue Dec  8 23:10:25 2026 authpriv.notice dropbear[4066]: Auth succeeded with blank password for 'root' from 192.168.1.44:55378
+[00:10:25] Tue Dec  8 23:10:25 2026 authpriv.info dropbear[4066]: Exit (root) from <192.168.1.44:55378>: Disconnect received
+[00:11:29] Tue Dec  8 23:11:29 2026 kern.warn kernel: [ 1556.579963] rtl8_4_read_tag: 114 callbacks suppressed
+[00:11:29] Tue Dec  8 23:11:29 2026 kern.warn kernel: [ 1556.580004] net eth1: non-realtek ethertype 0x8808
+[00:11:29] Tue Dec  8 23:11:29 2026 kern.warn kernel: [ 1556.584061] net eth1: non-realtek ethertype 0x8808
+[00:11:29] Tue Dec  8 23:11:29 2026 kern.warn kernel: [ 1556.588855] net eth1: non-realtek ethertype 0x8808
+[00:11:29] Tue Dec  8 23:11:29 2026 kern.warn kernel: [ 1556.593587] net eth1: non-realtek ethertype 0x8808
+[00:11:29] Tue Dec  8 23:11:29 2026 kern.warn kernel: [ 1556.598356] net eth1: non-realtek ethertype 0x8808
+[00:11:29] Tue Dec  8 23:11:29 2026 kern.warn kernel: [ 1556.603070] net eth1: non-realtek ethertype 0x8808
+[00:11:29] Tue Dec  8 23:11:29 2026 kern.warn kernel: [ 1556.607891] net eth1: non-realtek ethertype 0x8808
+[00:11:29] Tue Dec  8 23:11:29 2026 kern.warn kernel: [ 1556.612750] net eth1: non-realtek ethertype 0x8808
+[00:11:29] Tue Dec  8 23:11:29 2026 kern.warn kernel: [ 1556.617472] net eth1: non-realtek ethertype 0x8808
+[00:11:29] Tue Dec  8 23:11:29 2026 kern.warn kernel: [ 1556.622160] net eth1: non-realtek ethertype 0x8808
+[00:12:17] Tue Dec  8 23:12:17 2026 authpriv.info dropbear[4240]: Child connection from 192.168.1.44:53918
+[00:12:18] Tue Dec  8 23:12:18 2026 authpriv.notice dropbear[4240]: Auth succeeded with blank password for 'root' from 192.168.1.44:53918
+[00:12:18] Tue Dec  8 23:12:18 2026 authpriv.info dropbear[4240]: Exit (root) from <192.168.1.44:53918>: Disconnect received
+[00:12:32] Tue Dec  8 23:12:32 2026 authpriv.info dropbear[4271]: Child connection from 192.168.1.44:52336
+[00:12:32] Tue Dec  8 23:12:32 2026 authpriv.notice dropbear[4271]: Auth succeeded with blank password for 'root' from 192.168.1.44:52336
+[00:12:32] Tue Dec  8 23:12:32 2026 authpriv.info dropbear[4271]: Exit (root) from <192.168.1.44:52336>: Disconnect received
+[00:14:33] Tue Dec  8 23:14:33 2026 authpriv.info dropbear[4464]: Child connection from 192.168.1.44:58690
+[00:14:33] Tue Dec  8 23:14:33 2026 authpriv.notice dropbear[4464]: Auth succeeded with blank password for 'root' from 192.168.1.44:58690
+[00:14:33] Tue Dec  8 23:14:33 2026 authpriv.info dropbear[4464]: Exit (root) from <192.168.1.44:58690>: Disconnect received
+[00:15:10] Tue Dec  8 23:15:10 2026 authpriv.info dropbear[4527]: Child connection from 192.168.1.44:54834
+[00:15:10] Tue Dec  8 23:15:10 2026 authpriv.notice dropbear[4527]: Auth succeeded with blank password for 'root' from 192.168.1.44:54834
+[00:15:11] Tue Dec  8 23:15:11 2026 authpriv.info dropbear[4527]: Exit (root) from <192.168.1.44:54834>: Disconnect received
+[00:17:09] Tue Dec  8 23:17:09 2026 authpriv.info dropbear[4706]: Child connection from 192.168.1.44:49164
+[00:17:09] Tue Dec  8 23:17:09 2026 authpriv.notice dropbear[4706]: Auth succeeded with blank password for 'root' from 192.168.1.44:49164
+[00:17:09] Tue Dec  8 23:17:09 2026 daemon.notice wpa_supplicant[1641]: Set MLD config: [ ]
+[00:17:09] Tue Dec  8 23:17:09 2026 daemon.notice hostapd: Set MLD config: [ ]
+[00:17:09] Tue Dec  8 23:17:09 2026 daemon.notice wpa_supplicant[1641]: Set MLD config: [ ]
+[00:17:09] Tue Dec  8 23:17:09 2026 daemon.notice hostapd: Set MLD config: [ ]
+[00:17:09] Tue Dec  8 23:17:09 2026 daemon.notice netifd: radio0 (4715): wifi-scripts: Tearing down phy0
+[00:17:09] Tue Dec  8 23:17:09 2026 daemon.notice hostapd: Set new config for phy phy0:
+[00:17:09] Tue Dec  8 23:17:09 2026 daemon.notice hostapd: Remove interface 'phy0'
+[00:17:09] Tue Dec  8 23:17:09 2026 daemon.notice hostapd: phy0-ap0: interface state ENABLED->DISABLED
+[00:17:09] Tue Dec  8 23:17:09 2026 daemon.notice hostapd: phy0-ap0: AP-STA-DISCONNECTED 4c:82:a9:xx:xx:xx
+[00:17:09] Tue Dec  8 23:17:09 2026 daemon.notice hostapd: phy0-ap0: AP-STA-DISCONNECTED 4a:63:44:xx:xx:xx
+[00:17:09] Tue Dec  8 23:17:09 2026 daemon.notice hostapd: phy0-ap0: AP-DISABLED
+[00:17:09] Tue Dec  8 23:17:09 2026 daemon.notice hostapd: phy0-ap0: CTRL-EVENT-TERMINATING
+[00:17:09] Tue Dec  8 23:17:09 2026 daemon.notice hostapd: nl80211: deinit ifname=phy0-ap0 disabled_11b_rates=0
+[00:17:09] Tue Dec  8 23:17:09 2026 kern.info kernel: [ 1896.450497] ath11k c000000.wifi phy0-ap0: left allmulticast mode
+[00:17:09] Tue Dec  8 23:17:09 2026 kern.info kernel: [ 1896.450637] ath11k c000000.wifi phy0-ap0: left promiscuous mode
+[00:17:09] Tue Dec  8 23:17:09 2026 kern.info kernel: [ 1896.455932] br-lan: port 5(phy0-ap0) entered disabled state
+[00:17:09] Tue Dec  8 23:17:09 2026 daemon.info ustpd[2028]: Error in get_port_file at ustp-2026.10.28~1be05eb1/netif_utils.c:148 verifying (fd = open(path, O_RDONLY)) >= 0. No such file or directory
+[00:17:09] Tue Dec  8 23:17:09 2026 daemon.notice netifd: Network device 'phy0-ap0' link is down
+[00:17:09] Tue Dec  8 23:17:09 2026 daemon.notice wpa_supplicant[1641]: Set new config for phy phy0
+[00:17:10] Tue Dec  8 23:17:10 2026 daemon.notice netifd: lan (2637): udhcpc: sending renew to server 192.168.1.1
+[00:17:10] Tue Dec  8 23:17:10 2026 daemon.notice netifd: lan (2637): udhcpc: lease of 192.168.1.103 obtained from 192.168.1.1, lease time 4294967295
+[00:17:10] Tue Dec  8 23:17:10 2026 daemon.notice wpa_supplicant[1641]: Set MLD config: [ ]
+[00:17:10] Tue Dec  8 23:17:10 2026 daemon.notice netifd: radio0 (4739): wifi-scripts: Starting
+[00:17:10] Tue Dec  8 23:17:10 2026 daemon.notice hostapd: Set new config for phy phy0:
+[00:17:10] Tue Dec  8 23:17:10 2026 daemon.notice wpa_supplicant[1641]: Set new config for phy phy0
+[00:17:10] Tue Dec  8 23:17:10 2026 daemon.notice wpa_supplicant[1641]: Set new config for phy phy0
+[00:17:10] Tue Dec  8 23:17:10 2026 daemon.notice hostapd: Set new config for phy phy0: /var/run/hostapd-phy0.conf
+[00:17:10] Tue Dec  8 23:17:10 2026 daemon.notice hostapd: Restart interface for phy phy0
+[00:17:10] Tue Dec  8 23:17:10 2026 daemon.notice hostapd: Configuration file: <inline> (phy phy0) --> new PHY
+[00:17:10] Tue Dec  8 23:17:10 2026 daemon.notice hostapd: Configuration file: Reading configuration file '<inline>'
+[00:17:10] Tue Dec  8 23:17:10 2026 daemon.notice hostapd: Configuration file: Reading configuration file '<inline>'
+[00:17:10] Tue Dec  8 23:17:10 2026 kern.info kernel: [ 1897.497524] br-lan: port 5(phy0-ap0) entered blocking state
+[00:17:10] Tue Dec  8 23:17:10 2026 kern.info kernel: [ 1897.497601] br-lan: port 5(phy0-ap0) entered disabled state
+[00:17:10] Tue Dec  8 23:17:10 2026 kern.info kernel: [ 1897.501998] ath11k c000000.wifi phy0-ap0: entered allmulticast mode
+[00:17:10] Tue Dec  8 23:17:10 2026 kern.info kernel: [ 1897.507942] ath11k c000000.wifi phy0-ap0: entered promiscuous mode
+[00:17:10] Tue Dec  8 23:17:10 2026 daemon.notice hostapd: phy0-ap0: interface state UNINITIALIZED->COUNTRY_UPDATE
+[00:17:10] Tue Dec  8 23:17:10 2026 daemon.notice netifd: radio0 (4739): wifi-scripts: Setting country code to PL
+[00:17:10] Tue Dec  8 23:17:10 2026 daemon.notice netifd: radio0 (4739): wifi-scripts: Configuring 'phy0' distance: 0
+[00:17:10] Tue Dec  8 23:17:10 2026 daemon.notice netifd: radio0 (4739): wifi-scripts: Setting antenna for 'phy0' txantenna: 4294967295, rxantenna: 4294967295
+[00:17:10] Tue Dec  8 23:17:10 2026 daemon.notice netifd: radio0 (4739): wifi-scripts: Preparing interface: phy0-ap0
+[00:17:10] Tue Dec  8 23:17:10 2026 daemon.notice wpa_supplicant[1641]: Start pending MLD interfaces
+[00:17:10] Tue Dec  8 23:17:10 2026 daemon.notice netifd: lan (2637): udhcpc: sending renew to server 192.168.1.1
+[00:17:10] Tue Dec  8 23:17:10 2026 daemon.notice netifd: lan (2637): udhcpc: lease of 192.168.1.103 obtained from 192.168.1.1, lease time 4294967295
+[00:17:11] Tue Dec  8 23:17:11 2026 daemon.notice netifd: Network device 'phy0-ap0' link is up
+[00:17:11] Tue Dec  8 23:17:11 2026 kern.info kernel: [ 1897.815644] br-lan: port 5(phy0-ap0) entered blocking state
+[00:17:11] Tue Dec  8 23:17:11 2026 daemon.notice hostapd: phy0-ap0: interface state COUNTRY_UPDATE->ENABLED
+[00:17:11] Tue Dec  8 23:17:11 2026 daemon.notice hostapd: phy0-ap0: AP-ENABLED
+[00:17:13] Tue Dec  8 23:17:13 2026 kern.info kernel: [ 1900.223508] br-lan: port 5(phy0-ap0) entered learning state
+[00:17:13] Tue Dec  8 23:17:13 2026 kern.info kernel: [ 1900.223794] br-lan: port 5(phy0-ap0) entered forwarding state
+[00:17:17] Tue Dec  8 23:17:17 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: authenticated
+[00:17:17] Tue Dec  8 23:17:17 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: associated (aid 1)
+[00:17:17] Tue Dec  8 23:17:17 2026 daemon.notice hostapd: phy0-ap0: AP-STA-CONNECTED 4c:82:a9:xx:xx:xx auth_alg=open
+[00:17:17] Tue Dec  8 23:17:17 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx RADIUS: starting accounting session D3DD000934DAF3DC
+[00:17:17] Tue Dec  8 23:17:17 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx WPA: pairwise key handshake completed (RSN)
+[00:17:17] Tue Dec  8 23:17:17 2026 daemon.notice hostapd: phy0-ap0: EAPOL-4WAY-HS-COMPLETED 4c:82:a9:xx:xx:xx
+[00:17:29] Tue Dec  8 23:17:29 2026 authpriv.info dropbear[4706]: Exit (root) from <192.168.1.44:49164>: Disconnect received
+[00:18:04] Tue Dec  8 23:18:04 2026 kern.warn kernel: [ 1951.557914] rtl8_4_read_tag: 428 callbacks suppressed
+[00:18:04] Tue Dec  8 23:18:04 2026 kern.warn kernel: [ 1951.558065] net eth1: non-realtek ethertype 0x8808
+[00:18:04] Tue Dec  8 23:18:04 2026 kern.warn kernel: [ 1951.562030] net eth1: non-realtek ethertype 0x8808
+[00:18:04] Tue Dec  8 23:18:04 2026 kern.warn kernel: [ 1951.566724] net eth1: non-realtek ethertype 0x8808
+[00:18:04] Tue Dec  8 23:18:04 2026 kern.warn kernel: [ 1951.571481] net eth1: non-realtek ethertype 0x8808
+[00:18:04] Tue Dec  8 23:18:04 2026 kern.warn kernel: [ 1951.578064] net eth1: non-realtek ethertype 0x8808
+[00:18:04] Tue Dec  8 23:18:04 2026 kern.warn kernel: [ 1951.581039] net eth1: non-realtek ethertype 0x8808
+[00:18:04] Tue Dec  8 23:18:04 2026 kern.warn kernel: [ 1951.585886] net eth1: non-realtek ethertype 0x8808
+[00:18:04] Tue Dec  8 23:18:04 2026 kern.warn kernel: [ 1951.590587] net eth1: non-realtek ethertype 0x8808
+[00:18:04] Tue Dec  8 23:18:04 2026 kern.warn kernel: [ 1951.595474] net eth1: non-realtek ethertype 0x8808
+[00:18:04] Tue Dec  8 23:18:04 2026 kern.warn kernel: [ 1951.600130] net eth1: non-realtek ethertype 0x8808
+[00:18:12] Tue Dec  8 23:18:12 2026 kern.warn kernel: [ 1959.513550] rtl8_4_read_tag: 338 callbacks suppressed
+[00:18:12] Tue Dec  8 23:18:12 2026 kern.warn kernel: [ 1959.513581] net eth1: non-realtek ethertype 0x8808
+[00:18:12] Tue Dec  8 23:18:12 2026 kern.warn kernel: [ 1959.517748] net eth1: non-realtek ethertype 0x8808
+[00:18:12] Tue Dec  8 23:18:12 2026 kern.warn kernel: [ 1959.522320] net eth1: non-realtek ethertype 0x8808
+[00:18:12] Tue Dec  8 23:18:12 2026 kern.warn kernel: [ 1959.527119] net eth1: non-realtek ethertype 0x8808
+[00:18:12] Tue Dec  8 23:18:12 2026 kern.warn kernel: [ 1959.531865] net eth1: non-realtek ethertype 0x8808
+[00:18:12] Tue Dec  8 23:18:12 2026 kern.warn kernel: [ 1959.536673] net eth1: non-realtek ethertype 0x8808
+[00:18:12] Tue Dec  8 23:18:12 2026 kern.warn kernel: [ 1959.541465] net eth1: non-realtek ethertype 0x8808
+[00:18:12] Tue Dec  8 23:18:12 2026 kern.warn kernel: [ 1959.546217] net eth1: non-realtek ethertype 0x8808
+[00:18:12] Tue Dec  8 23:18:12 2026 kern.warn kernel: [ 1959.550998] net eth1: non-realtek ethertype 0x8808
+[00:18:12] Tue Dec  8 23:18:12 2026 kern.warn kernel: [ 1959.555794] net eth1: non-realtek ethertype 0x8808
+[00:18:51] Tue Dec  8 23:18:51 2026 authpriv.info dropbear[4941]: Child connection from 192.168.1.44:51822
+[00:18:51] Tue Dec  8 23:18:51 2026 authpriv.notice dropbear[4941]: Auth succeeded with blank password for 'root' from 192.168.1.44:51822
+[00:18:51] Tue Dec  8 23:18:51 2026 authpriv.info dropbear[4941]: Exit (root) from <192.168.1.44:51822>: Disconnect received
+[00:20:08] Tue Dec  8 23:20:08 2026 authpriv.info dropbear[5068]: Child connection from 192.168.1.44:59178
+[00:20:08] Tue Dec  8 23:20:08 2026 authpriv.notice dropbear[5068]: Auth succeeded with blank password for 'root' from 192.168.1.44:59178
+[00:20:08] Tue Dec  8 23:20:08 2026 daemon.notice wpa_supplicant[1641]: Set MLD config: [ ]
+[00:20:08] Tue Dec  8 23:20:08 2026 daemon.notice hostapd: Set MLD config: [ ]
+[00:20:08] Tue Dec  8 23:20:08 2026 daemon.notice wpa_supplicant[1641]: Set MLD config: [ ]
+[00:20:08] Tue Dec  8 23:20:08 2026 daemon.notice hostapd: Set MLD config: [ ]
+[00:20:08] Tue Dec  8 23:20:08 2026 daemon.notice netifd: radio0 (5077): wifi-scripts: Tearing down phy0
+[00:20:08] Tue Dec  8 23:20:08 2026 daemon.notice hostapd: Set new config for phy phy0:
+[00:20:08] Tue Dec  8 23:20:08 2026 daemon.notice hostapd: Remove interface 'phy0'
+[00:20:08] Tue Dec  8 23:20:08 2026 daemon.notice hostapd: phy0-ap0: interface state ENABLED->DISABLED
+[00:20:08] Tue Dec  8 23:20:08 2026 daemon.notice hostapd: phy0-ap0: AP-STA-DISCONNECTED 4c:82:a9:xx:xx:xx
+[00:20:08] Tue Dec  8 23:20:08 2026 daemon.notice hostapd: phy0-ap0: AP-DISABLED
+[00:20:08] Tue Dec  8 23:20:08 2026 daemon.notice hostapd: phy0-ap0: CTRL-EVENT-TERMINATING
+[00:20:08] Tue Dec  8 23:20:08 2026 daemon.notice hostapd: nl80211: deinit ifname=phy0-ap0 disabled_11b_rates=0
+[00:20:08] Tue Dec  8 23:20:08 2026 kern.info kernel: [ 2075.599683] ath11k c000000.wifi phy0-ap0: left allmulticast mode
+[00:20:08] Tue Dec  8 23:20:08 2026 kern.info kernel: [ 2075.599773] ath11k c000000.wifi phy0-ap0: left promiscuous mode
+[00:20:08] Tue Dec  8 23:20:08 2026 kern.info kernel: [ 2075.605093] br-lan: port 5(phy0-ap0) entered disabled state
+[00:20:08] Tue Dec  8 23:20:08 2026 daemon.info ustpd[2028]: Error in get_port_file at ustp-2026.10.28~1be05eb1/netif_utils.c:148 verifying (fd = open(path, O_RDONLY)) >= 0. No such file or directory
+[00:20:08] Tue Dec  8 23:20:08 2026 daemon.notice netifd: Network device 'phy0-ap0' link is down
+[00:20:09] Tue Dec  8 23:20:09 2026 daemon.notice wpa_supplicant[1641]: Set new config for phy phy0
+[00:20:09] Tue Dec  8 23:20:09 2026 daemon.notice netifd: lan (2637): udhcpc: sending renew to server 192.168.1.1
+[00:20:09] Tue Dec  8 23:20:09 2026 daemon.notice netifd: lan (2637): udhcpc: lease of 192.168.1.103 obtained from 192.168.1.1, lease time 4294967295
+[00:20:09] Tue Dec  8 23:20:09 2026 daemon.notice wpa_supplicant[1641]: Set MLD config: [ ]
+[00:20:09] Tue Dec  8 23:20:09 2026 daemon.notice netifd: radio0 (5099): wifi-scripts: Starting
+[00:20:09] Tue Dec  8 23:20:09 2026 daemon.notice hostapd: Set new config for phy phy0:
+[00:20:09] Tue Dec  8 23:20:09 2026 daemon.notice wpa_supplicant[1641]: Set new config for phy phy0
+[00:20:09] Tue Dec  8 23:20:09 2026 daemon.notice wpa_supplicant[1641]: Set new config for phy phy0
+[00:20:09] Tue Dec  8 23:20:09 2026 daemon.notice hostapd: Set new config for phy phy0: /var/run/hostapd-phy0.conf
+[00:20:09] Tue Dec  8 23:20:09 2026 daemon.notice hostapd: Restart interface for phy phy0
+[00:20:09] Tue Dec  8 23:20:09 2026 daemon.notice hostapd: Configuration file: <inline> (phy phy0) --> new PHY
+[00:20:09] Tue Dec  8 23:20:09 2026 daemon.notice hostapd: Configuration file: Reading configuration file '<inline>'
+[00:20:09] Tue Dec  8 23:20:09 2026 daemon.notice hostapd: Configuration file: Reading configuration file '<inline>'
+[00:20:09] Tue Dec  8 23:20:09 2026 daemon.notice netifd: radio0 (5099): wifi-scripts: Setting country code to PL
+[00:20:09] Tue Dec  8 23:20:09 2026 daemon.notice netifd: radio0 (5099): wifi-scripts: Configuring 'phy0' distance: 0
+[00:20:09] Tue Dec  8 23:20:09 2026 daemon.notice netifd: radio0 (5099): wifi-scripts: Setting antenna for 'phy0' txantenna: 4294967295, rxantenna: 4294967295
+[00:20:09] Tue Dec  8 23:20:09 2026 daemon.notice netifd: radio0 (5099): wifi-scripts: Preparing interface: phy0-ap0
+[00:20:09] Tue Dec  8 23:20:09 2026 daemon.notice wpa_supplicant[1641]: Start pending MLD interfaces
+[00:20:09] Tue Dec  8 23:20:09 2026 kern.info kernel: [ 2076.635324] br-lan: port 5(phy0-ap0) entered blocking state
+[00:20:09] Tue Dec  8 23:20:09 2026 kern.info kernel: [ 2076.635408] br-lan: port 5(phy0-ap0) entered disabled state
+[00:20:09] Tue Dec  8 23:20:09 2026 kern.info kernel: [ 2076.639787] ath11k c000000.wifi phy0-ap0: entered allmulticast mode
+[00:20:10] Tue Dec  8 23:20:09 2026 daemon.notice hostapd: phy0-ap0: interface state UNINITIALIZED->COUNTRY_UPDATE
+[00:20:10] Tue Dec  8 23:20:09 2026 kern.info kernel: [ 2076.645930] ath11k c000000.wifi phy0-ap0: entered promiscuous mode
+[00:20:10] Tue Dec  8 23:20:10 2026 daemon.notice netifd: lan (2637): udhcpc: sending renew to server 192.168.1.1
+[00:20:10] Tue Dec  8 23:20:10 2026 daemon.notice netifd: lan (2637): udhcpc: lease of 192.168.1.103 obtained from 192.168.1.1, lease time 4294967295
+[00:20:10] Tue Dec  8 23:20:10 2026 kern.info kernel: [ 2076.933523] br-lan: port 5(phy0-ap0) entered blocking state
+[00:20:10] Tue Dec  8 23:20:10 2026 daemon.notice netifd: Network device 'phy0-ap0' link is up
+[00:20:10] Tue Dec  8 23:20:10 2026 daemon.notice hostapd: phy0-ap0: interface state COUNTRY_UPDATE->ENABLED
+[00:20:10] Tue Dec  8 23:20:10 2026 daemon.notice hostapd: phy0-ap0: AP-ENABLED
+[00:20:12] Tue Dec  8 23:20:12 2026 kern.info kernel: [ 2079.441424] br-lan: port 5(phy0-ap0) entered learning state
+[00:20:12] Tue Dec  8 23:20:12 2026 kern.info kernel: [ 2079.441709] br-lan: port 5(phy0-ap0) entered forwarding state
+[00:20:16] Tue Dec  8 23:20:16 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: authenticated
+[00:20:16] Tue Dec  8 23:20:16 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: associated (aid 1)
+[00:20:16] Tue Dec  8 23:20:16 2026 daemon.notice hostapd: phy0-ap0: AP-STA-CONNECTED 4c:82:a9:xx:xx:xx auth_alg=open
+[00:20:16] Tue Dec  8 23:20:16 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx RADIUS: starting accounting session B08076DAE8714699
+[00:20:16] Tue Dec  8 23:20:16 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx WPA: pairwise key handshake completed (RSN)
+[00:20:16] Tue Dec  8 23:20:16 2026 daemon.notice hostapd: phy0-ap0: EAPOL-4WAY-HS-COMPLETED 4c:82:a9:xx:xx:xx
+[00:20:28] Tue Dec  8 23:20:28 2026 authpriv.info dropbear[5068]: Exit (root) from <192.168.1.44:59178>: Disconnect received
+[00:21:23] Tue Dec  8 23:21:23 2026 kern.warn kernel: [ 2150.027126] rtl8_4_read_tag: 468 callbacks suppressed
+[00:21:23] Tue Dec  8 23:21:23 2026 kern.warn kernel: [ 2150.027163] net eth1: non-realtek ethertype 0x8808
+[00:21:23] Tue Dec  8 23:21:23 2026 kern.warn kernel: [ 2150.031220] net eth1: non-realtek ethertype 0x8808
+[00:21:37] Tue Dec  8 23:21:37 2026 kern.warn kernel: [ 2164.127936] net eth1: non-realtek ethertype 0x8808
+[00:21:37] Tue Dec  8 23:21:37 2026 kern.warn kernel: [ 2164.128022] net eth1: non-realtek ethertype 0x8808
+[00:21:37] Tue Dec  8 23:21:37 2026 kern.warn kernel: [ 2164.131702] net eth1: non-realtek ethertype 0x8808
+[00:21:37] Tue Dec  8 23:21:37 2026 kern.warn kernel: [ 2164.136541] net eth1: non-realtek ethertype 0x8808
+[00:21:37] Tue Dec  8 23:21:37 2026 kern.warn kernel: [ 2164.141233] net eth1: non-realtek ethertype 0x8808
+[00:21:37] Tue Dec  8 23:21:37 2026 kern.warn kernel: [ 2164.146050] net eth1: non-realtek ethertype 0x8808
+[00:21:37] Tue Dec  8 23:21:37 2026 kern.warn kernel: [ 2164.150758] net eth1: non-realtek ethertype 0x8808
+[00:21:37] Tue Dec  8 23:21:37 2026 kern.warn kernel: [ 2164.155645] net eth1: non-realtek ethertype 0x8808
+[00:21:37] Tue Dec  8 23:21:37 2026 kern.warn kernel: [ 2164.160306] net eth1: non-realtek ethertype 0x8808
+[00:21:37] Tue Dec  8 23:21:37 2026 kern.warn kernel: [ 2164.165176] net eth1: non-realtek ethertype 0x8808
+[00:22:32] Tue Dec  8 23:22:32 2026 authpriv.info dropbear[5364]: Child connection from 192.168.1.44:41640
+[00:22:32] Tue Dec  8 23:22:32 2026 authpriv.notice dropbear[5364]: Auth succeeded with blank password for 'root' from 192.168.1.44:41640
+[00:22:32] Tue Dec  8 23:22:32 2026 daemon.notice wpa_supplicant[1641]: Set MLD config: [ ]
+[00:22:32] Tue Dec  8 23:22:32 2026 daemon.notice hostapd: Set MLD config: [ ]
+[00:22:32] Tue Dec  8 23:22:32 2026 daemon.notice wpa_supplicant[1641]: Set MLD config: [ ]
+[00:22:32] Tue Dec  8 23:22:32 2026 daemon.notice hostapd: Set MLD config: [ ]
+[00:22:32] Tue Dec  8 23:22:32 2026 daemon.notice netifd: radio0 (5371): wifi-scripts: Tearing down phy0
+[00:22:32] Tue Dec  8 23:22:32 2026 daemon.notice hostapd: Set new config for phy phy0:
+[00:22:32] Tue Dec  8 23:22:32 2026 daemon.notice hostapd: Remove interface 'phy0'
+[00:22:32] Tue Dec  8 23:22:32 2026 daemon.notice hostapd: phy0-ap0: interface state ENABLED->DISABLED
+[00:22:32] Tue Dec  8 23:22:32 2026 daemon.notice hostapd: phy0-ap0: AP-STA-DISCONNECTED 4c:82:a9:xx:xx:xx
+[00:22:32] Tue Dec  8 23:22:32 2026 daemon.notice hostapd: phy0-ap0: AP-DISABLED
+[00:22:32] Tue Dec  8 23:22:32 2026 daemon.notice hostapd: phy0-ap0: CTRL-EVENT-TERMINATING
+[00:22:32] Tue Dec  8 23:22:32 2026 daemon.notice hostapd: nl80211: deinit ifname=phy0-ap0 disabled_11b_rates=0
+[00:22:32] Tue Dec  8 23:22:32 2026 kern.info kernel: [ 2219.178681] ath11k c000000.wifi phy0-ap0: left allmulticast mode
+[00:22:32] Tue Dec  8 23:22:32 2026 kern.info kernel: [ 2219.178817] ath11k c000000.wifi phy0-ap0: left promiscuous mode
+[00:22:32] Tue Dec  8 23:22:32 2026 kern.info kernel: [ 2219.184329] br-lan: port 5(phy0-ap0) entered disabled state
+[00:22:32] Tue Dec  8 23:22:32 2026 daemon.info ustpd[2028]: Error in get_port_file at ustp-2026.10.28~1be05eb1/netif_utils.c:148 verifying (fd = open(path, O_RDONLY)) >= 0. No such file or directory
+[00:22:32] Tue Dec  8 23:22:32 2026 daemon.notice netifd: Network device 'phy0-ap0' link is down
+[00:22:32] Tue Dec  8 23:22:32 2026 daemon.notice wpa_supplicant[1641]: Set new config for phy phy0
+[00:22:32] Tue Dec  8 23:22:32 2026 daemon.notice netifd: lan (2637): udhcpc: sending renew to server 192.168.1.1
+[00:22:32] Tue Dec  8 23:22:32 2026 daemon.notice netifd: lan (2637): udhcpc: lease of 192.168.1.103 obtained from 192.168.1.1, lease time 4294967295
+[00:22:32] Tue Dec  8 23:22:32 2026 daemon.notice wpa_supplicant[1641]: Set MLD config: [ ]
+[00:22:33] Tue Dec  8 23:22:33 2026 daemon.notice netifd: radio0 (5398): wifi-scripts: Starting
+[00:22:33] Tue Dec  8 23:22:33 2026 daemon.notice hostapd: Set new config for phy phy0:
+[00:22:33] Tue Dec  8 23:22:33 2026 daemon.notice wpa_supplicant[1641]: Set new config for phy phy0
+[00:22:33] Tue Dec  8 23:22:33 2026 daemon.notice wpa_supplicant[1641]: Set new config for phy phy0
+[00:22:33] Tue Dec  8 23:22:33 2026 daemon.notice hostapd: Set new config for phy phy0: /var/run/hostapd-phy0.conf
+[00:22:33] Tue Dec  8 23:22:33 2026 daemon.notice hostapd: Restart interface for phy phy0
+[00:22:33] Tue Dec  8 23:22:33 2026 daemon.notice hostapd: Configuration file: <inline> (phy phy0) --> new PHY
+[00:22:33] Tue Dec  8 23:22:33 2026 daemon.notice hostapd: Configuration file: Reading configuration file '<inline>'
+[00:22:33] Tue Dec  8 23:22:33 2026 daemon.notice hostapd: Configuration file: Reading configuration file '<inline>'
+[00:22:33] Tue Dec  8 23:22:33 2026 kern.info kernel: [ 2220.251329] br-lan: port 5(phy0-ap0) entered blocking state
+[00:22:33] Tue Dec  8 23:22:33 2026 kern.info kernel: [ 2220.251411] br-lan: port 5(phy0-ap0) entered disabled state
+[00:22:33] Tue Dec  8 23:22:33 2026 kern.info kernel: [ 2220.256028] ath11k c000000.wifi phy0-ap0: entered allmulticast mode
+[00:22:33] Tue Dec  8 23:22:33 2026 kern.info kernel: [ 2220.261790] ath11k c000000.wifi phy0-ap0: entered promiscuous mode
+[00:22:33] Tue Dec  8 23:22:33 2026 daemon.notice hostapd: phy0-ap0: interface state UNINITIALIZED->COUNTRY_UPDATE
+[00:22:33] Tue Dec  8 23:22:33 2026 daemon.notice netifd: radio0 (5398): wifi-scripts: Setting country code to PL
+[00:22:33] Tue Dec  8 23:22:33 2026 daemon.notice netifd: radio0 (5398): wifi-scripts: Configuring 'phy0' distance: 0
+[00:22:33] Tue Dec  8 23:22:33 2026 daemon.notice netifd: radio0 (5398): wifi-scripts: Setting antenna for 'phy0' txantenna: 4294967295, rxantenna: 4294967295
+[00:22:33] Tue Dec  8 23:22:33 2026 daemon.notice netifd: radio0 (5398): wifi-scripts: Preparing interface: phy0-ap0
+[00:22:33] Tue Dec  8 23:22:33 2026 daemon.notice wpa_supplicant[1641]: Start pending MLD interfaces
+[00:22:33] Tue Dec  8 23:22:33 2026 daemon.notice netifd: lan (2637): udhcpc: sending renew to server 192.168.1.1
+[00:22:33] Tue Dec  8 23:22:33 2026 daemon.notice netifd: lan (2637): udhcpc: lease of 192.168.1.103 obtained from 192.168.1.1, lease time 4294967295
+[00:22:33] Tue Dec  8 23:22:33 2026 kern.info kernel: [ 2220.340332] br-lan: port 5(phy0-ap0) entered blocking state
+[00:22:33] Tue Dec  8 23:22:33 2026 daemon.notice netifd: Network device 'phy0-ap0' link is up
+[00:22:33] Tue Dec  8 23:22:33 2026 daemon.notice hostapd: phy0-ap0: interface state COUNTRY_UPDATE->ENABLED
+[00:22:33] Tue Dec  8 23:22:33 2026 daemon.notice hostapd: phy0-ap0: AP-ENABLED
+[00:22:35] Tue Dec  8 23:22:35 2026 kern.info kernel: [ 2222.599189] br-lan: port 5(phy0-ap0) entered learning state
+[00:22:35] Tue Dec  8 23:22:35 2026 kern.info kernel: [ 2222.599643] br-lan: port 5(phy0-ap0) entered forwarding state
+[00:22:39] Tue Dec  8 23:22:39 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: authenticated
+[00:22:39] Tue Dec  8 23:22:39 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: associated (aid 1)
+[00:22:39] Tue Dec  8 23:22:39 2026 daemon.notice hostapd: phy0-ap0: AP-STA-CONNECTED 4c:82:a9:xx:xx:xx auth_alg=open
+[00:22:39] Tue Dec  8 23:22:39 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx RADIUS: starting accounting session 8E9F885F8B88EAFB
+[00:22:39] Tue Dec  8 23:22:39 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx WPA: pairwise key handshake completed (RSN)
+[00:22:39] Tue Dec  8 23:22:39 2026 daemon.notice hostapd: phy0-ap0: EAPOL-4WAY-HS-COMPLETED 4c:82:a9:xx:xx:xx
+[00:22:52] Tue Dec  8 23:22:52 2026 authpriv.info dropbear[5364]: Exit (root) from <192.168.1.44:41640>: Disconnect received
+[00:22:56] Tue Dec  8 23:22:56 2026 authpriv.info dropbear[5486]: Child connection from 192.168.1.44:38452
+[00:22:57] Tue Dec  8 23:22:57 2026 authpriv.notice dropbear[5486]: Auth succeeded with blank password for 'root' from 192.168.1.44:38452
+[00:22:57] Tue Dec  8 23:22:57 2026 authpriv.info dropbear[5486]: Exit (root) from <192.168.1.44:38452>: Disconnect received
+[00:23:39] Tue Dec  8 23:23:39 2026 daemon.err hostapd: Cannot set beacons during CCA period
+[00:23:57] Tue Dec  8 23:23:57 2026 authpriv.info dropbear[5581]: Child connection from 192.168.1.44:34888
+[00:23:57] Tue Dec  8 23:23:57 2026 authpriv.notice dropbear[5581]: Auth succeeded with blank password for 'root' from 192.168.1.44:34888
+[00:23:57] Tue Dec  8 23:23:57 2026 authpriv.info dropbear[5581]: Exit (root) from <192.168.1.44:34888>: Disconnect received
+[00:24:03] Tue Dec  8 23:24:03 2026 authpriv.info dropbear[5593]: Child connection from 192.168.1.44:44336
+[00:24:03] Tue Dec  8 23:24:03 2026 authpriv.notice dropbear[5593]: Auth succeeded with blank password for 'root' from 192.168.1.44:44336
+[00:24:03] Tue Dec  8 23:24:03 2026 authpriv.info dropbear[5593]: Exit (root) from <192.168.1.44:44336>: Disconnect received
+[00:24:16] Tue Dec  8 23:24:16 2026 authpriv.info dropbear[5622]: Child connection from 192.168.1.44:49916
+[00:24:16] Tue Dec  8 23:24:16 2026 authpriv.notice dropbear[5622]: Auth succeeded with blank password for 'root' from 192.168.1.44:49916
+[00:25:06] Tue Dec  8 23:25:06 2026 authpriv.info dropbear[5622]: Exit (root) from <192.168.1.44:49916>: Disconnect received
+[00:26:36] Tue Dec  8 23:26:36 2026 daemon.notice hostapd: phy0-ap0: AP-STA-DISCONNECTED 4c:82:a9:xx:xx:xx
+[00:26:36] Tue Dec  8 23:26:36 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: disassociated
+[00:26:37] Tue Dec  8 23:26:37 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: deauthenticated due to inactivity (timer DEAUTH/REMOVE)
+[00:27:06] Tue Dec  8 23:27:06 2026 authpriv.info dropbear[5922]: Child connection from 192.168.1.44:55454
+[00:27:06] Tue Dec  8 23:27:06 2026 authpriv.notice dropbear[5922]: Auth succeeded with blank password for 'root' from 192.168.1.44:55454
+[00:27:06] Tue Dec  8 23:27:06 2026 authpriv.info dropbear[5922]: Exit (root) from <192.168.1.44:55454>: Disconnect received
+[00:27:12] Tue Dec  8 23:27:12 2026 authpriv.info dropbear[5938]: Child connection from 192.168.1.44:58086
+[00:27:12] Tue Dec  8 23:27:12 2026 authpriv.notice dropbear[5938]: Auth succeeded with blank password for 'root' from 192.168.1.44:58086
+[00:27:32] Tue Dec  8 23:27:32 2026 authpriv.info dropbear[5938]: Exit (root) from <192.168.1.44:58086>: Disconnect received
+[00:28:49] Tue Dec  8 23:28:49 2026 authpriv.info dropbear[6098]: Child connection from 192.168.1.44:53824
+[00:28:49] Tue Dec  8 23:28:49 2026 authpriv.notice dropbear[6098]: Auth succeeded with blank password for 'root' from 192.168.1.44:53824
+[00:29:00] Tue Dec  8 23:28:59 2026 daemon.notice wpa_supplicant[1641]: Set MLD config: [ ]
+[00:29:00] Tue Dec  8 23:29:00 2026 daemon.notice netifd: radio0 (6133): wifi-scripts: Tearing down phy0
+[00:29:00] Tue Dec  8 23:29:00 2026 daemon.notice hostapd: Set new config for phy phy0:
+[00:29:00] Tue Dec  8 23:29:00 2026 daemon.notice hostapd: Remove interface 'phy0'
+[00:29:00] Tue Dec  8 23:29:00 2026 daemon.notice hostapd: phy0-ap0: interface state ENABLED->DISABLED
+[00:29:00] Tue Dec  8 23:29:00 2026 daemon.notice hostapd: phy0-ap0: AP-DISABLED
+[00:29:00] Tue Dec  8 23:29:00 2026 daemon.notice hostapd: phy0-ap0: CTRL-EVENT-TERMINATING
+[00:29:00] Tue Dec  8 23:29:00 2026 daemon.notice hostapd: nl80211: deinit ifname=phy0-ap0 disabled_11b_rates=0
+[00:29:00] Tue Dec  8 23:29:00 2026 kern.info kernel: [ 2606.785475] ath11k c000000.wifi phy0-ap0: left allmulticast mode
+[00:29:00] Tue Dec  8 23:29:00 2026 kern.info kernel: [ 2606.785611] ath11k c000000.wifi phy0-ap0: left promiscuous mode
+[00:29:00] Tue Dec  8 23:29:00 2026 kern.info kernel: [ 2606.790898] br-lan: port 5(phy0-ap0) entered disabled state
+[00:29:00] Tue Dec  8 23:29:00 2026 daemon.info ustpd[2028]: Error in get_port_file at ustp-2026.10.28~1be05eb1/netif_utils.c:148 verifying (fd = open(path, O_RDONLY)) >= 0. No such file or directory
+[00:29:00] Tue Dec  8 23:29:00 2026 daemon.notice netifd: Network device 'phy0-ap0' link is down
+[00:29:00] Tue Dec  8 23:29:00 2026 daemon.notice wpa_supplicant[1641]: Set new config for phy phy0
+[00:29:00] Tue Dec  8 23:29:00 2026 daemon.notice netifd: lan (2637): udhcpc: sending renew to server 192.168.1.1
+[00:29:00] Tue Dec  8 23:29:00 2026 daemon.notice netifd: lan (2637): udhcpc: lease of 192.168.1.103 obtained from 192.168.1.1, lease time 4294967295
+[00:29:00] Tue Dec  8 23:29:00 2026 daemon.notice wpa_supplicant[1641]: Start pending MLD interfaces
+[00:29:33] Tue Dec  8 23:29:33 2026 authpriv.info dropbear[6098]: Exit (root) from <192.168.1.44:53824>: Disconnect received
+[00:30:18] Tue Dec  8 23:30:18 2026 authpriv.info dropbear[6311]: Child connection from 192.168.1.44:47434
+[00:30:19] Tue Dec  8 23:30:19 2026 authpriv.notice dropbear[6311]: Auth succeeded with blank password for 'root' from 192.168.1.44:47434
+[00:32:53] Tue Dec  8 23:32:53 2026 authpriv.info dropbear[6947]: Child connection from 192.168.1.44:37226
+[00:32:53] Tue Dec  8 23:32:53 2026 authpriv.notice dropbear[6947]: Auth succeeded with blank password for 'root' from 192.168.1.44:37226
+[00:32:53] Tue Dec  8 23:32:53 2026 daemon.notice hostapd: Set MLD config: [ ]
+[00:32:53] Tue Dec  8 23:32:53 2026 daemon.notice wpa_supplicant[1641]: Set MLD config: [ ]
+[00:32:53] Tue Dec  8 23:32:53 2026 daemon.notice wpa_supplicant[1641]: Start pending MLD interfaces
+[00:32:53] Tue Dec  8 23:32:53 2026 daemon.notice hostapd: Set MLD config: [ ]
+[00:32:53] Tue Dec  8 23:32:53 2026 daemon.notice wpa_supplicant[1641]: Set MLD config: [ ]
+[00:32:53] Tue Dec  8 23:32:53 2026 daemon.notice netifd: radio0 (6959): wifi-scripts: Starting
+[00:32:54] Tue Dec  8 23:32:54 2026 daemon.notice hostapd: Set new config for phy phy0:
+[00:32:54] Tue Dec  8 23:32:54 2026 daemon.notice wpa_supplicant[1641]: Set new config for phy phy0
+[00:32:54] Tue Dec  8 23:32:54 2026 daemon.notice wpa_supplicant[1641]: Set new config for phy phy0
+[00:32:54] Tue Dec  8 23:32:54 2026 daemon.notice hostapd: Set new config for phy phy0: /var/run/hostapd-phy0.conf
+[00:32:54] Tue Dec  8 23:32:54 2026 daemon.notice hostapd: Restart interface for phy phy0
+[00:32:54] Tue Dec  8 23:32:54 2026 daemon.notice hostapd: Configuration file: <inline> (phy phy0) --> new PHY
+[00:32:54] Tue Dec  8 23:32:54 2026 daemon.notice hostapd: Configuration file: Reading configuration file '<inline>'
+[00:32:54] Tue Dec  8 23:32:54 2026 daemon.notice hostapd: Configuration file: Reading configuration file '<inline>'
+[00:32:54] Tue Dec  8 23:32:54 2026 kern.info kernel: [ 2841.051801] br-lan: port 5(phy0-ap0) entered blocking state
+[00:32:54] Tue Dec  8 23:32:54 2026 kern.info kernel: [ 2841.051873] br-lan: port 5(phy0-ap0) entered disabled state
+[00:32:54] Tue Dec  8 23:32:54 2026 kern.info kernel: [ 2841.056267] ath11k c000000.wifi phy0-ap0: entered allmulticast mode
+[00:32:54] Tue Dec  8 23:32:54 2026 kern.info kernel: [ 2841.062407] ath11k c000000.wifi phy0-ap0: entered promiscuous mode
+[00:32:54] Tue Dec  8 23:32:54 2026 daemon.notice hostapd: phy0-ap0: interface state UNINITIALIZED->COUNTRY_UPDATE
+[00:32:54] Tue Dec  8 23:32:54 2026 daemon.notice netifd: radio0 (6959): wifi-scripts: Setting country code to PL
+[00:32:54] Tue Dec  8 23:32:54 2026 daemon.notice netifd: radio0 (6959): wifi-scripts: Configuring 'phy0' distance: 0
+[00:32:54] Tue Dec  8 23:32:54 2026 daemon.notice netifd: radio0 (6959): wifi-scripts: Setting antenna for 'phy0' txantenna: 4294967295, rxantenna: 4294967295
+[00:32:54] Tue Dec  8 23:32:54 2026 daemon.notice netifd: radio0 (6959): wifi-scripts: Preparing interface: phy0-ap0
+[00:32:54] Tue Dec  8 23:32:54 2026 daemon.notice wpa_supplicant[1641]: Start pending MLD interfaces
+[00:32:54] Tue Dec  8 23:32:54 2026 daemon.notice netifd: Network device 'phy0-ap0' link is up
+[00:32:54] Tue Dec  8 23:32:54 2026 kern.info kernel: [ 2841.130342] br-lan: port 5(phy0-ap0) entered blocking state
+[00:32:54] Tue Dec  8 23:32:54 2026 daemon.notice netifd: lan (2637): udhcpc: sending renew to server 192.168.1.1
+[00:32:54] Tue Dec  8 23:32:54 2026 daemon.notice netifd: lan (2637): udhcpc: lease of 192.168.1.103 obtained from 192.168.1.1, lease time 4294967295
+[00:32:54] Tue Dec  8 23:32:54 2026 daemon.notice hostapd: phy0-ap0: interface state COUNTRY_UPDATE->ENABLED
+[00:32:54] Tue Dec  8 23:32:54 2026 daemon.notice hostapd: phy0-ap0: AP-ENABLED
+[00:32:56] Tue Dec  8 23:32:56 2026 kern.info kernel: [ 2843.237430] br-lan: port 5(phy0-ap0) entered learning state
+[00:32:56] Tue Dec  8 23:32:56 2026 kern.info kernel: [ 2843.237720] br-lan: port 5(phy0-ap0) entered forwarding state
+[00:33:08] Tue Dec  8 23:33:08 2026 authpriv.info dropbear[6947]: Exit (root) from <192.168.1.44:37226>: Disconnect received
+[00:34:27] Tue Dec  8 23:34:27 2026 authpriv.info dropbear[7343]: Child connection from 192.168.1.44:41944
+[00:34:27] Tue Dec  8 23:34:27 2026 authpriv.notice dropbear[7343]: Auth succeeded with blank password for 'root' from 192.168.1.44:41944
+[00:34:27] Tue Dec  8 23:34:27 2026 daemon.notice wpa_supplicant[1641]: Set MLD config: [ ]
+[00:34:28] Tue Dec  8 23:34:27 2026 daemon.notice hostapd: Set MLD config: [ ]
+[00:34:28] Tue Dec  8 23:34:27 2026 daemon.notice wpa_supplicant[1641]: Set MLD config: [ ]
+[00:34:28] Tue Dec  8 23:34:28 2026 daemon.notice hostapd: Set MLD config: [ ]
+[00:34:28] Tue Dec  8 23:34:28 2026 daemon.notice netifd: radio0 (7350): wifi-scripts: Tearing down phy0
+[00:34:28] Tue Dec  8 23:34:28 2026 daemon.notice hostapd: Set new config for phy phy0:
+[00:34:28] Tue Dec  8 23:34:28 2026 daemon.notice hostapd: Remove interface 'phy0'
+[00:34:28] Tue Dec  8 23:34:28 2026 daemon.notice hostapd: phy0-ap0: interface state ENABLED->DISABLED
+[00:34:28] Tue Dec  8 23:34:28 2026 daemon.notice hostapd: phy0-ap0: AP-DISABLED
+[00:34:28] Tue Dec  8 23:34:28 2026 daemon.notice hostapd: phy0-ap0: CTRL-EVENT-TERMINATING
+[00:34:28] Tue Dec  8 23:34:28 2026 daemon.notice hostapd: nl80211: deinit ifname=phy0-ap0 disabled_11b_rates=0
+[00:34:28] Tue Dec  8 23:34:28 2026 kern.info kernel: [ 2934.771027] ath11k c000000.wifi phy0-ap0: left allmulticast mode
+[00:34:28] Tue Dec  8 23:34:28 2026 kern.info kernel: [ 2934.771165] ath11k c000000.wifi phy0-ap0: left promiscuous mode
+[00:34:28] Tue Dec  8 23:34:28 2026 kern.info kernel: [ 2934.776296] br-lan: port 5(phy0-ap0) entered disabled state
+[00:34:28] Tue Dec  8 23:34:28 2026 daemon.info ustpd[2028]: Error in get_port_file at ustp-2026.10.28~1be05eb1/netif_utils.c:148 verifying (fd = open(path, O_RDONLY)) >= 0. No such file or directory
+[00:34:28] Tue Dec  8 23:34:28 2026 daemon.notice netifd: Network device 'phy0-ap0' link is down
+[00:34:28] Tue Dec  8 23:34:28 2026 daemon.notice netifd: lan (2637): udhcpc: sending renew to server 192.168.1.1
+[00:34:28] Tue Dec  8 23:34:28 2026 daemon.notice netifd: lan (2637): udhcpc: lease of 192.168.1.103 obtained from 192.168.1.1, lease time 4294967295
+[00:34:28] Tue Dec  8 23:34:28 2026 daemon.notice wpa_supplicant[1641]: Set new config for phy phy0
+[00:34:28] Tue Dec  8 23:34:28 2026 daemon.notice wpa_supplicant[1641]: Set MLD config: [ ]
+[00:34:28] Tue Dec  8 23:34:28 2026 daemon.notice netifd: radio0 (7379): wifi-scripts: Starting
+[00:34:28] Tue Dec  8 23:34:28 2026 daemon.notice hostapd: Set new config for phy phy0:
+[00:34:28] Tue Dec  8 23:34:28 2026 daemon.notice wpa_supplicant[1641]: Set new config for phy phy0
+[00:34:28] Tue Dec  8 23:34:28 2026 daemon.notice wpa_supplicant[1641]: Set new config for phy phy0
+[00:34:28] Tue Dec  8 23:34:28 2026 daemon.notice hostapd: Set new config for phy phy0: /var/run/hostapd-phy0.conf
+[00:34:28] Tue Dec  8 23:34:28 2026 daemon.notice hostapd: Restart interface for phy phy0
+[00:34:29] Tue Dec  8 23:34:29 2026 daemon.notice hostapd: Configuration file: <inline> (phy phy0) --> new PHY
+[00:34:29] Tue Dec  8 23:34:29 2026 daemon.notice hostapd: Configuration file: Reading configuration file '<inline>'
+[00:34:29] Tue Dec  8 23:34:29 2026 daemon.notice hostapd: Configuration file: Reading configuration file '<inline>'
+[00:34:29] Tue Dec  8 23:34:29 2026 daemon.notice netifd: radio0 (7379): wifi-scripts: Setting country code to PL
+[00:34:29] Tue Dec  8 23:34:29 2026 daemon.notice netifd: radio0 (7379): wifi-scripts: Configuring 'phy0' distance: 0
+[00:34:29] Tue Dec  8 23:34:29 2026 daemon.notice netifd: radio0 (7379): wifi-scripts: Setting antenna for 'phy0' txantenna: 4294967295, rxantenna: 4294967295
+[00:34:29] Tue Dec  8 23:34:29 2026 daemon.notice netifd: radio0 (7379): wifi-scripts: Preparing interface: phy0-ap0
+[00:34:29] Tue Dec  8 23:34:29 2026 kern.info kernel: [ 2935.844338] br-lan: port 5(phy0-ap0) entered blocking state
+[00:34:29] Tue Dec  8 23:34:29 2026 kern.info kernel: [ 2935.844423] br-lan: port 5(phy0-ap0) entered disabled state
+[00:34:29] Tue Dec  8 23:34:29 2026 kern.info kernel: [ 2935.849015] ath11k c000000.wifi phy0-ap0: entered allmulticast mode
+[00:34:29] Tue Dec  8 23:34:29 2026 kern.info kernel: [ 2935.854799] ath11k c000000.wifi phy0-ap0: entered promiscuous mode
+[00:34:29] Tue Dec  8 23:34:29 2026 daemon.notice hostapd: phy0-ap0: interface state UNINITIALIZED->COUNTRY_UPDATE
+[00:34:29] Tue Dec  8 23:34:29 2026 daemon.notice wpa_supplicant[1641]: Start pending MLD interfaces
+[00:34:29] Tue Dec  8 23:34:29 2026 daemon.notice netifd: Network device 'phy0-ap0' link is up
+[00:34:29] Tue Dec  8 23:34:29 2026 kern.info kernel: [ 2935.915675] br-lan: port 5(phy0-ap0) entered blocking state
+[00:34:29] Tue Dec  8 23:34:29 2026 daemon.notice netifd: lan (2637): udhcpc: sending renew to server 192.168.1.1
+[00:34:29] Tue Dec  8 23:34:29 2026 daemon.notice hostapd: phy0-ap0: interface state COUNTRY_UPDATE->ENABLED
+[00:34:29] Tue Dec  8 23:34:29 2026 daemon.notice hostapd: phy0-ap0: AP-ENABLED
+[00:34:31] Tue Dec  8 23:34:31 2026 kern.info kernel: [ 2938.335888] br-lan: port 5(phy0-ap0) entered learning state
+[00:34:31] Tue Dec  8 23:34:31 2026 kern.info kernel: [ 2938.336162] br-lan: port 5(phy0-ap0) entered forwarding state
+[00:34:32] Tue Dec  8 23:34:32 2026 daemon.notice netifd: lan (2637): udhcpc: broadcasting renew
+[00:34:32] Tue Dec  8 23:34:32 2026 daemon.notice netifd: lan (2637): udhcpc: lease of 192.168.1.103 obtained from 192.168.1.1, lease time 4294967295
+[00:34:43] Tue Dec  8 23:34:43 2026 authpriv.info dropbear[7343]: Exit (root) from <192.168.1.44:41944>: Disconnect received
+[00:34:58] Tue Dec  8 23:34:58 2026 authpriv.info dropbear[7533]: Child connection from 192.168.1.44:54050
+[00:34:58] Tue Dec  8 23:34:58 2026 authpriv.notice dropbear[7533]: Auth succeeded with blank password for 'root' from 192.168.1.44:54050
+[00:34:58] Tue Dec  8 23:34:58 2026 authpriv.info dropbear[7533]: Exit (root) from <192.168.1.44:54050>: Disconnect received
+[00:35:04] Tue Dec  8 23:35:04 2026 authpriv.info dropbear[7571]: Child connection from 192.168.1.44:44150
+[00:35:04] Tue Dec  8 23:35:04 2026 authpriv.notice dropbear[7571]: Auth succeeded with blank password for 'root' from 192.168.1.44:44150
+[00:35:04] Tue Dec  8 23:35:04 2026 authpriv.info dropbear[7571]: Exit (root) from <192.168.1.44:44150>: Disconnect received
+[00:35:23] Tue Dec  8 23:35:23 2026 authpriv.info dropbear[7642]: Child connection from 192.168.1.44:36548
+[00:35:24] Tue Dec  8 23:35:24 2026 authpriv.notice dropbear[7642]: Auth succeeded with blank password for 'root' from 192.168.1.44:36548
+[00:35:34] Tue Dec  8 23:35:34 2026 authpriv.info dropbear[7642]: Exit (root) from <192.168.1.44:36548>: Disconnect received
+[00:35:37] Tue Dec  8 23:35:37 2026 authpriv.info dropbear[7710]: Child connection from 192.168.1.44:49922
+[00:35:38] Tue Dec  8 23:35:38 2026 authpriv.notice dropbear[7710]: Auth succeeded with blank password for 'root' from 192.168.1.44:49922
+[00:36:30] Tue Dec  8 23:36:30 2026 authpriv.info dropbear[3610]: Exit (root) from <192.168.1.44:56620>: Disconnect received
+[00:37:58] Tue Dec  8 23:37:58 2026 daemon.info hostapd: phy0-ap0: STA 4a:63:44:xx:xx:xx IEEE 802.11: authenticated
+[00:37:58] Tue Dec  8 23:37:58 2026 daemon.info hostapd: phy0-ap0: STA 4a:63:44:xx:xx:xx IEEE 802.11: associated (aid 1)
+[00:37:59] Tue Dec  8 23:37:58 2026 daemon.notice hostapd: phy0-ap0: AP-STA-CONNECTED 4a:63:44:xx:xx:xx auth_alg=open
+[00:37:59] Tue Dec  8 23:37:58 2026 daemon.info hostapd: phy0-ap0: STA 4a:63:44:xx:xx:xx RADIUS: starting accounting session 1A72844B7D7273A1
+[00:37:59] Tue Dec  8 23:37:58 2026 daemon.info hostapd: phy0-ap0: STA 4a:63:44:xx:xx:xx WPA: pairwise key handshake completed (RSN)
+[00:37:59] Tue Dec  8 23:37:58 2026 daemon.notice hostapd: phy0-ap0: EAPOL-4WAY-HS-COMPLETED 4a:63:44:xx:xx:xx
+[00:38:03] Tue Dec  8 23:38:03 2026 authpriv.info dropbear[8298]: Child connection from 192.168.1.44:38384
+[00:38:04] Tue Dec  8 23:38:04 2026 authpriv.notice dropbear[8298]: Auth succeeded with blank password for 'root' from 192.168.1.44:38384
+[00:38:04] Tue Dec  8 23:38:04 2026 authpriv.info dropbear[8298]: Exit (root) from <192.168.1.44:38384>: Disconnect received
+[00:40:28] Tue Dec  8 23:40:28 2026 authpriv.info dropbear[8790]: Child connection from 192.168.1.44:36340
+[00:40:28] Tue Dec  8 23:40:28 2026 authpriv.notice dropbear[8790]: Auth succeeded with blank password for 'root' from 192.168.1.44:36340
+[00:40:28] Tue Dec  8 23:40:28 2026 authpriv.info dropbear[8790]: Exit (root) from <192.168.1.44:36340>: Disconnect received
+[00:40:48] Tue Dec  8 23:40:48 2026 authpriv.info dropbear[8863]: Child connection from 192.168.1.44:35176
+[00:40:49] Tue Dec  8 23:40:49 2026 authpriv.notice dropbear[8863]: Auth succeeded with blank password for 'root' from 192.168.1.44:35176
+[00:40:54] Tue Dec  8 23:40:54 2026 authpriv.info dropbear[8863]: Exit (root) from <192.168.1.44:35176>: Disconnect received
+[00:40:57] Tue Dec  8 23:40:57 2026 authpriv.info dropbear[6311]: Exit (root) from <192.168.1.44:47434>: Disconnect received
+[00:41:02] Tue Dec  8 23:41:02 2026 authpriv.info dropbear[8933]: Child connection from 192.168.1.44:38178
+[00:41:02] Tue Dec  8 23:41:02 2026 authpriv.notice dropbear[8933]: Auth succeeded with blank password for 'root' from 192.168.1.44:38178
+[00:44:12] Tue Dec  8 23:44:12 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: authenticated
+[00:44:12] Tue Dec  8 23:44:12 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx IEEE 802.11: associated (aid 2)
+[00:44:12] Tue Dec  8 23:44:12 2026 daemon.notice hostapd: phy0-ap0: AP-STA-CONNECTED 4c:82:a9:xx:xx:xx auth_alg=open
+[00:44:12] Tue Dec  8 23:44:12 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx RADIUS: starting accounting session A193710BD8AAA129
+[00:44:12] Tue Dec  8 23:44:12 2026 daemon.info hostapd: phy0-ap0: STA 4c:82:a9:xx:xx:xx WPA: pairwise key handshake completed (RSN)
+[00:44:12] Tue Dec  8 23:44:12 2026 daemon.notice hostapd: phy0-ap0: EAPOL-4WAY-HS-COMPLETED 4c:82:a9:xx:xx:xx
+[00:44:38] Tue Dec  8 23:44:38 2026 kern.warn kernel: [ 3544.601287] rtl8_4_read_tag: 316 callbacks suppressed
+[00:44:38] Tue Dec  8 23:44:38 2026 kern.warn kernel: [ 3544.601329] net eth1: non-realtek ethertype 0x8808
+[00:44:38] Tue Dec  8 23:44:38 2026 kern.warn kernel: [ 3544.605510] net eth1: non-realtek ethertype 0x8808
+[00:44:38] Tue Dec  8 23:44:38 2026 kern.warn kernel: [ 3544.612028] net eth1: non-realtek ethertype 0x8808
+[00:44:38] Tue Dec  8 23:44:38 2026 kern.warn kernel: [ 3544.614922] net eth1: non-realtek ethertype 0x8808
+[00:44:38] Tue Dec  8 23:44:38 2026 kern.warn kernel: [ 3544.619622] net eth1: non-realtek ethertype 0x8808
+[00:44:38] Tue Dec  8 23:44:38 2026 kern.warn kernel: [ 3544.624442] net eth1: non-realtek ethertype 0x8808
+[00:44:38] Tue Dec  8 23:44:38 2026 kern.warn kernel: [ 3544.629226] net eth1: non-realtek ethertype 0x8808
+[00:44:38] Tue Dec  8 23:44:38 2026 kern.warn kernel: [ 3544.633976] net eth1: non-realtek ethertype 0x8808
+[00:44:38] Tue Dec  8 23:44:38 2026 kern.warn kernel: [ 3544.638720] net eth1: non-realtek ethertype 0x8808
+[00:44:38] Tue Dec  8 23:44:38 2026 kern.warn kernel: [ 3544.643521] net eth1: non-realtek ethertype 0x8808
+[00:50:50] Tue Dec  8 23:50:50 2026 user.info kernel: [ 3917.426520] procd: - shutdown -
+[00:50:51] Tue Dec  8 23:50:51 2026 daemon.notice hostapd: Remove interface 'phy0'
+[00:50:51] Tue Dec  8 23:50:51 2026 daemon.notice hostapd: phy0-ap0: interface state ENABLED->DISABLED
+[00:50:51] Tue Dec  8 23:50:51 2026 daemon.notice hostapd: phy0-ap0: AP-STA-DISCONNECTED 4c:82:a9:xx:xx:xx
+[00:50:51] Tue Dec  8 23:50:51 2026 daemon.notice hostapd: phy0-ap0: AP-STA-DISCONNECTED 4a:63:44:xx:xx:xx
+[00:50:51] Tue Dec  8 23:50:51 2026 daemon.notice hostapd: phy0-ap0: AP-DISABLED
+[00:50:51] Tue Dec  8 23:50:51 2026 daemon.notice hostapd: phy0-ap0: CTRL-EVENT-TERMINATING
+[00:50:51] Tue Dec  8 23:50:51 2026 daemon.notice hostapd: nl80211: deinit ifname=phy0-ap0 disabled_11b_rates=0
+[00:50:51] Tue Dec  8 23:50:51 2026 kern.info kernel: [ 3917.766660] ath11k c000000.wifi phy0-ap0: left allmulticast mode
+[00:50:51] Tue Dec  8 23:50:51 2026 kern.info kernel: [ 3917.766795] ath11k c000000.wifi phy0-ap0: left promiscuous mode
+[00:50:51] Tue Dec  8 23:50:51 2026 kern.info kernel: [ 3917.772386] br-lan: port 5(phy0-ap0) entered disabled state
+[00:50:51] Tue Dec  8 23:50:51 2026 daemon.info ustpd[2028]: Error in get_port_file at ustp-2026.10.28~1be05eb1/netif_utils.c:148 verifying (fd = open(path, O_RDONLY)) >= 0. No such file or directory
+[00:50:51] Tue Dec  8 23:50:51 2026 daemon.notice netifd: Network device 'phy0-ap0' link is down
+[00:50:51] Connection to 192.168.1.120 closed by remote host.

@@ -1,0 +1,17 @@
+
+/* klocek oc-1608-1704 (2026-12-08): dwa progi nad 1512: 1608 MHz (L=67) i 1704 MHz (L=71),
+ * wielokrotności 24 MHz. Wymaga klocka oc (turbo OPP, 0999/1001, mr80x-oc). Napięcie stałe 1.1 V. */
+&cpu_opp_table {
+	opp-1608000000 {
+		opp-hz = /bits/ 64 <1608000000>;
+		opp-microvolt = <1100000>;
+		clock-latency-ns = <200000>;
+		turbo-mode;
+	};
+	opp-1704000000 {
+		opp-hz = /bits/ 64 <1704000000>;
+		opp-microvolt = <1100000>;
+		clock-latency-ns = <200000>;
+		turbo-mode;
+	};
+};

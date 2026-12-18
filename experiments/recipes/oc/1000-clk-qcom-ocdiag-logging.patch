@@ -1,0 +1,82 @@
+From: MR80X experiments
+Subject: [PATCH] clk: qcom: ocdiag logging for the IPQ50xx overclock test
+
+Log APSS mux CMD/CFG at probe and in the notifier, and Stromer PLL
+mode/L/lock around set_rate. EXPERIMENTAL debug only.
+---
+--- a/drivers/clk/qcom/apss-ipq6018.c
++++ b/drivers/clk/qcom/apss-ipq6018.c
+@@ -103,6 +103,16 @@
+ 
+ 	hw = &apcs_alias0_clk_src.clkr.hw;
+ 	err = clk_rcg2_mux_closest_ops.set_parent(hw, index);
++	{
++		u32 cmd = 0, cfg = 0;
++
++		regmap_read(apcs_alias0_clk_src.clkr.regmap,
++			    apcs_alias0_clk_src.cmd_rcgr, &cmd);
++		regmap_read(apcs_alias0_clk_src.clkr.regmap,
++			    apcs_alias0_clk_src.cmd_rcgr + 4, &cfg);
++		pr_info("ocdiag: notifier action %lu index %u err %d CMD %08x CFG %08x src_sel %u\n",
++			action, index, err, cmd, cfg, (cfg >> 8) & 7);
++	}
+ 
+ 	return notifier_from_errno(err);
+ }
+@@ -127,6 +137,15 @@
+ 	if (ret)
+ 		return ret;
+ 
++	{
++		u32 cmd = 0, cfg = 0;
++
++		regmap_read(regmap, apcs_alias0_clk_src.cmd_rcgr, &cmd);
++		regmap_read(regmap, apcs_alias0_clk_src.cmd_rcgr + 4, &cfg);
++		pr_info("ocdiag: apss probe soc_id %u CMD %08x CFG %08x src_sel %u\n",
++			soc_id, cmd, cfg, (cfg >> 8) & 7);
++	}
++
+ 	switch (soc_id) {
+ 	/* Only below variants of IPQ53xx support scaling */
+ 	case QCOM_ID_IPQ5332:
+--- a/drivers/clk/qcom/clk-alpha-pll.c
++++ b/drivers/clk/qcom/clk-alpha-pll.c
+@@ -2863,6 +2863,16 @@
+ 	regmap_update_bits(pll->clkr.regmap, PLL_USER_CTL(pll),
+ 			   PLL_ALPHA_EN, PLL_ALPHA_EN);
+ 
++	{
++		u32 mode = 0, user = 0;
++
++		regmap_read(pll->clkr.regmap, PLL_MODE(pll), &mode);
++		regmap_read(pll->clkr.regmap, PLL_USER_CTL(pll), &user);
++		pr_info("ocdiag: %s set_rate %lu prate %lu L %u alpha %llx enabled %d mode %08x user %08x\n",
++			clk_hw_get_name(hw), rate, prate, l, a,
++			clk_hw_is_enabled(hw), mode, user);
++	}
++
+ 	if (!clk_hw_is_enabled(hw))
+ 		return 0;
+ 
+@@ -2875,10 +2885,20 @@
+ 			   PLL_UPDATE);
+ 
+ 	ret = wait_for_pll_update(pll);
++	pr_info("ocdiag: %s pll_update ret %d\n", clk_hw_get_name(hw), ret);
+ 	if (ret)
+ 		return ret;
+ 
+-	return wait_for_pll_enable_lock(pll);
++	ret = wait_for_pll_enable_lock(pll);
++	{
++		u32 mode = 0, lv = 0;
++
++		regmap_read(pll->clkr.regmap, PLL_MODE(pll), &mode);
++		regmap_read(pll->clkr.regmap, PLL_L_VAL(pll), &lv);
++		pr_info("ocdiag: %s lock ret %d mode %08x L_VAL %u\n",
++			clk_hw_get_name(hw), ret, mode, lv);
++	}
++	return ret;
+ }
+ 
+ const struct clk_ops clk_alpha_pll_stromer_ops = {

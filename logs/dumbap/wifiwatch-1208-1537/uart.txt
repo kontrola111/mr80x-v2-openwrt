@@ -1,0 +1,1696 @@
+
+[15:37:33] [client] polaczono
+[15:37:55] [ 1717.217702] br-lan: port 5(phy0-ap0) entered blocking state
+[15:37:55] [ 1717.217783] br-lan: port 5(phy0-ap0) entered disabled state
+[15:37:55] [ 1717.222365] ath11k c000000.wifi phy0-ap0: entered allmulticast mode
+[15:37:55] [ 1717.228130] ath11k c000000.wifi phy0-ap0: entered promiscuous mode
+[15:37:57] [ 1719.664828] br-lan: port 5(phy0-ap0) entered blocking state
+[15:38:00] [ 1722.521864] br-lan: port 5(phy0-ap0) entered learning state
+[15:38:00] [ 1722.522139] br-lan: port 5(phy0-ap0) entered forwarding state
+[15:40:55] [ 1897.409090] ath11k c000000.wifi phy0-ap0: left allmulticast mode
+[15:40:55] [ 1897.409223] ath11k c000000.wifi phy0-ap0: left promiscuous mode
+[15:40:55] [ 1897.414525] br-lan: port 5(phy0-ap0) entered disabled state
+[15:40:56] [ 1898.471841] br-lan: port 5(phy0-ap0) entered blocking state
+[15:40:56] [ 1898.471921] br-lan: port 5(phy0-ap0) entered disabled state
+[15:40:56] [ 1898.476310] ath11k c000000.wifi phy0-ap0: entered allmulticast mode
+[15:40:56] [ 1898.482545] ath11k c000000.wifi phy0-ap0: entered promiscuous mode
+[15:40:58] [ 1900.709823] br-lan: port 5(phy0-ap0) entered blocking state
+[15:41:01] [ 1903.709640] br-lan: port 5(phy0-ap0) entered learning state
+[15:41:01] [ 1903.709917] br-lan: port 5(phy0-ap0) entered forwarding state
+[15:42:04] 
+[15:42:04] 
+[15:42:04] U-Boot 2016.01 (Sep 20 2024 - 11:15:06 +0800)
+[15:42:04] 
+[15:42:04] DRAM:  smem ram ptable found: ver: 1 len: 4
+[15:42:04] 256 MiB
+[15:42:04] USB: Node Not found, skipping initialization
+[15:42:04] NAND:  QPIC controller support serial NAND
+[15:42:04] ID = 7f7f11c8
+[15:42:04] Vendor = c8
+[15:42:04] Device = 11
+[15:42:04] Serial Nand Device Found With ID : 0xc8 0x11
+[15:42:04] Serial NAND device Manufacturer:F50D1G41LB(2M)
+[15:42:04] Device Size:128 MiB, Page size:2048, Spare Size:64, ECC:4-bit
+[15:42:04] SF: Unsupported flash IDs: manuf 00, jedec 0000, ext_jedec 0000
+[15:42:04] ipq_spi: SPI Flash not found (bus/cs/speed/mode) = (0/0/48000000/0)
+[15:42:04] 128 MiB
+[15:42:04] MMC:   sdhci: Node Not found, skipping initialization
+[15:42:04] 
+[15:42:04] PCI0 is not defined in the device tree
+[15:42:04] PCI1 is not defined in the device tree
+[15:42:04] In:    serial@78AF000
+[15:42:04] Out:   serial@78AF000
+[15:42:04] Err:   serial@78AF000
+[15:42:04] machid: 8040000
+[15:42:04] eth0 MAC Address from ART is not valid
+[15:42:04] eth1 MAC Address from ART is not valid
+[15:42:04] led_gpio init done~
+[15:42:04] button_init done~
+[15:42:04] Hit any key to stop autoboot:  1  0 
+[15:42:06] -----------------key 14 addr 0x0100e004 val 0x1
+[15:42:06] Find no boot alter flag!
+[15:42:06] ubi0: attaching mtd1
+[15:42:06] ubi0: scanning is finished
+[15:42:07] ubi0: attached mtd1 (name "mtd=0", size 42 MiB)
+[15:42:07] ubi0: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+[15:42:07] ubi0: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+[15:42:07] ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+[15:42:07] ubi0: good PEBs: 336, bad PEBs: 0, corrupted PEBs: 0
+[15:42:07] ubi0: user volume: 3, internal volumes: 1, max. volumes count: 128
+[15:42:07] ubi0: max/mean erase counter: 6/4, WL threshold: 4096, image sequence number: 941314743
+[15:42:07] ubi0: available PEBs: 0, total reserved PEBs: 336, PEBs reserved for bad PEB handling: 20
+[15:42:07] Read 0 bytes from volume kernel to 44000000
+[15:42:07] No size specified -> Using max size (11173888)
+[15:42:07] ## Loading kernel from FIT Image at 44000000 ...
+[15:42:07]    Using 'config@mp02.1' configuration
+[15:42:07]    Trying 'kernel-1' kernel subimage
+[15:42:07]      Description:  ARM64 OpenWrt Linux-6.18.64
+[15:42:07]      Type:         Kernel Image
+[15:42:07]      Compression:  lzma compressed
+[15:42:07]      Data Start:   0x440000e8
+[15:42:07]      Data Size:    11116675 Bytes = 10.6 MiB
+[15:42:07]      Architecture: AArch64
+[15:42:07]      OS:           Linux
+[15:42:07]      Load Address: 0x41000000
+[15:42:07]      Entry Point:  0x41000000
+[15:42:07]      Hash algo:    crc32
+[15:42:07]      Hash value:   ef52307e
+[15:42:07]      Hash algo:    sha1
+[15:42:07]      Hash value:   1b35d1dc4b5547a926cc90909dfc1b95ed42d690
+[15:42:07]    Verifying Hash Integrity ... crc32+ sha1+ OK
+[15:42:08] ## Loading fdt from FIT Image at 44000000 ...
+[15:42:08]    Using 'config@mp02.1' configuration
+[15:42:08]    Trying 'fdt-1' fdt subimage
+[15:42:08]      Description:  ARM64 OpenWrt mercusys_mr80x-v2 device tree blob
+[15:42:08]      Type:         Flat Device Tree
+[15:42:08]      Compression:  uncompressed
+[15:42:08]      Data Start:   0x44a9a2b0
+[15:42:08]      Data Size:    25540 Bytes = 24.9 KiB
+[15:42:08]      Architecture: AArch64
+[15:42:08]      Hash algo:    crc32
+[15:42:08]      Hash value:   9beb1e7e
+[15:42:08]      Hash algo:    sha1
+[15:42:08]      Hash value:   29713d12c2d508d5cbf5888fc42db76100543524
+[15:42:08]    Verifying Hash Integrity ... crc32+ sha1+ OK
+[15:42:08]    Booting using the fdt blob at 0x44a9a2b0
+[15:42:08]    Uncompressing Kernel Image ... OK
+[15:42:11]    Loading Device Tree to 4a3f6000, end 4a3ff3c3 ... OK
+[15:42:11] fdt_fixup_qpic: QPIC: unable to find node '/soc/qpic-nand@79b0000'
+[15:42:11] Could not find PCI in device tree
+[15:42:11] Could not find PCI in device tree
+[15:42:11] Using machid 0x8040000 from environment
+[15:42:11] 
+[15:42:11] Starting kernel ...
+[15:42:11] 
+[15:42:11] Jumping to AARCH64 kernel via monitor
+[15:42:11] [    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51af8014]
+[15:42:12] [    0.000000] Linux version 6.18.64 (builder@buildvm) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 15.3.0 toolchain-97227fbed8) 15.3.0, GNU ld (GNU Binutils) 2.46.1) #0 SMP Thu Dec  3 20:10:38 2026
+[15:42:12] [    0.000000] Machine model: MERCUSYS MR80X v2
+[15:42:12] [    0.000000] OF: reserved mem: 0x000000004a400000..0x000000004a7fffff (4096 KiB) nomap non-reusable tz_apps@4a400000
+[15:42:12] [    0.000000] OF: reserved mem: 0x000000004a800000..0x000000004a9fffff (2048 KiB) nomap non-reusable bootloader@4a800000
+[15:42:12] [    0.000000] OF: reserved mem: 0x000000004aa00000..0x000000004aafffff (1024 KiB) nomap non-reusable sbl@4aa00000
+[15:42:12] [    0.000000] OF: reserved mem: 0x000000004ab00000..0x000000004abfffff (1024 KiB) nomap non-reusable smem@4ab00000
+[15:42:12] [    0.000000] OF: reserved mem: 0x000000004ac00000..0x000000004adfffff (2048 KiB) nomap non-reusable tz@4ac00000
+[15:42:12] [    0.000000] OF: reserved mem: 0x000000004b000000..0x000000004dffffff (49152 KiB) nomap non-reusable wcss@4b000000
+[15:42:12] [    0.000000] Zone ranges:
+[15:42:12] [    0.000000]   DMA      [mem 0x0000000040000000-0x000000004fffffff]
+[15:42:12] [    0.000000]   DMA32    empty
+[15:42:12] [    0.000000]   Normal   empty
+[15:42:12] [    0.000000] Movable zone start for each node
+[15:42:12] [    0.000000] Early memory node ranges
+[15:42:12] [    0.000000]   node   0: [mem 0x0000000040000000-0x000000004a3fffff]
+[15:42:12] [    0.000000]   node   0: [mem 0x000000004a400000-0x000000004adfffff]
+[15:42:12] [    0.000000]   node   0: [mem 0x000000004ae00000-0x000000004affffff]
+[15:42:12] [    0.000000]   node   0: [mem 0x000000004b000000-0x000000004dffffff]
+[15:42:12] [    0.000000]   node   0: [mem 0x000000004e000000-0x000000004fffffff]
+[15:42:12] [    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000004fffffff]
+[15:42:12] [    0.000000] psci: probing for conduit method from DT.
+[15:42:12] [    0.000000] psci: PSCIv1.0 detected in firmware.
+[15:42:12] [    0.000000] psci: Using standard PSCI v0.2 function IDs
+[15:42:12] [    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[15:42:12] [    0.000000] psci: SMC Calling Convention v1.0
+[15:42:12] [    0.000000] psci: OSI mode supported.
+[15:42:12] [    0.000000] psci: [Firmware Bug]: failed to set PC mode: -1
+[15:42:12] [    0.000000] percpu: Embedded 20 pages/cpu s44376 r8192 d29352 u81920
+[15:42:12] [    0.000000] Detected VIPT I-cache on CPU0
+[15:42:12] [    0.000000] CPU features: detected: Spectre-v4
+[15:42:12] [    0.000000] alternatives: applying boot alternatives
+[15:42:12] [    0.000000] Kernel command line: ubi.mtd=rootfs root=mtd:ubi_rootfs rootfstype=squashfs rootwait root=/dev/ubiblock0_1 swiotlb=1 coherent_pool=2M
+[15:42:12] [    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[15:42:12] [    0.000000] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[15:42:12] [    0.000000] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[15:42:12] [    0.000000] software IO TLB: area num 2.
+[15:42:12] [    0.000000] software IO TLB: SWIOTLB bounce buffer size roundup to 0MB
+[15:42:12] [    0.000000] software IO TLB: mapped [mem 0x000000004fe63000-0x000000004fee3000] (0MB)
+[15:42:12] [    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 65536
+[15:42:12] [    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[15:42:12] [    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[15:42:12] [    0.000000] rcu: Hierarchical RCU implementation.
+[15:42:12] [    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=4 to nr_cpu_ids=2.
+[15:42:12] [    0.000000] 	Tracing variant of Tasks RCU enabled.
+[15:42:12] [    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[15:42:12] [    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[15:42:12] [    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[15:42:12] [    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[15:42:12] [    0.000000] Root IRQ handler: gic_handle_irq
+[15:42:12] [    0.000000] GICv2m: range[mem 0x0b00a000-0x0b00aff7], SPI[448:479]
+[15:42:12] [    0.000000] GICv2m: range[mem 0x0b00b000-0x0b00bff7], SPI[480:511]
+[15:42:12] [    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[15:42:12] [    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[15:42:12] [    0.000000] arch_timer: cp15 timer running at 24.00MHz (virt).
+[15:42:12] [    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[15:42:12] [    0.000000] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[15:42:12] [    0.000169] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=240000)
+[15:42:12] [    0.000190] pid_max: default: 32768 minimum: 301
+[15:42:12] [    0.004451] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[15:42:12] [    0.004472] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[15:42:12] [    0.015831] rcu: Hierarchical SRCU implementation.
+[15:42:12] [    0.015846] rcu: 	Max phase no-delay instances is 1000.
+[15:42:12] [    0.016443] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[15:42:12] [    0.017043] smp: Bringing up secondary CPUs ...
+[15:42:12] [    0.018131] Detected VIPT I-cache on CPU1
+[15:42:12] [    0.018297] CPU1: Booted secondary processor 0x0000000001 [0x51af8014]
+[15:42:12] [    0.018503] smp: Brought up 1 node, 2 CPUs
+[15:42:12] [    0.018520] SMP: Total of 2 processors activated.
+[15:42:12] [    0.018525] CPU: All CPU(s) started at EL1
+[15:42:12] [    0.018532] CPU features: detected: 32-bit EL0 Support
+[15:42:12] [    0.018539] CPU features: detected: CRC32 instructions
+[15:42:12] [    0.018606] alternatives: applying system-wide alternatives
+[15:42:12] [    0.018855] CPU features: emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching
+[15:42:12] [    0.019152] Memory: 174152K/262144K available (9280K kernel code, 918K rwdata, 3032K rodata, 7488K init, 281K bss, 86352K reserved, 0K cma-reserved)
+[15:42:12] [    0.025964] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[15:42:12] [    0.026046] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[15:42:12] [    0.026167] 27472 pages in range for non-PLT usage
+[15:42:12] [    0.026176] 518992 pages in range for PLT usage
+[15:42:12] [    0.028504] pinctrl core: initialized pinctrl subsystem
+[15:42:12] [    0.033899] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[15:42:12] [    0.035003] DMA: preallocated 2048 KiB GFP_KERNEL pool for atomic allocations
+[15:42:12] [    0.035321] DMA: preallocated 2048 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[15:42:12] [    0.035622] DMA: preallocated 2048 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[15:42:12] [    0.036252] thermal_sys: Registered thermal governor 'step_wise'
+[15:42:12] [    0.036425] cpuidle: using governor menu
+[15:42:12] [    0.036784] ASID allocator initialised with 65536 entries
+[15:42:12] [    0.041560] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@9b000
+[15:42:12] [    0.041596] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[15:42:12] [    0.041615] /soc@0/clock-controller@9b000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[15:42:12] [    0.041712] /soc@0/clock-controller@1800000: Fixed dependency cycle(s) with /soc@0/ethernet-pcs@98000
+[15:42:12] [    0.041795] /soc@0/interrupt-controller@b000000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@b000000
+[15:42:12] [    0.042637] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@9b000
+[15:42:12] [    0.042663] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[15:42:12] [    0.042849] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@9b000
+[15:42:12] [    0.042985] /soc@0/clock-controller@9b000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[15:42:12] [    0.047037] /soc@0/clock-controller@9b000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[15:42:12] [    0.047135] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[15:42:12] [    0.047382] /soc@0/clock-controller@1800000: Fixed dependency cycle(s) with /soc@0/ethernet-pcs@98000
+[15:42:12] [    0.080046] SCSI subsystem initialized
+[15:42:12] [    0.080453] usbcore: registered new interface driver usbfs
+[15:42:12] [    0.080512] usbcore: registered new interface driver hub
+[15:42:12] [    0.080572] usbcore: registered new device driver usb
+[15:42:12] [    0.080626] pps_core: LinuxPPS API ver. 1 registered
+[15:42:12] [    0.080633] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[15:42:12] [    0.080654] PTP clock support registered
+[15:42:12] [    0.081079] qcom_scm: convention: smc arm 64
+[15:42:12] [    0.084090] clocksource: Switched to clocksource arch_sys_counter
+[15:42:12] [    0.088729] NET: Registered PF_INET protocol family
+[15:42:12] [    0.089045] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[15:42:12] [    0.091130] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+[15:42:12] [    0.091174] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[15:42:12] [    0.091222] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[15:42:12] [    0.091258] TCP bind hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[15:42:12] [    0.091342] TCP: Hash tables configured (established 2048 bind 2048)
+[15:42:12] [    0.091807] MPTCP token hash table entries: 256 (order: 1, 6144 bytes, linear)
+[15:42:12] [    0.092025] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+[15:42:12] [    0.092070] UDP-Lite hash table entries: 256 (order: 2, 16384 bytes, linear)
+[15:42:12] [    0.092692] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[15:42:12] [    0.092784] PCI: CLS 0 bytes, default 64
+[15:42:12] [    0.108973] workingset: timestamp_bits=46 max_order=16 bucket_order=0
+[15:42:12] [    0.109942] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[15:42:12] [    0.109962] jffs2: version 2.2 (NAND) (SUMMARY) (LZMA) (RTIME) (CMODE_PRIORITY) (c) 2001-2006 Red Hat, Inc.
+[15:42:12] [    0.234529] Serial: 8250/16550 driver, 2 ports, IRQ sharing disabled
+[15:42:12] [    0.236084] msm_serial 78af000.serial: msm_serial: detected port #0
+[15:42:12] [    0.236239] msm_serial 78af000.serial: uartclk = 1843199
+[15:42:12] [    0.236991] 78af000.serial: ttyMSM0 at MMIO 0x78af000 (irq = 19, base_baud = 115199) is a MSM
+[15:42:12] [    0.237131] msm_serial: console setup on port #0
+[15:42:12] [    0.237200] printk: legacy console [ttyMSM0] enabled
+[15:42:12] [    1.096165] msm_serial: driver initialized
+[15:42:12] [    1.111140] loop: module loaded
+[15:42:12] [    1.117961] spi-nand spi0.0: ESMT SPI NAND was found.
+[15:42:12] [    1.118012] spi-nand spi0.0: 128 MiB, block size: 128 KiB, page size: 2048, OOB size: 64
+[15:42:13] [    1.281331] ipq5018-gmac-dwmac 39c00000.ethernet: IRQ eth_wake_irq not found
+[15:42:13] [    1.281405] ipq5018-gmac-dwmac 39c00000.ethernet: IRQ sfty not found
+[15:42:13] [    1.288565] ipq5018-gmac-dwmac 39c00000.ethernet: User ID: 0x11, Synopsys ID: 0x37
+[15:42:13] [    1.293823] ipq5018-gmac-dwmac 39c00000.ethernet: 	DWMAC1000
+[15:42:13] [    1.301254] ipq5018-gmac-dwmac 39c00000.ethernet: DMA HW capability register supported
+[15:42:13] [    1.307153] ipq5018-gmac-dwmac 39c00000.ethernet: RX Checksum Offload Engine supported
+[15:42:13] [    1.314752] ipq5018-gmac-dwmac 39c00000.ethernet: COE Type 2
+[15:42:13] [    1.322628] ipq5018-gmac-dwmac 39c00000.ethernet: TX Checksum insertion supported
+[15:42:13] [    1.328461] ipq5018-gmac-dwmac 39c00000.ethernet: Wake-Up On Lan supported
+[15:42:13] [    1.335843] ipq5018-gmac-dwmac 39c00000.ethernet: Enhanced/Alternate descriptors
+[15:42:13] [    1.342595] ipq5018-gmac-dwmac 39c00000.ethernet: Enabled extended descriptors
+[15:42:13] [    1.350164] ipq5018-gmac-dwmac 39c00000.ethernet: Ring mode enabled
+[15:42:13] [    1.357189] ipq5018-gmac-dwmac 39c00000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[15:42:13] [    1.363370] ipq5018-gmac-dwmac 39c00000.ethernet: device MAC address e2:6c:97:xx:xx:xx
+[15:42:13] [    1.374725] ipq5018-gmac-dwmac 39d00000.ethernet: IRQ eth_wake_irq not found
+[15:42:13] [    1.379760] ipq5018-gmac-dwmac 39d00000.ethernet: IRQ sfty not found
+[15:42:13] [    1.387869] ipq5018-gmac-dwmac 39d00000.ethernet: User ID: 0x11, Synopsys ID: 0x37
+[15:42:13] [    1.393301] ipq5018-gmac-dwmac 39d00000.ethernet: 	DWMAC1000
+[15:42:13] [    1.400719] ipq5018-gmac-dwmac 39d00000.ethernet: DMA HW capability register supported
+[15:42:13] [    1.406514] ipq5018-gmac-dwmac 39d00000.ethernet: RX Checksum Offload Engine supported
+[15:42:13] [    1.414237] ipq5018-gmac-dwmac 39d00000.ethernet: COE Type 2
+[15:42:13] [    1.422107] ipq5018-gmac-dwmac 39d00000.ethernet: TX Checksum insertion supported
+[15:42:13] [    1.427945] ipq5018-gmac-dwmac 39d00000.ethernet: Wake-Up On Lan supported
+[15:42:13] [    1.435325] ipq5018-gmac-dwmac 39d00000.ethernet: Enhanced/Alternate descriptors
+[15:42:13] [    1.442074] ipq5018-gmac-dwmac 39d00000.ethernet: Enabled extended descriptors
+[15:42:13] [    1.449639] ipq5018-gmac-dwmac 39d00000.ethernet: Ring mode enabled
+[15:42:13] [    1.456669] ipq5018-gmac-dwmac 39d00000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[15:42:13] [    1.462848] ipq5018-gmac-dwmac 39d00000.ethernet: device MAC address 8e:6a:b2:xx:xx:xx
+[15:42:13] [    1.473791] i2c_dev: i2c /dev entries driver
+[15:42:13] [    1.484236] sdhci: Secure Digital Host Controller Interface driver
+[15:42:13] [    1.484298] sdhci: Copyright(c) Pierre Ossman
+[15:42:13] [    1.489641] sdhci-pltfm: SDHCI platform and OF driver helper
+[15:42:13] [    1.494578] qcom_rng e3000.rng: TRNG support not detected
+[15:42:13] [    1.501082] clocksource: arch_mmio_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[15:42:13] [    1.505180] arch-timer-mmio b120000.timer: mmio timer running at 24.00MHz (virt)
+[15:42:13] [    1.518612] remoteproc remoteproc0: releasing cd00000.remoteproc
+[15:42:13] [    1.527221] NET: Registered PF_INET6 protocol family
+[15:42:13] [    1.532105] Segment Routing with IPv6
+[15:42:13] [    1.534607] In-situ OAM (IOAM) with IPv6
+[15:42:13] [    1.538042] NET: Registered PF_PACKET protocol family
+[15:42:13] [    1.542297] 8021q: 802.1Q VLAN Support v1.8
+[15:42:13] [    1.593606] spi-nand spi0.0: ESMT SPI NAND was found.
+[15:42:13] [    1.593654] spi-nand spi0.0: 128 MiB, block size: 128 KiB, page size: 2048, OOB size: 64
+[15:42:13] [    1.607913] 16 qcomsmem partitions found on MTD device spi0.0
+[15:42:13] [    1.607972] Creating 16 MTD partitions on "spi0.0":
+[15:42:13] [    1.612661] 0x000000000000-0x000000080000 : "0:sbl1"
+[15:42:13] [    1.619588] 0x000000080000-0x000000100000 : "0:mibib"
+[15:42:13] [    1.624828] 0x000000100000-0x000000140000 : "0:bootconfig"
+[15:42:13] [    1.629172] 0x000000140000-0x000000180000 : "0:bootconfig1"
+[15:42:13] [    1.634588] 0x000000180000-0x000000280000 : "0:qsee"
+[15:42:13] [    1.641421] 0x000000280000-0x0000002c0000 : "0:devcfg"
+[15:42:13] [    1.645158] 0x0000002c0000-0x000000300000 : "0:cdt"
+[15:42:13] [    1.650100] 0x000000300000-0x000000380000 : "0:appsblenv"
+[15:42:13] [    1.655757] 0x000000380000-0x0000004c0000 : "0:appsbl"
+[15:42:13] [    1.662367] 0x0000004c0000-0x0000005c0000 : "0:art"
+[15:42:13] [    1.667541] 0x0000005c0000-0x000000640000 : "0:training"
+[15:42:13] [    1.670803] 0x000000640000-0x000003040000 : "rootfs"
+[15:42:13] [    1.751316] mtd: setting mtd11 (rootfs) as root device
+[15:42:13] [    1.752168] mtdsplit: no squashfs found in "rootfs"
+[15:42:13] [    1.755478] 0x000003040000-0x000005a40000 : "rootfs_1"
+[15:42:13] [    1.836974] 0x000005a40000-0x000006280000 : "tp_data"
+[15:42:13] [    1.853196] 0x000006280000-0x0000066c0000 : "radio"
+[15:42:13] [    1.862353] 0x0000066c0000-0x000006740000 : "data"
+[15:42:13] [    1.880844] cpufreq: cpufreq_policy_online: CPU0: Running at unlisted initial frequency: 799999 kHz, changing to: 1008000 kHz
+[15:42:13] [    1.883618] remoteproc remoteproc0: cd00000.remoteproc is available
+[15:42:13] [    1.891370] qcom-q6-mpd cd00000.remoteproc: pd-1 node found
+[15:42:13] [    1.898766] remoteproc remoteproc1: pd-1 is available
+[15:42:13] [    1.902900] qcom-q6-mpd cd00000.remoteproc: pd-2 node found
+[15:42:13] [    1.909436] remoteproc remoteproc2: pd-2 is available
+[15:42:13] [    1.913453] qcom-q6-mpd cd00000.remoteproc: pd-3 node found
+[15:42:13] [    1.920070] remoteproc remoteproc3: pd-3 is available
+[15:42:13] [    1.925690] ubi0: attaching mtd11
+[15:42:14] [    2.300766] ubi0: scanning is finished
+[15:42:14] [    2.345409] ubi0: attached mtd11 (name "rootfs", size 42 MiB)
+[15:42:14] [    2.345462] ubi0: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+[15:42:14] [    2.350152] ubi0: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+[15:42:14] [    2.356989] ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+[15:42:14] [    2.363781] ubi0: good PEBs: 336, bad PEBs: 0, corrupted PEBs: 0
+[15:42:14] [    2.370569] ubi0: user volume: 3, internal volumes: 1, max. volumes count: 128
+[15:42:14] [    2.376816] ubi0: max/mean erase counter: 6/4, WL threshold: 4096, image sequence number: 941314743
+[15:42:14] [    2.383835] ubi0: available PEBs: 0, total reserved PEBs: 336, PEBs reserved for bad PEB handling: 20
+[15:42:14] [    2.392826] ubi0: background thread "ubi_bgt0d" started, PID 593
+[15:42:14] [    2.393147] clk: Disabling unus�[    2.417346] Freeing unused kernel memory: 7488K
+[15:42:14] [    2.417498] Run /init as init process
+[15:42:14] [    2.771964] init: Console is alive
+[15:42:14] [    2.772339] init: - watchdog -
+[15:42:14] [    2.784305] kmodloader: loading kernel modules from /etc/modules-boot.d/*
+[15:42:14] [    2.793563] gpio_button_hotplug: loading out-of-tree module taints kernel.
+[15:42:14] [    2.955018] rtl8365mb-mdio 90000.mdio-1:1d: found an RTL8367S switch
+[15:42:15] [    4.081355] rtl8365mb-mdio 90000.mdio-1:1d: missing child interrupt-controller node
+[15:42:15] [    4.081403] rtl8365mb-mdio 90000.mdio-1:1d: no interrupt support
+[15:42:16] [    4.372861] rtl8365mb-mdio 90000.mdio-1:1d: configuring for fixed/2500base-x link mode
+[15:42:16] [    4.485163] rtl8365mb-mdio 90000.mdio-1:1d wan (uninitialized): PHY [90000.mdio-1:1d:user_mii:00] driver [RTL8365MB-VC Gigabit Ethernet] (irq=POLL)
+[15:42:16] [    4.485606] rtl8365mb-mdio 90000.mdio-1:1d: Link is Up - 2.5Gbps/Full - flow control off
+[15:42:16] [    4.508349] rtl8365mb-mdio 90000.mdio-1:1d lan1 (uninitialized): PHY [90000.mdio-1:1d:user_mii:01] driver [RTL8365MB-VC Gigabit Ethernet] (irq=POLL)
+[15:42:16] [    4.519106] rtl8365mb-mdio 90000.mdio-1:1d lan2 (uninitialized): PHY [90000.mdio-1:1d:user_mii:02] driver [RTL8365MB-VC Gigabit Ethernet] (irq=POLL)
+[15:42:16] [    4.530980] rtl8365mb-mdio 90000.mdio-1:1d lan3 (uninitialized): PHY [90000.mdio-1:1d:user_mii:03] driver [RTL8365MB-VC Gigabit Ethernet] (irq=POLL)
+[15:42:16] [    4.544189] DSA: tree 0 setup
+[15:42:16] [    4.553438] kmodloader: done loading kernel modules from /etc/modules-boot.d/*
+[15:42:16] [    4.559560] init: - preinit -
+[15:42:16] [    4.760671] ubi1: attaching mtd13
+[15:42:16] [    4.838518] ubi1: scanning is finished
+[15:42:16] [    4.851525] ubi1 warning: ubi_eba_init: cannot reserve enough PEBs for bad PEB handling, reserved 10, need 20
+[15:42:16] [    4.885145] ubi1: attached mtd13 (name "tp_data", size 8 MiB)
+[15:42:16] [    4.885209] ubi1: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+[15:42:16] [    4.889899] ubi1: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+[15:42:16] [    4.896748] ubi1: VID header offset: 2048 (aligned 2048), data offset: 4096
+[15:42:16] [    4.903527] ubi1: good PEBs: 66, bad PEBs: 0, corrupted PEBs: 0
+[15:42:16] [    4.910319] ubi1: user volume: 1, internal volumes: 1, max. volumes count: 128
+[15:42:16] [    4.916216] ubi1: max/mean erase counter: 10/5, WL threshold: 4096, image sequence number: 1395632162
+[15:42:16] [    4.923494] ubi1: available PEBs: 0, total reserved PEBs: 66, PEBs reserved for bad PEB handling: 10
+[15:42:16] [    4.932854] ubi1: background thread "ubi_bgt1d" started, PID 740
+[15:42:16] [    4.952213] UBIFS (ubi1:0): Mounting in unauthenticated mode
+[15:42:16] [    5.027027] UBIFS (ubi1:0): recovery needed
+[15:42:16] [    5.118517] UBIFS (ubi1:0): recovery deferred
+[15:42:16] [    5.118670] UBIFS (ubi1:0): UBIFS: mounted UBI device 1, volume 0, name "tp_data", R/O mode
+[15:42:16] [    5.121873] UBIFS (ubi1:0): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[15:42:16] [    5.130075] UBIFS (ubi1:0): FS size: 5332992 bytes (5 MiB, 42 LEBs), max 66 LEBs, journal size 1396736 bytes (1 MiB, 11 LEBs)
+[15:42:16] [    5.140125] UBIFS (ubi1:0): reserved for root: 0 bytes (0 KiB)
+[15:42:16] [    5.151403] UBIFS (ubi1:0): media format: w4/r0 (latest is w5/r0), UUID 910D4A6D-52F5-492B-8413-A616B134392D, small LPT model
+[15:42:17] [    6.134102] random: crng init done
+[15:42:18] [    6.411963] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Register MEM_TYPE_PAGE_POOL RxQ-0
+[15:42:18] [    6.423111] ipq5018-gmac-dwmac 39d00000.ethernet eth1: No Safety Features support found
+[15:42:18] [    6.424582] ipq5018-gmac-dwmac 39d00000.ethernet eth1: IEEE 1588-2008 Advanced Timestamp supported
+[15:42:18] [    6.430295] ipq5018-gmac-dwmac 39d00000.ethernet eth1: registered PTP clock
+[15:42:18] [    6.439103] ipq5018-gmac-dwmac 39d00000.ethernet eth1: configuring for fixed/2500base-x link mode
+[15:42:18] [    6.782542] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Up - 2.5Gbps/Full - flow control off
+[15:42:18] [    6.783464] rtl8365mb-mdio 90000.mdio-1:1d lan1: configuring for phy/gmii link mode
+[15:42:18] Press the [f] key and hit [enter] to enter failsafe mode
+[15:42:18] Press the [1], [2], [3] or [4] key and hit [enter] to select the debug level
+[15:42:21] [    9.923053] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Up - 1Gbps/Full - flow control off
+[15:42:22] - generating board file -
+[15:42:23] [   11.288709] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Down
+[15:42:23] [   11.301056] procd: - early -
+[15:42:23] [   11.301247] procd: - watchdog -
+[15:42:23] [   11.887223] procd: - watchdog -
+[15:42:23] [   11.887673] procd: - ubus -
+[15:42:23] [   11.942642] procd: - init -
+[15:42:23] Please press Enter to activate this console.
+[15:42:24] [   12.328451] kmodloader: loading kernel modules from /etc/modules.d/*
+[15:42:24] [   12.504845] urngd: v1.0.2 started.
+[15:42:24] [   12.570903] Loading modules backported from Linux version v7.2-0-g8d3ae59288f1
+[15:42:24] [   12.570948] Backport generated by backports.git v5.15.58-1-198-g2580fa90cb79
+[15:42:24] [   12.597606] NET: Registered PF_QIPCRTR protocol family
+[15:42:24] [   12.714193] ath11k c000000.wifi: ipq5018 hw1.0
+[15:42:24] [   12.714241] ath11k c000000.wifi: FW memory mode: 1
+[15:42:24] [   12.769421] remoteproc remoteproc1: powering up pd-1
+[15:42:24] [   12.769696] remoteproc remoteproc1: Booting fw image ath11k/IPQ5018/hw1.0/q6_fw.mdt, size 1820
+[15:42:24] [   12.773497] remoteproc remoteproc0: powering up cd00000.remoteproc
+[15:42:24] [   12.782067] remoteproc remoteproc0: Booting fw image ath11k/IPQ5018/hw1.0/q6_fw.mdt, size 1820
+[15:42:24] [   12.805786] qcom-q6-mpd cd00000.remoteproc: Direct firmware load for ath11k/QCN6122/hw1.0/m3_fw.mdt failed with error -2
+[15:42:24] [   12.805845] qcom-q6-mpd cd00000.remoteproc: Falling back to sysfs fallback for: ath11k/QCN6122/hw1.0/m3_fw.mdt
+[15:42:24] [   12.956307] remoteproc remoteproc0: remote processor cd00000.remoteproc is now up
+[15:42:24] [   12.974832] remoteproc remoteproc1: remote processor pd-1 is now up
+[15:42:24] [   12.978512] kmodloader: done loading kernel modules from /etc/modules.d/*
+[15:42:24] [   13.010324] ath11k c000000.wifi: chip_id 0x0 chip_family 0x4 board_id 0xff soc_id 0xffffffff
+[15:42:24] [   13.010400] ath11k c000000.wifi: fw_version 0x270206d0 fw_build_timestamp 2022-08-04 13:28 fw_build_id WLAN.HK.2.7.0.1-01744-QCAHKSWPL_SILICONZ-1
+[15:42:34] [   21.786770] br-lan: failed to start userspace STP (1024)
+[15:42:34] [   21.794333] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Down
+[15:42:34] [   21.805310] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Register MEM_TYPE_PAGE_POOL RxQ-0
+[15:42:34] [   21.806713] ipq5018-gmac-dwmac 39d00000.ethernet eth1: No Safety Features support found
+[15:42:34] [   21.812553] ipq5018-gmac-dwmac 39d00000.ethernet eth1: IEEE 1588-2008 Advanced Timestamp supported
+[15:42:34] [   21.820791] ipq5018-gmac-dwmac 39d00000.ethernet eth1: registered PTP clock
+[15:42:34] [   21.829447] ipq5018-gmac-dwmac 39d00000.ethernet eth1: configuring for fixed/2500base-x link mode
+[15:42:34] [   21.843502] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Up - 2.5Gbps/Full - flow control off
+[15:42:34] [   21.852055] rtl8365mb-mdio 90000.mdio-1:1d lan1: configuring for phy/gmii link mode
+[15:42:34] [   21.894830] br-lan: port 1(lan1) entered blocking state
+[15:42:34] [   21.894899] br-lan: port 1(lan1) entered disabled state
+[15:42:34] [   21.898942] rtl8365mb-mdio 90000.mdio-1:1d lan1: entered allmulticast mode
+[15:42:34] [   21.904237] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered allmulticast mode
+[15:42:34] [   21.919946] rtl8365mb-mdio 90000.mdio-1:1d lan1: entered promiscuous mode
+[15:42:34] [   21.920013] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered promiscuous mode
+[15:42:34] [   22.001042] rtl8365mb-mdio 90000.mdio-1:1d lan2: configuring for phy/gmii link mode
+[15:42:34] [   22.049577] br-lan: port 2(lan2) entered blocking state
+[15:42:34] [   22.049647] br-lan: port 2(lan2) entered disabled state
+[15:42:34] [   22.053705] rtl8365mb-mdio 90000.mdio-1:1d lan2: entered allmulticast mode
+[15:42:34] [   22.088570] rtl8365mb-mdio 90000.mdio-1:1d lan2: entered promiscuous mode
+[15:42:34] [   22.124168] rtl8365mb-mdio 90000.mdio-1:1d lan3: configuring for phy/gmii link mode
+[15:42:34] [   22.180385] br-lan: port 3(lan3) entered blocking state
+[15:42:34] [   22.180450] br-lan: port 3(lan3) entered disabled state
+[15:42:34] [   22.184702] rtl8365mb-mdio 90000.mdio-1:1d lan3: entered allmulticast mode
+[15:42:34] [   22.207587] rtl8365mb-mdio 90000.mdio-1:1d lan3: entered promiscuous mode
+[15:42:34] [   22.234306] rtl8365mb-mdio 90000.mdio-1:1d wan: configuring for phy/gmii link mode
+[15:42:34] [   22.236623] br-lan: port 4(wan) entered blocking state
+[15:42:34] [   22.240810] br-lan: port 4(wan) entered disabled state
+[15:42:34] [   22.246163] rtl8365mb-mdio 90000.mdio-1:1d wan: entered allmulticast mode
+[15:42:34] [   22.327495] rtl8365mb-mdio 90000.mdio-1:1d wan: entered promiscuous mode
+[15:42:35] [   24.008637] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Up - 1Gbps/Full - flow control off
+[15:42:35] [   24.008859] br-lan: port 1(lan1) entered blocking state
+[15:42:38] [   26.349613] br-lan: port 1(lan1) entered learning state
+[15:42:38] [   26.350362] br-lan: port 1(lan1) entered forwarding state
+[15:43:53] 
+[15:43:53] 
+[15:43:53] 
+[15:43:53] BusyBox v1.38.0 (2026-05-13 02:19:59 UTC) built-in shell (ash)
+[15:43:53] 
+[15:43:53]   _______                     ________        __
+[15:43:53]  |       |.-----.-----.-----.|  |  |  |.----.|  |_
+[15:43:53]  |   -   ||  _  |  -__|     ||  |  |  ||   _||   _|
+[15:43:53]  |_______||   __|_____|__|__||________||__|  |____|
+[15:43:53]           |__| W I R E L E S S   F R E E D O M
+[15:43:53]  -----------------------------------------------------
+[15:43:53]  OpenWrt SNAPSHOT, r0-e2c87fb5
+[15:43:53]  -----------------------------------------------------
+[15:43:53] 
+[15:43:53]  === WARNING! =====================================
+[15:43:53]  There is no root password defined on this device!
+[15:43:53]  Use the "passwd" command to set up a new password
+[15:43:53]  in order to prevent unauthorized SSH logins.
+[15:43:53]  --------------------------------------------------
+[15:43:53] 
+[15:43:53] root@MR80X-AP:~# uci set network.fallback.ipaddr='192.168.1.120'; uci commit net
+[15:43:55] work; service network restart
+[15:43:56] [  104.316958] br-lan: port 1(lan1) entered disabled state
+[15:43:56] [  104.317631] br-lan: port 1(lan1) entered disabled state
+[15:43:56] [  104.335843] br-lan: port 2(lan2) entered disabled state
+[15:43:56] [  104.336922] rtl8365mb-mdio 90000.mdio-1:1d lan1: left allmulticast mode
+[15:43:56] [  104.339939] rtl8365mb-mdio 90000.mdio-1:1d lan1: left promiscuous mode
+[15:43:56] [  104.346918] br-lan: port 1(lan1) entered disabled state
+[15:43:56] [  104.369271] br-lan: port 3(lan3) entered disabled state
+[15:43:56] [  104.369872] br-lan: port 4(wan) entered disabled state
+[15:43:56] [  104.375693] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Down
+[15:43:56] [  104.383707] rtl8365mb-mdio 90000.mdio-1:1d lan2: left allmulticast mode
+[15:43:56] [  104.384657] rtl8365mb-mdio 90000.mdio-1:1d lan2: left promiscuous mode
+[15:43:56] [  104.391169] br-lan: port 2(lan2) entered disabled state
+[15:43:56] [  104.430152] rtl8365mb-mdio 90000.mdio-1:1d lan3: left allmulticast mode
+[15:43:56] [  104.430237] rtl8365mb-mdio 90000.mdio-1:1d lan3: left promiscuous mode
+[15:43:56] [  104.436047] br-lan: port 3(lan3) entered disabled state
+[15:43:56] [  104.461544] rtl8365mb-mdio 90000.mdio-1:1d wan: left allmulticast mode
+[15:43:56] [  104.461624] ipq5018-gmac-dwmac 39d00000.ethernet eth1: left allmulticast mode
+[15:43:56] [  104.467106] rtl8365mb-mdio 90000.mdio-1:1d wan: left promiscuous mode
+[15:43:56] [  104.474268] ipq5018-gmac-dwmac 39d00000.ethernet eth1: left promiscuous mode
+[15:43:56] [  104.480855] br-lan: port 4(wan) entered disabled state
+[15:43:56] [  104.516156] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Down
+[15:43:57] root@MR80X-AP:~# [  107.268267] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Register MEM_TYPE_PAGE_POOL RxQ-0
+[15:43:59] [  107.269601] ipq5018-gmac-dwmac 39d00000.ethernet eth1: No Safety Features support found
+[15:43:59] [  107.275623] ipq5018-gmac-dwmac 39d00000.ethernet eth1: IEEE 1588-2008 Advanced Timestamp supported
+[15:43:59] [  107.283538] ipq5018-gmac-dwmac 39d00000.ethernet eth1: registered PTP clock
+[15:43:59] [  107.292274] ipq5018-gmac-dwmac 39d00000.ethernet eth1: configuring for fixed/2500base-x link mode
+[15:43:59] [  107.302388] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Up - 2.5Gbps/Full - flow control off
+[15:43:59] [  107.313251] rtl8365mb-mdio 90000.mdio-1:1d lan1: configuring for phy/gmii link mode
+[15:43:59] [  107.343370] br-lan: port 1(lan1) entered blocking state
+[15:43:59] [  107.343425] br-lan: port 1(lan1) entered disabled state
+[15:43:59] [  107.347628] rtl8365mb-mdio 90000.mdio-1:1d lan1: entered allmulticast mode
+[15:43:59] [  107.352639] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered allmulticast mode
+[15:43:59] [  107.385068] rtl8365mb-mdio 90000.mdio-1:1d lan1: entered promiscuous mode
+[15:43:59] [  107.385143] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered promiscuous mode
+[15:43:59] [  107.439425] rtl8365mb-mdio 90000.mdio-1:1d lan2: configuring for phy/gmii link mode
+[15:43:59] [  107.495646] br-lan: port 2(lan2) entered blocking state
+[15:43:59] [  107.495714] br-lan: port 2(lan2) entered disabled state
+[15:43:59] [  107.499763] rtl8365mb-mdio 90000.mdio-1:1d lan2: entered allmulticast mode
+[15:43:59] [  107.525876] rtl8365mb-mdio 90000.mdio-1:1d lan2: entered promiscuous mode
+[15:43:59] [  107.536312] br-lan: port 1(lan1) entered disabled state
+[15:43:59] [  107.540775] rtl8365mb-mdio 90000.mdio-1:1d lan3: configuring for phy/gmii link mode
+[15:43:59] [  107.562101] br-lan: port 3(lan3) entered blocking state
+[15:43:59] [  107.562173] br-lan: port 3(lan3) entered disabled state
+[15:43:59] [  107.566373] rtl8365mb-mdio 90000.mdio-1:1d lan3: entered allmulticast mode
+[15:43:59] [  107.575286] rtl8365mb-mdio 90000.mdio-1:1d lan3: entered promiscuous mode
+[15:43:59] [  107.592770] rtl8365mb-mdio 90000.mdio-1:1d wan: configuring for phy/gmii link mode
+[15:43:59] [  107.613621] br-lan: port 4(wan) entered blocking state
+[15:43:59] [  107.613700] br-lan: port 4(wan) entered disabled state
+[15:43:59] [  107.617868] rtl8365mb-mdio 90000.mdio-1:1d wan: entered allmulticast mode
+[15:43:59] [  107.627115] rtl8365mb-mdio 90000.mdio-1:1d wan: entered promiscuous mode
+[15:44:01] [  109.443245] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Up - 1Gbps/Full - flow control off
+[15:44:01] [  109.443453] br-lan: port 1(lan1) entered blocking state
+[15:44:04] [  112.264288] br-lan: port 1(lan1) entered learning state
+[15:44:04] [  112.264536] br-lan: port 1(lan1) entered forwarding state
+[15:44:11] ip -4 -o addr show br-lan | awk '{print $4}'; uci get network.f
+[15:44:11] allback.ipaddr
+[15:44:11] 192.168.1.120/24
+[15:44:11] 192.168.1.120
+[15:44:11] root@MR80X-AP:~# ping -c2 -W1 192.168.1.44 | tail -2; bridge link | cut -c1-90; i
+[15:44:43] p -4 -o addr show br-lan | awk '{print $4}'
+[15:44:45] --- 192.168.1.44 ping statistics ---
+[15:44:45] 2 packets transmitted, 0 packets received, 100% packet loss
+[15:44:45] -ash: bridge: not found
+[15:44:45] 192.168.1.120/24
+[15:44:45] root@MR80X-AP:~# cat /sys/class/net/lan1/operstate /sys/class/net/eth1/operstate
+[15:44:54]  /sys/class/net/br-lan/operstate; for p in /sys/class/net/br-lan/brif/*; do echo
+[15:44:54]  $(basename $p) $(cat $p/state); done; dmesg | tail -6 | cut -c1-100
+[15:44:54] up
+[15:44:54] up
+[15:44:54] up
+[15:44:54] lan1 3
+[15:44:54] lan2 0
+[15:44:54] lan3 0
+[15:44:54] wan 0
+[15:44:54] [  107.617868] rtl8365mb-mdio 90000.mdio-1:1d wan: entered allmulticast mode
+[15:44:54] [  107.627115] rtl8365mb-mdio 90000.mdio-1:1d wan: entered promiscuous mode
+[15:44:54] [  109.443245] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Up - 1Gbps/Full - flow control off
+[15:44:54] [  109.443453] br-lan: port 1(lan1) entered blocking state
+[15:44:54] [  112.264288] br-lan: port 1(lan1) entered learning state
+[15:44:54] [  112.264536] br-lan: port 1(lan1) entered forwarding state
+[15:44:54] root@MR80X-AP:~# for i in 1 2; do echo eth1 rx=$(cat /sys/class/net/eth1/statist
+[15:45:10] ics/rx_packets) tx=$(cat /sys/class/net/eth1/statistics/tx_packets); sleep 2; do
+[15:45:10] ne
+[15:45:10] eth1 rx=278 tx=378
+[15:45:12] eth1 rx=278 tx=381
+[15:45:14] root@MR80X-AP:~# 
+[15:47:19] [client] polaczono
+[15:47:26] service network restart
+[15:47:26] [  314.768481] br-lan: port 1(lan1) entered disabled state
+[15:47:26] [  314.771347] br-lan: port 1(lan1) entered disabled state
+[15:47:26] [  314.772758] br-lan: port 2(lan2) entered disabled state
+[15:47:26] [  314.778981] rtl8365mb-mdio 90000.mdio-1:1d lan1: left allmulticast mode
+[15:47:26] [  314.782984] rtl8365mb-mdio 90000.mdio-1:1d lan1: left promiscuous mode
+[15:47:26] [  314.789920] br-lan: port 1(lan1) entered disabled state
+[15:47:26] [  314.808365] br-lan: port 3(lan3) entered disabled state
+[15:47:26] [  314.809088] br-lan: port 4(wan) entered disabled state
+[15:47:26] [  314.812718] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Down
+[15:47:26] [  314.823877] rtl8365mb-mdio 90000.mdio-1:1d lan2: left allmulticast mode
+[15:47:26] [  314.823957] rtl8365mb-mdio 90000.mdio-1:1d lan2: left promiscuous mode
+[15:47:26] [  314.830282] br-lan: port 2(lan2) entered disabled state
+[15:47:26] [  314.865017] rtl8365mb-mdio 90000.mdio-1:1d lan3: left allmulticast mode
+[15:47:26] [  314.865099] rtl8365mb-mdio 90000.mdio-1:1d lan3: left promiscuous mode
+[15:47:26] [  314.870664] br-lan: port 3(lan3) entered disabled state
+[15:47:26] [  314.895061] rtl8365mb-mdio 90000.mdio-1:1d wan: left allmulticast mode
+[15:47:26] [  314.895147] ipq5018-gmac-dwmac 39d00000.ethernet eth1: left allmulticast mode
+[15:47:26] [  314.900529] rtl8365mb-mdio 90000.mdio-1:1d wan: left promiscuous mode
+[15:47:26] [  314.907805] ipq5018-gmac-dwmac 39d00000.ethernet eth1: left promiscuous mode
+[15:47:26] [  314.914493] br-lan: port 4(wan) entered disabled state
+[15:47:26] [  314.949926] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Down
+[15:47:27] root@MR80X-AP:~# [  316.473244] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Register MEM_TYPE_PAGE_POOL RxQ-0
+[15:47:28] [  316.474936] ipq5018-gmac-dwmac 39d00000.ethernet eth1: No Safety Features support found
+[15:47:28] [  316.480474] ipq5018-gmac-dwmac 39d00000.ethernet eth1: IEEE 1588-2008 Advanced Timestamp supported
+[15:47:28] [  316.488617] ipq5018-gmac-dwmac 39d00000.ethernet eth1: registered PTP clock
+[15:47:28] [  316.497351] ipq5018-gmac-dwmac 39d00000.ethernet eth1: configuring for fixed/2500base-x link mode
+[15:47:28] [  316.510804] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Up - 2.5Gbps/Full - flow control off
+[15:47:28] [  316.526379] rtl8365mb-mdio 90000.mdio-1:1d lan1: configuring for phy/gmii link mode
+[15:47:28] [  316.557013] br-lan: port 1(lan1) entered blocking state
+[15:47:28] [  316.557067] br-lan: port 1(lan1) entered disabled state
+[15:47:28] [  316.561109] rtl8365mb-mdio 90000.mdio-1:1d lan1: entered allmulticast mode
+[15:47:28] [  316.566435] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered allmulticast mode
+[15:47:28] [  316.584998] rtl8365mb-mdio 90000.mdio-1:1d lan1: entered promiscuous mode
+[15:47:28] [  316.585067] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered promiscuous mode
+[15:47:28] [  316.630451] rtl8365mb-mdio 90000.mdio-1:1d lan2: configuring for phy/gmii link mode
+[15:47:28] [  316.646748] br-lan: port 2(lan2) entered blocking state
+[15:47:28] [  316.646812] br-lan: port 2(lan2) entered disabled state
+[15:47:28] [  316.650865] rtl8365mb-mdio 90000.mdio-1:1d lan2: entered allmulticast mode
+[15:47:28] [  316.673590] rtl8365mb-mdio 90000.mdio-1:1d lan2: entered promiscuous mode
+[15:47:28] [  316.706242] rtl8365mb-mdio 90000.mdio-1:1d lan3: configuring for phy/gmii link mode
+[15:47:28] [  316.745982] br-lan: port 3(lan3) entered blocking state
+[15:47:28] [  316.746039] br-lan: port 3(lan3) entered disabled state
+[15:47:28] [  316.750080] rtl8365mb-mdio 90000.mdio-1:1d lan3: entered allmulticast mode
+[15:47:28] [  316.759445] rtl8365mb-mdio 90000.mdio-1:1d lan3: entered promiscuous mode
+[15:47:28] [  316.777750] rtl8365mb-mdio 90000.mdio-1:1d wan: configuring for phy/gmii link mode
+[15:47:28] [  316.804501] br-lan: port 4(wan) entered blocking state
+[15:47:28] [  316.804571] br-lan: port 4(wan) entered disabled state
+[15:47:28] [  316.808612] rtl8365mb-mdio 90000.mdio-1:1d wan: entered allmulticast mode
+[15:47:28] [  316.817916] rtl8365mb-mdio 90000.mdio-1:1d wan: entered promiscuous mode
+[15:47:28] [  316.837573] br-lan: port 1(lan1) entered disabled state
+[15:47:30] sleep 25; a=$(cat /sys/class/net/eth1/statistics/rx_packets); p
+[15:47:30] ing -c3 -W1 192.168.1.1 >/dev/null; b=$(cat /sys/class/net/eth1/statistics/rx_pa
+[15:47:30] ckets); echo TRUNK rx $a -\> $b
+[15:47:30] [  318.643174] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Up - 1Gbps/Full - flow control off
+[15:47:30] [  318.643379] br-lan: port 1(lan1) entered blocking state
+[15:47:33] [  321.628544] br-lan: port 1(lan1) entered learning state
+[15:47:33] [  321.628794] br-lan: port 1(lan1) entered forwarding state
+[15:47:58] TRUNK rx 278 -> 278
+[15:47:58] root@MR80X-AP:~# service network restart
+[15:48:06] [  354.085934] br-lan: port 1(lan1) entered disabled state
+[15:48:06] [  354.088221] br-lan: port 1(lan1) entered disabled state
+[15:48:06] [  354.090778] rtl8365mb-mdio 90000.mdio-1:1d lan1: left allmulticast mode
+[15:48:06] [  354.095535] rtl8365mb-mdio 90000.mdio-1:1d lan1: left promiscuous mode
+[15:48:06] [  354.101983] br-lan: port 1(lan1) entered disabled state
+[15:48:06] [  354.120163] br-lan: port 2(lan2) entered disabled state
+[15:48:06] [  354.120611] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Down
+[15:48:06] [  354.128239] br-lan: port 3(lan3) entered disabled state
+[15:48:06] [  354.130771] br-lan: port 4(wan) entered disabled state
+[15:48:06] [  354.137287] rtl8365mb-mdio 90000.mdio-1:1d lan2: left allmulticast mode
+[15:48:06] [  354.140385] rtl8365mb-mdio 90000.mdio-1:1d lan2: left promiscuous mode
+[15:48:06] [  354.147292] br-lan: port 2(lan2) entered disabled state
+[15:48:06] [  354.196476] rtl8365mb-mdio 90000.mdio-1:1d lan3: left allmulticast mode
+[15:48:06] [  354.196567] rtl8365mb-mdio 90000.mdio-1:1d lan3: left promiscuous mode
+[15:48:06] [  354.202114] br-lan: port 3(lan3) entered disabled state
+[15:48:06] [  354.226476] rtl8365mb-mdio 90000.mdio-1:1d wan: left allmulticast mode
+[15:48:06] [  354.226556] ipq5018-gmac-dwmac 39d00000.ethernet eth1: left allmulticast mode
+[15:48:06] [  354.231942] rtl8365mb-mdio 90000.mdio-1:1d wan: left promiscuous mode
+[15:48:06] [  354.239255] ipq5018-gmac-dwmac 39d00000.ethernet eth1: left promiscuous mode
+[15:48:06] [  354.245811] br-lan: port 4(wan) entered disabled state
+[15:48:06] [  354.288213] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Down
+[15:48:06] root@MR80X-AP:~# [  356.998913] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Register MEM_TYPE_PAGE_POOL RxQ-0
+[15:48:09] [  357.000124] ipq5018-gmac-dwmac 39d00000.ethernet eth1: No Safety Features support found
+[15:48:09] [  357.006280] ipq5018-gmac-dwmac 39d00000.ethernet eth1: IEEE 1588-2008 Advanced Timestamp supported
+[15:48:09] [  357.014300] ipq5018-gmac-dwmac 39d00000.ethernet eth1: registered PTP clock
+[15:48:09] [  357.022897] ipq5018-gmac-dwmac 39d00000.ethernet eth1: configuring for fixed/2500base-x link mode
+[15:48:09] [  357.033231] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Up - 2.5Gbps/Full - flow control off
+[15:48:09] [  357.045977] rtl8365mb-mdio 90000.mdio-1:1d lan1: configuring for phy/gmii link mode
+[15:48:09] [  357.070715] br-lan: port 1(lan1) entered blocking state
+[15:48:09] [  357.070773] br-lan: port 1(lan1) entered disabled state
+[15:48:09] [  357.074951] rtl8365mb-mdio 90000.mdio-1:1d lan1: entered allmulticast mode
+[15:48:09] [  357.079980] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered allmulticast mode
+[15:48:09] [  357.103295] rtl8365mb-mdio 90000.mdio-1:1d lan1: entered promiscuous mode
+[15:48:09] [  357.103372] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered promiscuous mode
+[15:48:09] [  357.158074] rtl8365mb-mdio 90000.mdio-1:1d lan2: configuring for phy/gmii link mode
+[15:48:09] [  357.196029] br-lan: port 2(lan2) entered blocking state
+[15:48:09] [  357.196106] br-lan: port 2(lan2) entered disabled state
+[15:48:09] [  357.200174] rtl8365mb-mdio 90000.mdio-1:1d lan2: entered allmulticast mode
+[15:48:09] [  357.213995] rtl8365mb-mdio 90000.mdio-1:1d lan2: entered promiscuous mode
+[15:48:09] [  357.234105] rtl8365mb-mdio 90000.mdio-1:1d lan3: configuring for phy/gmii link mode
+[15:48:09] [  357.261428] br-lan: port 3(lan3) entered blocking state
+[15:48:09] [  357.261496] br-lan: port 3(lan3) entered disabled state
+[15:48:09] [  357.265714] rtl8365mb-mdio 90000.mdio-1:1d lan3: entered allmulticast mode
+[15:48:09] [  357.275136] rtl8365mb-mdio 90000.mdio-1:1d lan3: entered promiscuous mode
+[15:48:09] [  357.287130] br-lan: port 1(lan1) entered disabled state
+[15:48:09] [  357.307022] rtl8365mb-mdio 90000.mdio-1:1d wan: configuring for phy/gmii link mode
+[15:48:09] [  357.330561] br-lan: port 4(wan) entered blocking state
+[15:48:09] [  357.330634] br-lan: port 4(wan) entered disabled state
+[15:48:09] [  357.334797] rtl8365mb-mdio 90000.mdio-1:1d wan: entered allmulticast mode
+[15:48:09] [  357.350199] rtl8365mb-mdio 90000.mdio-1:1d wan: entered promiscuous mode
+[15:48:09] sleep 25; a=$(cat /sys/class/net/eth1/statistics/rx_packets); p
+[15:48:09] ing -c3 -W1 192.168.1.1 >/dev/null; b=$(cat /sys/class/net/eth1/statistics/rx_pa
+[15:48:09] ckets); echo TRUNK rx $a -\> $b
+[15:48:10] [  359.123148] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Up - 1Gbps/Full - flow control off
+[15:48:10] [  359.123348] br-lan: port 1(lan1) entered blocking state
+[15:48:13] [  361.991297] br-lan: port 1(lan1) entered learning state
+[15:48:13] [  361.991550] br-lan: port 1(lan1) entered forwarding state
+[15:48:37] TRUNK rx 278 -> 278
+[15:48:37] root@MR80X-AP:~# service network restart
+[15:48:45] [  393.580638] br-lan: port 1(lan1) entered disabled state
+[15:48:45] [  393.585481] br-lan: port 1(lan1) entered disabled state
+[15:48:45] [  393.586613] rtl8365mb-mdio 90000.mdio-1:1d lan1: left allmulticast mode
+[15:48:45] [  393.589929] rtl8365mb-mdio 90000.mdio-1:1d lan1: left promiscuous mode
+[15:48:45] [  393.596845] br-lan: port 1(lan1) entered disabled state
+[15:48:45] [  393.626094] br-lan: port 2(lan2) entered disabled state
+[15:48:45] [  393.626508] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Down
+[15:48:45] [  393.633505] br-lan: port 3(lan3) entered disabled state
+[15:48:45] [  393.637221] br-lan: port 4(wan) entered disabled state
+[15:48:45] [  393.641211] rtl8365mb-mdio 90000.mdio-1:1d lan2: left allmulticast mode
+[15:48:45] [  393.646450] rtl8365mb-mdio 90000.mdio-1:1d lan2: left promiscuous mode
+[15:48:45] [  393.653047] br-lan: port 2(lan2) entered disabled state
+[15:48:45] [  393.685661] rtl8365mb-mdio 90000.mdio-1:1d lan3: left allmulticast mode
+[15:48:45] [  393.685749] rtl8365mb-mdio 90000.mdio-1:1d lan3: left promiscuous mode
+[15:48:45] [  393.691352] br-lan: port 3(lan3) entered disabled state
+[15:48:45] [  393.717929] rtl8365mb-mdio 90000.mdio-1:1d wan: left allmulticast mode
+[15:48:45] [  393.717986] ipq5018-gmac-dwmac 39d00000.ethernet eth1: left allmulticast mode
+[15:48:45] [  393.723376] rtl8365mb-mdio 90000.mdio-1:1d wan: left promiscuous mode
+[15:48:45] [  393.730750] ipq5018-gmac-dwmac 39d00000.ethernet eth1: left promiscuous mode
+[15:48:45] [  393.737306] br-lan: port 4(wan) entered disabled state
+[15:48:45] [  393.778535] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Down
+[15:48:46] root@MR80X-AP:~# [  396.519566] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Register MEM_TYPE_PAGE_POOL RxQ-0
+[15:48:48] [  396.521002] ipq5018-gmac-dwmac 39d00000.ethernet eth1: No Safety Features support found
+[15:48:48] [  396.526982] ipq5018-gmac-dwmac 39d00000.ethernet eth1: IEEE 1588-2008 Advanced Timestamp supported
+[15:48:48] [  396.535008] ipq5018-gmac-dwmac 39d00000.ethernet eth1: registered PTP clock
+[15:48:48] [  396.543515] ipq5018-gmac-dwmac 39d00000.ethernet eth1: configuring for fixed/2500base-x link mode
+[15:48:48] [  396.552752] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Up - 2.5Gbps/Full - flow control off
+[15:48:48] [  396.559760] rtl8365mb-mdio 90000.mdio-1:1d lan1: configuring for phy/gmii link mode
+[15:48:48] [  396.596727] br-lan: port 1(lan1) entered blocking state
+[15:48:48] [  396.596803] br-lan: port 1(lan1) entered disabled state
+[15:48:48] [  396.600855] rtl8365mb-mdio 90000.mdio-1:1d lan1: entered allmulticast mode
+[15:48:48] [  396.606128] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered allmulticast mode
+[15:48:48] [  396.627736] rtl8365mb-mdio 90000.mdio-1:1d lan1: entered promiscuous mode
+[15:48:48] [  396.627796] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered promiscuous mode
+[15:48:48] [  396.680507] rtl8365mb-mdio 90000.mdio-1:1d lan2: configuring for phy/gmii link mode
+[15:48:48] [  396.714168] br-lan: port 2(lan2) entered blocking state
+[15:48:48] [  396.714248] br-lan: port 2(lan2) entered disabled state
+[15:48:48] [  396.718303] rtl8365mb-mdio 90000.mdio-1:1d lan2: entered allmulticast mode
+[15:48:48] [  396.733308] rtl8365mb-mdio 90000.mdio-1:1d lan2: entered promiscuous mode
+[15:48:48] [  396.765430] rtl8365mb-mdio 90000.mdio-1:1d lan3: configuring for phy/gmii link mode
+[15:48:48] [  396.793290] br-lan: port 3(lan3) entered blocking state
+[15:48:48] [  396.793347] br-lan: port 3(lan3) entered disabled state
+[15:48:48] [  396.797509] rtl8365mb-mdio 90000.mdio-1:1d lan3: entered allmulticast mode
+[15:48:48] [  396.807143] rtl8365mb-mdio 90000.mdio-1:1d lan3: entered promiscuous mode
+[15:48:48] [  396.818273] br-lan: port 1(lan1) entered disabled state
+[15:48:48] [  396.825071] rtl8365mb-mdio 90000.mdio-1:1d wan: configuring for phy/gmii link mode
+[15:48:48] [  396.845396] br-lan: port 4(wan) entered blocking state
+[15:48:48] [  396.845476] br-lan: port 4(wan) entered disabled state
+[15:48:48] [  396.849520] rtl8365mb-mdio 90000.mdio-1:1d wan: entered allmulticast mode
+[15:48:48] [  396.858881] rtl8365mb-mdio 90000.mdio-1:1d wan: entered promiscuous mode
+[15:48:49] sleep 25; a=$(cat /sys/class/net/eth1/statistics/rx_packets); p
+[15:48:49] ing -c3 -W1 192.168.1.1 >/dev/null; b=$(cat /sys/class/net/eth1/statistics/rx_pa
+[15:48:49] ckets); echo TRUNK rx $a -\> $b
+[15:48:50] [  398.642955] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Up - 1Gbps/Full - flow control off
+[15:48:50] [  398.643161] br-lan: port 1(lan1) entered blocking state
+[15:48:53] [  401.487355] br-lan: port 1(lan1) entered learning state
+[15:48:53] [  401.487587] br-lan: port 1(lan1) entered forwarding state
+[15:49:17] TRUNK rx 278 -> 278
+[15:49:17] root@MR80X-AP:~# 
+[15:51:00] root@MR80X-AP:~# reboot
+[15:51:06] [  529.831924] procd: - shutdown -
+[15:51:06]               [  530.581129] br-lan: port 1(lan1) entered disabled state
+[15:51:06]  [  530.586793] br-lan: port 1(lan1) entered disabled state
+[15:51:06] [  530.587528] br-lan: port 2(lan2) entered disabled state
+[15:51:06] [  530.594508] br-lan: port 3(lan3) entered disabled state
+[15:51:06] [  530.596163] rtl8365mb-mdio 90000.mdio-1:1d lan1: left allmulticast mode
+[15:51:06] [  530.601286] rtl8365mb-mdio 90000.mdio-1:1d lan1: left promiscuous mode
+[15:51:06] [  530.608232] br-lan: port 1(lan1) entered disabled state
+[15:51:06]  [  530.642117] br-lan: port 4(wan) entered disabled state
+[15:51:06] [  530.642535] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Down
+[15:51:06] [  530.660978] rtl8365mb-mdio 90000.mdio-1:1d lan2: left allmulticast mode
+[15:51:06] [  530.661069] rtl8365mb-mdio 90000.mdio-1:1d lan2: left promiscuous mode
+[15:51:06] [  530.666717] br-lan: port 2(lan2) entered disabled state
+[15:51:06]  [  530.708950] rtl8365mb-mdio 90000.mdio-1:1d lan3: left allmulticast mode
+[15:51:06] [  530.709011] rtl8365mb-mdio 90000.mdio-1:1d lan3: left promiscuous mode
+[15:51:06] [  530.714849] br-lan: port 3(lan3) entered disabled state
+[15:51:06]  [  530.744500] rtl8365mb-mdio 90000.mdio-1:1d wan: left allmulticast mode
+[15:51:06] [  530.744570] ipq5018-gmac-dwmac 39d00000.ethernet eth1: left allmulticast mode
+[15:51:06] [  530.749966] rtl8365mb-mdio 90000.mdio-1:1d wan: left promiscuous mode
+[15:51:06] [  530.757210] ipq5018-gmac-dwmac 39d00000.ethernet eth1: left promiscuous mode
+[15:51:06] [  530.763772] br-lan: port 4(wan) entered disabled state
+[15:51:06]  [  530.798764] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Down
+[15:51:06]               [  531.524903] procd: /etc/rc.d/K90umount: umount: tmpfs busy - remounted read-only
+[15:51:06] [  531.525147] UBIFS (ubi1:0): un-mount UBI device 1
+[15:51:06]  [  531.533218] procd: /etc/rc.d/K90umount: umount: can't remount tmpfs read-only
+[15:51:06] [  531.546230] procd: - SIGTERM processes -
+[15:51:06]                     [  532.555698] procd: - SIGKILL processes -
+[15:51:06]                     [  533.556158] procd: - reboot -
+[15:51:06]                         [  534.766236] remoteproc remoteproc0: stopped remote processor cd00000.remoteproc
+[15:51:06] [  534.766291] remoteproc remoteproc1: stopped remote processor pd-1
+[15:51:06]       [�
+[15:51:08] 
+[15:51:08] U-Boot 2016.01 (Sep 20 2024 - 11:15:06 +0800)
+[15:51:08] 
+[15:51:08] DRAM:  smem ram ptable found: ver: 1 len: 4
+[15:51:08] 256 MiB
+[15:51:08] USB: Node Not found, skipping initialization
+[15:51:08] NAND:  QPIC controller support serial NAND
+[15:51:08] ID = 7f7f11c8
+[15:51:08] Vendor = c8
+[15:51:08] Device = 11
+[15:51:08] Serial Nand Device Found With ID : 0xc8 0x11
+[15:51:08] Serial NAND device Manufacturer:F50D1G41LB(2M)
+[15:51:08] Device Size:128 MiB, Page size:2048, Spare Size:64, ECC:4-bit
+[15:51:08] SF: Unsupported flash IDs: manuf 00, jedec 0000, ext_jedec 0000
+[15:51:08] ipq_spi: SPI Flash not found (bus/cs/speed/mode) = (0/0/48000000/0)
+[15:51:08] 128 MiB
+[15:51:08] MMC:   sdhci: Node Not found, skipping initialization
+[15:51:08] 
+[15:51:08] PCI0 is not defined in the device tree
+[15:51:08] PCI1 is not defined in the device tree
+[15:51:08] In:    serial@78AF000
+[15:51:08] Out:   serial@78AF000
+[15:51:08] Err:   serial@78AF000
+[15:51:08] machid: 8040000
+[15:51:08] eth0 MAC Address from ART is not valid
+[15:51:08] eth1 MAC Address from ART is not valid
+[15:51:08] led_gpio init done~
+[15:51:08] button_init done~
+[15:51:08] Hit any key to stop autoboot:  1  0 
+[15:51:10] 
+[15:51:10] Net:   cmbblk is stable 5
+[15:51:10] MAC0 addr:0:11:22:33:44:55
+[15:51:10] PHY ID1: 0x4d
+[15:51:10] PHY ID2: 0xd0c0
+[15:51:10] MAC1 addr:0:11:22:33:44:56
+[15:51:10] rtk_switch_init ret = 0!!!!!!!!!!!!
+[15:51:11] phyPatch set Done.
+[15:51:12] rtk_vlan_init ret = 0!!!!!!!!!!!!
+[15:51:12] Set RTL8367S SGMII 2.5Gbps
+[15:51:12] rtk_port_macForceLinkExt_set port 16 ret = 0!!!!!!!!!!!!
+[15:53:23] rtk_port_sgmiiNway_set port 16 ret = 0!!!!!!!!!!!!
+[15:53:23] rtk_port_macForceLinkExt_set port 17 ret = 3!!!!!!!!!!!!
+[15:53:23] rtk_port_sgmiiNway_set port 17 ret = 3!!!!!!!!!!!!
+[15:53:23] ..............probe rtk switch 0
+[15:53:23] eth0, eth1
+[15:53:23] IPQ5018#                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+[15:53:23] IPQ5018# version
+[15:53:23] 
+[15:53:23] U-Boot 2016.01 (Sep 20 2024 - 11:15:06 +0800)
+[15:53:23] arm-openwrt-linux-muslgnueabi-gcc (OpenWrt GCC 5.2.0 9f0ae2f+r49254) 5.2.0
+[15:53:23] GNU ld (GNU Binutils) 2.24.0
+[15:53:23] IPQ5018# <INTERRUPT>
+[15:53:23] IPQ5018#                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+[15:55:33] IPQ5018# 
+[15:56:01] IPQ5018# setenv ipaddr 192.168.1.111; setenv serverip 192.168.1.100; tftpboot 0x44000000 mr80x-v2-2g-dumbap-best-6.18.66-initramfs.itb
+[15:56:03] Trying eth0
+[15:56:03] eth0  Down Speed :10 Half duplex
+[15:56:03] FAIL
+[15:56:03] Trying eth1
+[15:56:03] RTL8367sc port0 not link!!!
+[15:56:03] RTL8367SSC Port1  test link 
+[15:56:03] RTL8367sc port2 not link!!!
+[15:56:03] RTL8367sc port3 not link!!!
+[15:56:03] RTL8367sc port4 not link!!!
+[15:56:03] Using eth1 device
+[15:56:03] TFTP from server 192.168.1.100; our IP address is 192.168.1.111
+[15:56:03] Filename 'mr80x-v2-2g-dumbap-best-6.18.66-initramfs.itb'.
+[15:56:03] Load address: 0x44000000
+[15:56:03] Loading: *
+[15:56:03] Got TFTP_OACK: TFTP remote port: changes from 69 to 63548
+[15:56:03] #################################################################
+[15:56:03] 	 #################################################################
+[15:56:03] 	 #################################################################
+[15:56:03] 	 #################################################################
+[15:56:03] 	 #################################################################
+[15:56:03] 	 #################################################################
+[15:56:03] 	 #################################################################
+[15:56:03] 	 #################################################################
+[15:56:03] 	 #################################################################
+[15:56:03] 	 #################################################################
+[15:56:03] 	 #################################################################
+[15:56:03] 	 #################################################################
+[15:56:03] 	 #################################################################
+[15:56:03] 	 #################################################################
+[15:56:03] 	 #########################################################
+[15:56:03] 	 12.4 MiB/s
+[15:56:03] done
+[15:56:03] Bytes transferred = 14183628 (d86ccc hex)
+[15:56:03] ==halt come to ipq_mac_reset
+[15:56:03] IPQ5018# bootm 0x44000000
+[15:56:03] ## Loading kernel from FIT Image at 44000000 ...
+[15:56:03]    Using 'config@mp02.1' configuration
+[15:56:03]    Trying 'kernel-1' kernel subimage
+[15:56:03]      Description:  ARM64 OpenWrt Linux-6.18.66
+[15:56:03]      Type:         Kernel Image
+[15:56:03]      Compression:  lzma compressed
+[15:56:03]      Data Start:   0x440000e8
+[15:56:03]      Data Size:    14156200 Bytes = 13.5 MiB
+[15:56:03]      Architecture: AArch64
+[15:56:03]      OS:           Linux
+[15:56:03]      Load Address: 0x41000000
+[15:56:03]      Entry Point:  0x41000000
+[15:56:03]      Hash algo:    crc32
+[15:56:03]      Hash value:   dde5bf15
+[15:56:03]      Hash algo:    sha1
+[15:56:03]      Hash value:   ba469ca03926b2c0ad25952ce8fb0f0fe1956069
+[15:56:03]    Verifying Hash Integrity ... crc32+ sha1+ OK
+[15:56:04] ## Loading fdt from FIT Image at 44000000 ...
+[15:56:04]    Using 'config@mp02.1' configuration
+[15:56:04]    Trying 'fdt-1' fdt subimage
+[15:56:04]      Description:  ARM64 OpenWrt mercusys_mr80x-v2 device tree blob
+[15:56:04]      Type:         Flat Device Tree
+[15:56:04]      Compression:  uncompressed
+[15:56:04]      Data Start:   0x44d803d4
+[15:56:04]      Data Size:    26021 Bytes = 25.4 KiB
+[15:56:04]      Architecture: AArch64
+[15:56:04]      Hash algo:    crc32
+[15:56:04]      Hash value:   e4211982
+[15:56:04]      Hash algo:    sha1
+[15:56:04]      Hash value:   1f666db8074580debde8f0ec13fd16170a104384
+[15:56:04]    Verifying Hash Integrity ... crc32+ sha1+ OK
+[15:56:04]    Booting using the fdt blob at 0x44d803d4
+[15:56:04]    Uncompressing Kernel Image ... OK
+[15:56:08]    Loading Device Tree to 4a3f6000, end 4a3ff5a4 ... OK
+[15:56:08] fdt_fixup_qpic: QPIC: unable to find node '/soc/qpic-nand@79b0000'
+[15:56:08] Could not find PCI in device tree
+[15:56:08] Could not find PCI in device tree
+[15:56:08] Using machid 0x8040000 from environment
+[15:56:08] 
+[15:56:08] Starting kernel ...
+[15:56:08] 
+[15:56:08] Jumping to AARCH64 kernel via monitor
+[15:56:08] [    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51af8014]
+[15:56:08] [    0.000000] Linux version 6.18.66 (builder@buildhost) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 15.3.0 toolchain-97227fbed8) 15.3.0, GNU ld (GNU Binutils) 2.46.1) #0 SMP Thu Dec  3 20:52:17 2026
+[15:56:08] [    0.000000] Machine model: MERCUSYS MR80X v2
+[15:56:08] [    0.000000] OF: reserved mem: 0x000000004a400000..0x000000004a7fffff (4096 KiB) nomap non-reusable tz_apps@4a400000
+[15:56:08] [    0.000000] OF: reserved mem: 0x000000004a800000..0x000000004a9fffff (2048 KiB) nomap non-reusable bootloader@4a800000
+[15:56:08] [    0.000000] OF: reserved mem: 0x000000004aa00000..0x000000004aafffff (1024 KiB) nomap non-reusable sbl@4aa00000
+[15:56:08] [    0.000000] OF: reserved mem: 0x000000004ab00000..0x000000004abfffff (1024 KiB) nomap non-reusable smem@4ab00000
+[15:56:08] [    0.000000] OF: reserved mem: 0x000000004ac00000..0x000000004adfffff (2048 KiB) nomap non-reusable tz@4ac00000
+[15:56:08] [    0.000000] OF: reserved mem: 0x000000004b000000..0x000000004dffffff (49152 KiB) nomap non-reusable wcss@4b000000
+[15:56:08] [    0.000000] Zone ranges:
+[15:56:08] [    0.000000]   DMA      [mem 0x0000000040000000-0x000000004fffffff]
+[15:56:08] [    0.000000]   DMA32    empty
+[15:56:08] [    0.000000]   Normal   empty
+[15:56:08] [    0.000000] Movable zone start for each node
+[15:56:08] [    0.000000] Early memory node ranges
+[15:56:08] [    0.000000]   node   0: [mem 0x0000000040000000-0x000000004a3fffff]
+[15:56:08] [    0.000000]   node   0: [mem 0x000000004a400000-0x000000004adfffff]
+[15:56:08] [    0.000000]   node   0: [mem 0x000000004ae00000-0x000000004affffff]
+[15:56:08] [    0.000000]   node   0: [mem 0x000000004b000000-0x000000004dffffff]
+[15:56:08] [    0.000000]   node   0: [mem 0x000000004e000000-0x000000004fffffff]
+[15:56:08] [    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000004fffffff]
+[15:56:08] [    0.000000] psci: probing for conduit method from DT.
+[15:56:08] [    0.000000] psci: PSCIv1.0 detected in firmware.
+[15:56:08] [    0.000000] psci: Using standard PSCI v0.2 function IDs
+[15:56:08] [    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[15:56:08] [    0.000000] psci: SMC Calling Convention v1.0
+[15:56:08] [    0.000000] psci: OSI mode supported.
+[15:56:08] [    0.000000] psci: [Firmware Bug]: failed to set PC mode: -1
+[15:56:08] [    0.000000] percpu: Embedded 21 pages/cpu s46808 r8192 d31016 u86016
+[15:56:08] [    0.000000] Detected VIPT I-cache on CPU0
+[15:56:08] [    0.000000] CPU features: detected: Spectre-v4
+[15:56:08] [    0.000000] alternatives: applying boot alternatives
+[15:56:08] [    0.000000] Kernel command line:  root=/dev/ubiblock0_1 swiotlb=1 coherent_pool=512K
+[15:56:08] [    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[15:56:08] [    0.000000] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[15:56:08] [    0.000000] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[15:56:08] [    0.000000] software IO TLB: area num 2.
+[15:56:08] [    0.000000] software IO TLB: SWIOTLB bounce buffer size roundup to 0MB
+[15:56:08] [    0.000000] software IO TLB: mapped [mem 0x000000004fe5f000-0x000000004fedf000] (0MB)
+[15:56:08] [    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 65536
+[15:56:08] [    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[15:56:08] [    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[15:56:08] [    0.000000] rcu: Hierarchical RCU implementation.
+[15:56:08] [    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=4 to nr_cpu_ids=2.
+[15:56:08] [    0.000000] 	Tracing variant of Tasks RCU enabled.
+[15:56:08] [    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[15:56:08] [    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[15:56:08] [    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[15:56:08] [    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[15:56:08] [    0.000000] Root IRQ handler: gic_handle_irq
+[15:56:08] [    0.000000] GICv2m: range[mem 0x0b00a000-0x0b00aff7], SPI[448:479]
+[15:56:08] [    0.000000] GICv2m: range[mem 0x0b00b000-0x0b00bff7], SPI[480:511]
+[15:56:08] [    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[15:56:08] [    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[15:56:08] [    0.000000] arch_timer: cp15 timer running at 24.00MHz (virt).
+[15:56:08] [    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[15:56:09] [    0.000001] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[15:56:09] [    0.000408] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=240000)
+[15:56:09] [    0.000430] pid_max: default: 32768 minimum: 301
+[15:56:09] [    0.004658] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[15:56:09] [    0.004677] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[15:56:09] [    0.015396] rcu: Hierarchical SRCU implementation.
+[15:56:09] [    0.015411] rcu: 	Max phase no-delay instances is 1000.
+[15:56:09] [    0.016042] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[15:56:09] [    0.016663] smp: Bringing up secondary CPUs ...
+[15:56:09] [    0.017790] Detected VIPT I-cache on CPU1
+[15:56:09] [    0.017958] CPU1: Booted secondary processor 0x0000000001 [0x51af8014]
+[15:56:09] [    0.018163] smp: Brought up 1 node, 2 CPUs
+[15:56:09] [    0.018182] SMP: Total of 2 processors activated.
+[15:56:09] [    0.018186] CPU: All CPU(s) started at EL1
+[15:56:09] [    0.018192] CPU features: detected: 32-bit EL0 Support
+[15:56:09] [    0.018199] CPU features: detected: CRC32 instructions
+[15:56:09] [    0.018213] CPU features: detected: PMUv3
+[15:56:09] [    0.018270] alternatives: applying system-wide alternatives
+[15:56:09] [    0.018529] CPU features: emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching
+[15:56:09] [    0.018840] Memory: 171320K/262144K available (9024K kernel code, 916K rwdata, 3000K rodata, 10560K init, 276K bss, 89184K reserved, 0K cma-reserved)
+[15:56:09] [    0.025664] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[15:56:09] [    0.025749] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[15:56:09] [    0.025894] 26768 pages in range for non-PLT usage
+[15:56:09] [    0.025903] 518288 pages in range for PLT usage
+[15:56:09] [    0.028235] pinctrl core: initialized pinctrl subsystem
+[15:56:09] [    0.033706] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[15:56:09] [    0.034539] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+[15:56:09] [    0.034648] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[15:56:09] [    0.034739] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[15:56:09] [    0.035335] thermal_sys: Registered thermal governor 'step_wise'
+[15:56:09] [    0.035500] cpuidle: using governor menu
+[15:56:09] [    0.035819] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[15:56:09] [    0.035946] ASID allocator initialised with 65536 entries
+[15:56:09] [    0.040647] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@9b000
+[15:56:09] [    0.040684] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[15:56:09] [    0.040705] /soc@0/clock-controller@9b000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[15:56:09] [    0.040800] /soc@0/clock-controller@1800000: Fixed dependency cycle(s) with /soc@0/ethernet-pcs@98000
+[15:56:09] [    0.040878] /soc@0/interrupt-controller@b000000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@b000000
+[15:56:09] [    0.041706] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@9b000
+[15:56:09] [    0.041730] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[15:56:09] [    0.041914] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@9b000
+[15:56:09] [    0.042052] /soc@0/clock-controller@9b000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[15:56:09] [    0.046084] /soc@0/clock-controller@9b000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[15:56:09] [    0.046186] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[15:56:09] [    0.046431] /soc@0/clock-controller@1800000: Fixed dependency cycle(s) with /soc@0/ethernet-pcs@98000
+[15:56:09] [    0.079781] SCSI subsystem initialized
+[15:56:09] [    0.080117] usbcore: registered new interface driver usbfs
+[15:56:09] [    0.080196] usbcore: registered new interface driver hub
+[15:56:09] [    0.080336] usbcore: registered new device driver usb
+[15:56:09] [    0.080427] pps_core: LinuxPPS API ver. 1 registered
+[15:56:09] [    0.080435] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[15:56:09] [    0.080481] PTP clock support registered
+[15:56:09] [    0.080862] qcom_scm: convention: smc arm 64
+[15:56:09] [    0.083972] clocksource: Switched to clocksource arch_sys_counter
+[15:56:09] [    0.088695] NET: Registered PF_INET protocol family
+[15:56:09] [    0.088977] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[15:56:09] [    0.091122] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+[15:56:09] [    0.091161] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[15:56:09] [    0.091205] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[15:56:09] [    0.091242] TCP bind hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[15:56:09] [    0.091330] TCP: Hash tables configured (established 2048 bind 2048)
+[15:56:09] [    0.091855] MPTCP token hash table entries: 256 (order: 1, 6144 bytes, linear)
+[15:56:09] [    0.092103] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+[15:56:09] [    0.092145] UDP-Lite hash table entries: 256 (order: 2, 16384 bytes, linear)
+[15:56:09] [    0.092744] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[15:56:09] [    0.092808] PCI: CLS 0 bytes, default 64
+[15:56:09] [    0.109054] workingset: timestamp_bits=46 max_order=16 bucket_order=0
+[15:56:09] [    0.109751] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[15:56:09] [    0.109765] jffs2: version 2.2 (NAND) (SUMMARY) (LZMA) (RTIME) (CMODE_PRIORITY) (c) 2001-2006 Red Hat, Inc.
+[15:56:09] [    0.147790] Serial: 8250/16550 driver, 2 ports, IRQ sharing disabled
+[15:56:09] [    0.149585] msm_serial 78af000.serial: msm_serial: detected port #0
+[15:56:09] [    0.149726] msm_serial 78af000.serial: uartclk = 1843199
+[15:56:09] [    0.154657] 78af000.serial: ttyMSM0 at MMIO 0x78af000 (irq = 19, base_baud = 115199) is a MSM
+[15:56:09] [    0.154839] msm_serial: console setup on port #0
+[15:56:09] [    0.154950] printk: legacy console [ttyMSM0] enabled
+[15:56:09] [    1.019242] msm_serial: driver initialized
+[15:56:09] [    1.034328] loop: module loaded
+[15:56:09] [    1.041178] spi-nand spi0.0: ESMT SPI NAND was found.
+[15:56:09] [    1.041242] spi-nand spi0.0: 128 MiB, block size: 128 KiB, page size: 2048, OOB size: 64
+[15:56:10] [    1.200345] ipq5018-gmac-dwmac 39c00000.ethernet: IRQ eth_wake_irq not found
+[15:56:10] [    1.200419] ipq5018-gmac-dwmac 39c00000.ethernet: IRQ sfty not found
+[15:56:10] [    1.207815] ipq5018-gmac-dwmac 39c00000.ethernet: User ID: 0x11, Synopsys ID: 0x37
+[15:56:10] [    1.212842] ipq5018-gmac-dwmac 39c00000.ethernet: 	DWMAC1000
+[15:56:10] [    1.220265] ipq5018-gmac-dwmac 39c00000.ethernet: DMA HW capability register supported
+[15:56:10] [    1.226046] ipq5018-gmac-dwmac 39c00000.ethernet: RX Checksum Offload Engine supported
+[15:56:10] [    1.233747] ipq5018-gmac-dwmac 39c00000.ethernet: COE Type 2
+[15:56:10] [    1.241686] ipq5018-gmac-dwmac 39c00000.ethernet: TX Checksum insertion supported
+[15:56:10] [    1.247495] ipq5018-gmac-dwmac 39c00000.ethernet: Wake-Up On Lan supported
+[15:56:10] [    1.254865] ipq5018-gmac-dwmac 39c00000.ethernet: Enhanced/Alternate descriptors
+[15:56:10] [    1.261610] ipq5018-gmac-dwmac 39c00000.ethernet: Enabled extended descriptors
+[15:56:10] [    1.269184] ipq5018-gmac-dwmac 39c00000.ethernet: Ring mode enabled
+[15:56:10] [    1.276208] ipq5018-gmac-dwmac 39c00000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[15:56:10] [    1.282362] ipq5018-gmac-dwmac 39c00000.ethernet: device MAC address 00:11:22:xx:xx:xx
+[15:56:10] [    1.293609] ipq5018-gmac-dwmac 39d00000.ethernet: IRQ eth_wake_irq not found
+[15:56:10] [    1.298840] ipq5018-gmac-dwmac 39d00000.ethernet: IRQ sfty not found
+[15:56:10] [    1.306897] ipq5018-gmac-dwmac 39d00000.ethernet: User ID: 0x11, Synopsys ID: 0x37
+[15:56:10] [    1.312316] ipq5018-gmac-dwmac 39d00000.ethernet: 	DWMAC1000
+[15:56:10] [    1.319840] ipq5018-gmac-dwmac 39d00000.ethernet: DMA HW capability register supported
+[15:56:10] [    1.325535] ipq5018-gmac-dwmac 39d00000.ethernet: RX Checksum Offload Engine supported
+[15:56:10] [    1.333226] ipq5018-gmac-dwmac 39d00000.ethernet: COE Type 2
+[15:56:10] [    1.341141] ipq5018-gmac-dwmac 39d00000.ethernet: TX Checksum insertion supported
+[15:56:10] [    1.346958] ipq5018-gmac-dwmac 39d00000.ethernet: Wake-Up On Lan supported
+[15:56:10] [    1.354343] ipq5018-gmac-dwmac 39d00000.ethernet: Enhanced/Alternate descriptors
+[15:56:10] [    1.361090] ipq5018-gmac-dwmac 39d00000.ethernet: Enabled extended descriptors
+[15:56:10] [    1.368665] ipq5018-gmac-dwmac 39d00000.ethernet: Ring mode enabled
+[15:56:10] [    1.375690] ipq5018-gmac-dwmac 39d00000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[15:56:10] [    1.381863] ipq5018-gmac-dwmac 39d00000.ethernet: device MAC address da:67:93:xx:xx:xx
+[15:56:10] [    1.392786] i2c_dev: i2c /dev entries driver
+[15:56:10] [    1.403443] sdhci: Secure Digital Host Controller Interface driver
+[15:56:10] [    1.403487] sdhci: Copyright(c) Pierre Ossman
+[15:56:10] [    1.408750] sdhci-pltfm: SDHCI platform and OF driver helper
+[15:56:10] [    1.413565] qcom_rng e3000.rng: TRNG support not detected
+[15:56:10] [    1.420228] clocksource: arch_mmio_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[15:56:10] [    1.424206] arch-timer-mmio b120000.timer: mmio timer running at 24.00MHz (virt)
+[15:56:10] [    1.437581] remoteproc remoteproc0: releasing cd00000.remoteproc
+[15:56:10] [    1.444310] hw perfevents: enabled with armv8_cortex_a53 PMU driver, 7 (0,8000003f) counters available
+[15:56:10] [    1.451132] NET: Registered PF_PACKET protocol family
+[15:56:10] [    1.458536] 8021q: 802.1Q VLAN Support v1.8
+[15:56:10] [    1.508698] spi-nand spi0.0: ESMT SPI NAND was found.
+[15:56:10] [    1.508751] spi-nand spi0.0: 128 MiB, block size: 128 KiB, page size: 2048, OOB size: 64
+[15:56:10] [    1.521591] 16 qcomsmem partitions found on MTD device spi0.0
+[15:56:10] [    1.521651] Creating 16 MTD partitions on "spi0.0":
+[15:56:10] [    1.526719] 0x000000000000-0x000000080000 : "0:sbl1"
+[15:56:10] [    1.534407] 0x000000080000-0x000000100000 : "0:mibib"
+[15:56:10] [    1.538536] 0x000000100000-0x000000140000 : "0:bootconfig"
+[15:56:10] [    1.543170] 0x000000140000-0x000000180000 : "0:bootconfig1"
+[15:56:10] [    1.548515] 0x000000180000-0x000000280000 : "0:qsee"
+[15:56:10] [    1.555525] 0x000000280000-0x0000002c0000 : "0:devcfg"
+[15:56:10] [    1.559216] 0x0000002c0000-0x000000300000 : "0:cdt"
+[15:56:10] [    1.564122] 0x000000300000-0x000000380000 : "0:appsblenv"
+[15:56:10] [    1.569369] 0x000000380000-0x0000004c0000 : "0:appsbl"
+[15:56:10] [    1.576504] 0x0000004c0000-0x0000005c0000 : "0:art"
+[15:56:10] [    1.581438] 0x0000005c0000-0x000000640000 : "0:training"
+[15:56:10] [    1.585163] 0x000000640000-0x000003040000 : "rootfs"
+[15:56:10] [    1.668828] mtd: setting mtd11 (rootfs) as root device
+[15:56:10] [    1.669654] mtdsplit: no squashfs found in "rootfs"
+[15:56:10] [    1.672948] 0x000003040000-0x000005a40000 : "rootfs_1"
+[15:56:10] [    1.758001] 0x000005a40000-0x000006280000 : "tp_data"
+[15:56:10] [    1.774898] 0x000006280000-0x0000066c0000 : "radio"
+[15:56:10] [    1.784228] 0x0000066c0000-0x000006740000 : "data"
+[15:56:10] [    1.803330] cpufreq: cpufreq_policy_online: CPU0: Running at unlisted initial frequency: 799999 kHz, changing to: 1008000 kHz
+[15:56:10] [    1.806317] remoteproc remoteproc0: cd00000.remoteproc is available
+[15:56:10] [    1.813739] qcom-q6-mpd cd00000.remoteproc: pd-1 node found
+[15:56:10] [    1.821317] remoteproc remoteproc1: pd-1 is available
+[15:56:10] [    1.825438] qcom-q6-mpd cd00000.remoteproc: pd-2 node found
+[15:56:10] [    1.831938] remoteproc remoteproc2: pd-2 is available
+[15:56:10] [    1.836033] qcom-q6-mpd cd00000.remoteproc: pd-3 node found
+[15:56:10] [    1.842512] remoteproc remoteproc3: pd-3 is available
+[15:56:10] [    1.848944] UBI: auto-attach mtd15
+[15:56:10] [    1.851658] ubi0: attaching mtd15
+[15:56:10] [    1.859891] ubi0: scanning is finished
+[15:56:10] [    1.872242] ubi0 warning: ubi_eba_init: cannot reserve enough PEBs for bad PEB handling, reserved 0, need 20
+[15:56:10] [    1.914735] ubi0: attached mtd15 (name "data", size 0 MiB)
+[15:56:10] [    1.914789] ubi0: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+[15:56:10] [    1.919132] ubi0: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+[15:56:10] [    1.926043] ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+[15:56:10] [    1.932846] ubi0: good PEBs: 4, bad PEBs: 0, corrupted PEBs: 0
+[15:56:10] [    1.939753] ubi0: user volume: 0, internal volumes: 1, max. volumes count: 128
+[15:56:10] [    1.945553] ubi0: max/mean erase counter: 1/1, WL threshold: 4096, image sequence number: 2726508014
+[15:56:10] [    1.952728] ubi0: available PEBs: 0, total reserved PEBs: 4, PEBs reserved for bad PEB handling: 0
+[15:56:10] [    1.962073] ubi0: background thread "ubi_bgt0d" started, PID 597�[    1.986222] Freeing unused kernel memory: 10560K
+[15:56:10] [    1.986451] Run /init as init process
+[15:56:10] [    2.401520] init: Console is alive
+[15:56:10] [    2.401885] init: - watchdog -
+[15:56:10] [    2.412381] kmodloader: loading kernel modules from /etc/modules-boot.d/*
+[15:56:10] [    2.422740] gpio_button_hotplug: loading out-of-tree module taints kernel.
+[15:56:11] [    2.584334] rtl8365mb-mdio 90000.mdio-1:1d: found an RTL8367S switch
+[15:56:12] [    3.676659] rtl8365mb-mdio 90000.mdio-1:1d: missing child interrupt-controller node
+[15:56:12] [    3.676712] rtl8365mb-mdio 90000.mdio-1:1d: no interrupt support
+[15:56:12] [    3.925217] rtl8365mb-mdio 90000.mdio-1:1d: configuring for fixed/2500base-x link mode
+[15:56:12] [    3.926475] rtl8365mb-mdio 90000.mdio-1:1d: Link is Up - 2.5Gbps/Full - flow control rx/tx
+[15:56:12] [    3.926974] rtl8365mb-mdio 90000.mdio-1:1d wan (uninitialized): PHY [90000.mdio-1:1d:user_mii:00] driver [RTL8365MB-VC Gigabit Ethernet] (irq=POLL)
+[15:56:12] [    3.945116] rtl8365mb-mdio 90000.mdio-1:1d lan1 (uninitialized): PHY [90000.mdio-1:1d:user_mii:01] driver [RTL8365MB-VC Gigabit Ethernet] (irq=POLL)
+[15:56:12] [    3.957796] rtl8365mb-mdio 90000.mdio-1:1d lan2 (uninitialized): PHY [90000.mdio-1:1d:user_mii:02] driver [RTL8365MB-VC Gigabit Ethernet] (irq=POLL)
+[15:56:12] [    3.971272] rtl8365mb-mdio 90000.mdio-1:1d lan3 (uninitialized): PHY [90000.mdio-1:1d:user_mii:03] driver [RTL8365MB-VC Gigabit Ethernet] (irq=POLL)
+[15:56:12] [    3.984498] DSA: tree 0 setup
+[15:56:12] [    3.999850] kmodloader: done loading kernel modules from /etc/modules-boot.d/*
+[15:56:12] [    4.003406] init: - preinit -
+[15:56:13] [    4.221442] ubi1: attaching mtd13
+[15:56:13] [    4.301213] ubi1: scanning is finished
+[15:56:13] [    4.314534] ubi1 warning: ubi_eba_init: cannot reserve enough PEBs for bad PEB handling, reserved 10, need 20
+[15:56:13] [    4.355660] ubi1: attached mtd13 (name "tp_data", size 8 MiB)
+[15:56:13] [    4.355716] ubi1: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+[15:56:13] [    4.360406] ubi1: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+[15:56:13] [    4.367254] ubi1: VID header offset: 2048 (aligned 2048), data offset: 4096
+[15:56:13] [    4.374063] ubi1: good PEBs: 66, bad PEBs: 0, corrupted PEBs: 0
+[15:56:13] [    4.380804] ubi1: user volume: 1, internal volumes: 1, max. volumes count: 128
+[15:56:13] [    4.386735] ubi1: max/mean erase counter: 10/5, WL threshold: 4096, image sequence number: 1395632162
+[15:56:13] [    4.394020] ubi1: available PEBs: 0, total reserved PEBs: 66, PEBs reserved for bad PEB handling: 10
+[15:56:13] [    4.403358] ubi1: background thread "ubi_bgt1d" started, PID 742
+[15:56:13] [    4.423344] UBIFS (ubi1:0): Mounting in unauthenticated mode
+[15:56:13] [    4.496862] UBIFS (ubi1:0): recovery needed
+[15:56:13] [    4.586751] UBIFS (ubi1:0): recovery deferred
+[15:56:13] [    4.586931] UBIFS (ubi1:0): UBIFS: mounted UBI device 1, volume 0, name "tp_data", R/O mode
+[15:56:13] [    4.590110] UBIFS (ubi1:0): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[15:56:13] [    4.598317] UBIFS (ubi1:0): FS size: 5332992 bytes (5 MiB, 42 LEBs), max 66 LEBs, journal size 1396736 bytes (1 MiB, 11 LEBs)
+[15:56:13] [    4.608365] UBIFS (ubi1:0): reserved for root: 0 bytes (0 KiB)
+[15:56:13] [    4.619644] UBIFS (ubi1:0): media format: w4/r0 (latest is w5/r0), UUID 910D4A6D-52F5-492B-8413-A616B134392D, small LPT model
+[15:56:14] [    6.273973] random: crng init done
+[15:56:15] [    6.559778] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Register MEM_TYPE_PAGE_POOL RxQ-0
+[15:56:15] [    6.560874] ipq5018-gmac-dwmac 39d00000.ethernet eth1: No Safety Features support found
+[15:56:15] [    6.570020] ipq5018-gmac-dwmac 39d00000.ethernet eth1: IEEE 1588-2008 Advanced Timestamp supported
+[15:56:15] [    6.575092] ipq5018-gmac-dwmac 39d00000.ethernet eth1: registered PTP clock
+[15:56:15] [    6.583718] ipq5018-gmac-dwmac 39d00000.ethernet eth1: configuring for fixed/2500base-x link mode
+[15:56:15] [    6.921684] rtl8365mb-mdio 90000.mdio-1:1d lan1: configuring for phy/gmii link mode
+[15:56:15] [    6.922286] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Up - 2.5Gbps/Full - flow control rx/tx
+[15:56:15] [    7.033088] rtl8365mb-mdio 90000.mdio-1:1d: SerDes brought up after eth1 link up
+[15:56:15] Press the [f] key and hit [enter] to enter failsafe mode
+[15:56:15] Press the [1], [2], [3] or [4] key and hit [enter] to select the debug level
+[15:56:18] [   10.077296] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Up - 1Gbps/Full - flow control off
+[15:56:19] - generating board file -
+[15:56:20] [   11.507042] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Down
+[15:56:20] [   11.515977] procd: - early -
+[15:56:20] [   11.516187] procd: - watchdog -
+[15:56:20] [   12.103411] procd: - watchdog -
+[15:56:20] [   12.103781] procd: - ubus -
+[15:56:20] [   12.159277] procd: - init -
+[15:56:20] Please press Enter to activate this console.
+[15:56:21] [   12.550604] kmodloader: loading kernel modules from /etc/modules.d/*
+[15:56:21] [   12.741221] urngd: v1.0.2 started.
+[15:56:21] [   12.778376] Loading modules backported from Linux version v7.2-0-g8d3ae59288f1
+[15:56:21] [   12.778424] Backport generated by backports.git v5.15.58-1-198-g2580fa90cb79
+[15:56:21] [   12.801246] NET: Registered PF_QIPCRTR protocol family
+[15:56:21] [   12.944120] ath11k c000000.wifi: ipq5018 hw1.0
+[15:56:21] [   12.944185] ath11k c000000.wifi: FW memory mode: 1
+[15:56:21] [   13.006278] remoteproc remoteproc1: powering up pd-1
+[15:56:21] [   13.006629] remoteproc remoteproc1: Booting fw image ath11k/IPQ5018/hw1.0/q6_fw.mdt, size 1820
+[15:56:21] [   13.010365] remoteproc remoteproc0: powering up cd00000.remoteproc
+[15:56:21] [   13.018932] remoteproc remoteproc0: Booting fw image ath11k/IPQ5018/hw1.0/q6_fw.mdt, size 1820
+[15:56:21] [   13.048719] qcom-q6-mpd cd00000.remoteproc: Direct firmware load for ath11k/QCN6122/hw1.0/m3_fw.mdt failed with error -2
+[15:56:21] [   13.048783] qcom-q6-mpd cd00000.remoteproc: Falling back to sysfs fallback for: ath11k/QCN6122/hw1.0/m3_fw.mdt
+[15:56:21] [   13.196910] remoteproc remoteproc0: remote processor cd00000.remoteproc is now up
+[15:56:21] [   13.213906] remoteproc remoteproc1: remote processor pd-1 is now up
+[15:56:21] [   13.217703] kmodloader: done loading kernel modules from /etc/modules.d/*
+[15:56:21] [   13.249643] ath11k c000000.wifi: chip_id 0x0 chip_family 0x4 board_id 0xff soc_id 0xffffffff
+[15:56:21] [   13.249722] ath11k c000000.wifi: fw_version 0x270206d0 fw_build_timestamp 2022-08-04 13:28 fw_build_id WLAN.HK.2.7.0.1-01744-QCAHKSWPL_SILICONZ-1
+[15:56:27] [   18.907136] br-lan: failed to start userspace STP (1024)
+[15:56:27] [   18.908801] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Down
+[15:56:27] [   18.938623] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Register MEM_TYPE_PAGE_POOL RxQ-0
+[15:56:27] [   18.939801] ipq5018-gmac-dwmac 39d00000.ethernet eth1: No Safety Features support found
+[15:56:27] [   18.946020] ipq5018-gmac-dwmac 39d00000.ethernet eth1: IEEE 1588-2008 Advanced Timestamp supported
+[15:56:27] [   18.954105] ipq5018-gmac-dwmac 39d00000.ethernet eth1: registered PTP clock
+[15:56:27] [   18.962593] ipq5018-gmac-dwmac 39d00000.ethernet eth1: configuring for fixed/2500base-x link mode
+[15:56:27] [   18.972101] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Up - 2.5Gbps/Full - flow control rx/tx
+[15:56:27] [   18.980127] rtl8365mb-mdio 90000.mdio-1:1d lan1: configuring for phy/gmii link mode
+[15:56:27] [   19.002325] br-lan: port 1(lan1) entered blocking state
+[15:56:27] [   19.002393] br-lan: port 1(lan1) entered disabled state
+[15:56:27] [   19.006667] rtl8365mb-mdio 90000.mdio-1:1d lan1: entered allmulticast mode
+[15:56:27] [   19.011611] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered allmulticast mode
+[15:56:27] [   19.024090] rtl8365mb-mdio 90000.mdio-1:1d lan1: entered promiscuous mode
+[15:56:27] [   19.026114] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered promiscuous mode
+[15:56:27] [   19.068256] rtl8365mb-mdio 90000.mdio-1:1d lan2: configuring for phy/gmii link mode
+[15:56:27] [   19.079794] br-lan: port 2(lan2) entered blocking state
+[15:56:27] [   19.079860] br-lan: port 2(lan2) entered disabled state
+[15:56:27] [   19.083905] rtl8365mb-mdio 90000.mdio-1:1d lan2: entered allmulticast mode
+[15:56:27] [   19.096959] rtl8365mb-mdio 90000.mdio-1:1d lan2: entered promiscuous mode
+[15:56:27] [   19.123767] rtl8365mb-mdio 90000.mdio-1:1d lan3: configuring for phy/gmii link mode
+[15:56:27] [   19.137961] br-lan: port 3(lan3) entered blocking state
+[15:56:27] [   19.138028] br-lan: port 3(lan3) entered disabled state
+[15:56:27] [   19.142076] rtl8365mb-mdio 90000.mdio-1:1d lan3: entered allmulticast mode
+[15:56:27] [   19.174144] rtl8365mb-mdio 90000.mdio-1:1d lan3: entered promiscuous mode
+[15:56:27] [   19.209654] rtl8365mb-mdio 90000.mdio-1:1d wan: configuring for phy/gmii link mode
+[15:56:27] [   19.230324] br-lan: port 4(wan) entered blocking state
+[15:56:27] [   19.230400] br-lan: port 4(wan) entered disabled state
+[15:56:27] [   19.234706] rtl8365mb-mdio 90000.mdio-1:1d wan: entered allmulticast mode
+[15:56:27] [   19.249644] rtl8365mb-mdio 90000.mdio-1:1d wan: entered promiscuous mode
+[15:56:29] [   21.120696] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Up - 1Gbps/Full - flow control off
+[15:56:29] [   21.120958] br-lan: port 1(lan1) entered blocking state
+[15:56:31] [   23.454108] br-lan: port 1(lan1) entered learning state
+[15:56:31] [   23.454349] br-lan: port 1(lan1) entered forwarding state
+[15:56:33] [   25.306916] br-lan: port 5(phy0-ap0) entered blocking state
+[15:56:33] [   25.307001] br-lan: port 5(phy0-ap0) entered disabled state
+[15:56:33] [   25.311509] ath11k c000000.wifi phy0-ap0: entered allmulticast mode
+[15:56:33] [   25.317524] ath11k c000000.wifi phy0-ap0: entered promiscuous mode
+[15:56:36] [   27.768871] br-lan: port 5(phy0-ap0) entered blocking state
+[15:56:56] 
+[15:56:56] 
+[15:56:56] U-Boot 2016.01 (Sep 20 2024 - 11:15:06 +0800)
+[15:56:56] 
+[15:56:56] DRAM:  smem ram ptable found: ver: 1 len: 4
+[15:56:56] 256 MiB
+[15:56:56] USB: Node Not found, skipping initialization
+[15:56:56] NAND:  QPIC controller support serial NAND
+[15:56:56] ID = 7f7f11c8
+[15:56:56] Vendor = c8
+[15:56:56] Device = 11
+[15:56:56] Serial Nand Device Found With ID : 0xc8 0x11
+[15:56:56] Serial NAND device Manufacturer:F50D1G41LB(2M)
+[15:56:56] Device Size:128 MiB, Page size:2048, Spare Size:64, ECC:4-bit
+[15:56:56] SF: Unsupported flash IDs: manuf 00, jedec 0000, ext_jedec 0000
+[15:56:56] ipq_spi: SPI Flash not found (bus/cs/speed/mode) = (0/0/48000000/0)
+[15:56:56] 128 MiB
+[15:56:56] MMC:   sdhci: Node Not found, skipping initialization
+[15:56:56] 
+[15:56:56] PCI0 is not defined in the device tree
+[15:56:56] PCI1 is not defined in the device tree
+[15:56:56] In:    serial@78AF000
+[15:56:56] Out:   serial@78AF000
+[15:56:56] Err:   serial@78AF000
+[15:56:56] machid: 8040000
+[15:56:56] eth0 MAC Address from ART is not valid
+[15:56:56] eth1 MAC Address from ART is not valid
+[15:56:56] led_gpio init done~
+[15:56:56] button_init done~
+[15:56:56] Hit any key to stop autoboot:  1  0 
+[15:56:58] -----------------key 14 addr 0x0100e004 val 0x1
+[15:56:58] Find no boot alter flag!
+[15:56:58] ubi0: attaching mtd1
+[15:56:58] ubi0: scanning is finished
+[15:56:58] ubi0: attached mtd1 (name "mtd=0", size 42 MiB)
+[15:56:58] ubi0: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+[15:56:58] ubi0: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+[15:56:58] ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+[15:56:58] ubi0: good PEBs: 336, bad PEBs: 0, corrupted PEBs: 0
+[15:56:58] ubi0: user volume: 3, internal volumes: 1, max. volumes count: 128
+[15:56:58] ubi0: max/mean erase counter: 6/4, WL threshold: 4096, image sequence number: 941314743
+[15:56:58] ubi0: available PEBs: 0, total reserved PEBs: 336, PEBs reserved for bad PEB handling: 20
+[15:56:58] Read 0 bytes from volume kernel to 44000000
+[15:56:58] No size specified -> Using max size (11173888)
+[15:56:58] ## Loading kernel from FIT Image at 44000000 ...
+[15:56:59]    Using 'config@mp02.1' configuration
+[15:56:59]    Trying 'kernel-1' kernel subimage
+[15:56:59]      Description:  ARM64 OpenWrt Linux-6.18.64
+[15:56:59]      Type:         Kernel Image
+[15:56:59]      Compression:  lzma compressed
+[15:56:59]      Data Start:   0x440000e8
+[15:56:59]      Data Size:    11116675 Bytes = 10.6 MiB
+[15:56:59]      Architecture: AArch64
+[15:56:59]      OS:           Linux
+[15:56:59]      Load Address: 0x41000000
+[15:56:59]      Entry Point:  0x41000000
+[15:56:59]      Hash algo:    crc32
+[15:56:59]      Hash value:   ef52307e
+[15:56:59]      Hash algo:    sha1
+[15:56:59]      Hash value:   1b35d1dc4b5547a926cc90909dfc1b95ed42d690
+[15:56:59]    Verifying Hash Integrity ... crc32+ sha1+ OK
+[15:57:00] ## Loading fdt from FIT Image at 44000000 ...
+[15:57:00]    Using 'config@mp02.1' configuration
+[15:57:00]    Trying 'fdt-1' fdt subimage
+[15:57:00]      Description:  ARM64 OpenWrt mercusys_mr80x-v2 device tree blob
+[15:57:00]      Type:         Flat Device Tree
+[15:57:00]      Compression:  uncompressed
+[15:57:00]      Data Start:   0x44a9a2b0
+[15:57:00]      Data Size:    25540 Bytes = 24.9 KiB
+[15:57:00]      Architecture: AArch64
+[15:57:00]      Hash algo:    crc32
+[15:57:00]      Hash value:   9beb1e7e
+[15:57:00]      Hash algo:    sha1
+[15:57:00]      Hash value:   29713d12c2d508d5cbf5888fc42db76100543524
+[15:57:00]    Verifying Hash Integrity ... crc32+ sha1+ OK
+[15:57:00]    Booting using the fdt blob at 0x44a9a2b0
+[15:57:00]    Uncompressing Kernel Image ... OK
+[15:57:03]    Loading Device Tree to 4a3f6000, end 4a3ff3c3 ... OK
+[15:57:03] fdt_fixup_qpic: QPIC: unable to find node '/soc/qpic-nand@79b0000'
+[15:57:03] Could not find PCI in device tree
+[15:57:03] Could not find PCI in device tree
+[15:57:03] Using machid 0x8040000 from environment
+[15:57:03] 
+[15:57:03] Starting kernel ...
+[15:57:03] 
+[15:57:03] Jumping to AARCH64 kernel via monitor
+[15:57:03] [    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51af8014]
+[15:57:04] [    0.000000] Linux version 6.18.64 (builder@buildvm) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 15.3.0 toolchain-97227fbed8) 15.3.0, GNU ld (GNU Binutils) 2.46.1) #0 SMP Thu Dec  3 20:10:38 2026
+[15:57:04] [    0.000000] Machine model: MERCUSYS MR80X v2
+[15:57:04] [    0.000000] OF: reserved mem: 0x000000004a400000..0x000000004a7fffff (4096 KiB) nomap non-reusable tz_apps@4a400000
+[15:57:04] [    0.000000] OF: reserved mem: 0x000000004a800000..0x000000004a9fffff (2048 KiB) nomap non-reusable bootloader@4a800000
+[15:57:04] [    0.000000] OF: reserved mem: 0x000000004aa00000..0x000000004aafffff (1024 KiB) nomap non-reusable sbl@4aa00000
+[15:57:04] [    0.000000] OF: reserved mem: 0x000000004ab00000..0x000000004abfffff (1024 KiB) nomap non-reusable smem@4ab00000
+[15:57:04] [    0.000000] OF: reserved mem: 0x000000004ac00000..0x000000004adfffff (2048 KiB) nomap non-reusable tz@4ac00000
+[15:57:04] [    0.000000] OF: reserved mem: 0x000000004b000000..0x000000004dffffff (49152 KiB) nomap non-reusable wcss@4b000000
+[15:57:04] [    0.000000] Zone ranges:
+[15:57:04] [    0.000000]   DMA      [mem 0x0000000040000000-0x000000004fffffff]
+[15:57:04] [    0.000000]   DMA32    empty
+[15:57:04] [    0.000000]   Normal   empty
+[15:57:04] [    0.000000] Movable zone start for each node
+[15:57:04] [    0.000000] Early memory node ranges
+[15:57:04] [    0.000000]   node   0: [mem 0x0000000040000000-0x000000004a3fffff]
+[15:57:04] [    0.000000]   node   0: [mem 0x000000004a400000-0x000000004adfffff]
+[15:57:04] [    0.000000]   node   0: [mem 0x000000004ae00000-0x000000004affffff]
+[15:57:04] [    0.000000]   node   0: [mem 0x000000004b000000-0x000000004dffffff]
+[15:57:04] [    0.000000]   node   0: [mem 0x000000004e000000-0x000000004fffffff]
+[15:57:04] [    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000004fffffff]
+[15:57:04] [    0.000000] psci: probing for conduit method from DT.
+[15:57:04] [    0.000000] psci: PSCIv1.0 detected in firmware.
+[15:57:04] [    0.000000] psci: Using standard PSCI v0.2 function IDs
+[15:57:04] [    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[15:57:04] [    0.000000] psci: SMC Calling Convention v1.0
+[15:57:04] [    0.000000] psci: OSI mode supported.
+[15:57:04] [    0.000000] psci: [Firmware Bug]: failed to set PC mode: -1
+[15:57:04] [    0.000000] percpu: Embedded 20 pages/cpu s44376 r8192 d29352 u81920
+[15:57:04] [    0.000000] Detected VIPT I-cache on CPU0
+[15:57:04] [    0.000000] CPU features: detected: Spectre-v4
+[15:57:04] [    0.000000] alternatives: applying boot alternatives
+[15:57:04] [    0.000000] Kernel command line: ubi.mtd=rootfs root=mtd:ubi_rootfs rootfstype=squashfs rootwait root=/dev/ubiblock0_1 swiotlb=1 coherent_pool=2M
+[15:57:04] [    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[15:57:04] [    0.000000] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[15:57:04] [    0.000000] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[15:57:04] [    0.000000] software IO TLB: area num 2.
+[15:57:04] [    0.000000] software IO TLB: SWIOTLB bounce buffer size roundup to 0MB
+[15:57:04] [    0.000000] software IO TLB: mapped [mem 0x000000004fe63000-0x000000004fee3000] (0MB)
+[15:57:04] [    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 65536
+[15:57:04] [    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[15:57:04] [    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[15:57:04] [    0.000000] rcu: Hierarchical RCU implementation.
+[15:57:04] [    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=4 to nr_cpu_ids=2.
+[15:57:04] [    0.000000] 	Tracing variant of Tasks RCU enabled.
+[15:57:04] [    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[15:57:04] [    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[15:57:04] [    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[15:57:04] [    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[15:57:04] [    0.000000] Root IRQ handler: gic_handle_irq
+[15:57:04] [    0.000000] GICv2m: range[mem 0x0b00a000-0x0b00aff7], SPI[448:479]
+[15:57:04] [    0.000000] GICv2m: range[mem 0x0b00b000-0x0b00bff7], SPI[480:511]
+[15:57:04] [    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[15:57:04] [    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[15:57:04] [    0.000000] arch_timer: cp15 timer running at 24.00MHz (virt).
+[15:57:04] [    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[15:57:04] [    0.000001] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[15:57:04] [    0.000168] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=240000)
+[15:57:04] [    0.000187] pid_max: default: 32768 minimum: 301
+[15:57:04] [    0.004435] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[15:57:04] [    0.004455] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[15:57:04] [    0.015796] rcu: Hierarchical SRCU implementation.
+[15:57:04] [    0.015811] rcu: 	Max phase no-delay instances is 1000.
+[15:57:04] [    0.016406] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[15:57:04] [    0.016985] smp: Bringing up secondary CPUs ...
+[15:57:04] [    0.018080] Detected VIPT I-cache on CPU1
+[15:57:04] [    0.018247] CPU1: Booted secondary processor 0x0000000001 [0x51af8014]
+[15:57:04] [    0.018447] smp: Brought up 1 node, 2 CPUs
+[15:57:04] [    0.018466] SMP: Total of 2 processors activated.
+[15:57:04] [    0.018470] CPU: All CPU(s) started at EL1
+[15:57:04] [    0.018477] CPU features: detected: 32-bit EL0 Support
+[15:57:04] [    0.018484] CPU features: detected: CRC32 instructions
+[15:57:04] [    0.018551] alternatives: applying system-wide alternatives
+[15:57:04] [    0.018819] CPU features: emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching
+[15:57:04] [    0.019116] Memory: 174152K/262144K available (9280K kernel code, 918K rwdata, 3032K rodata, 7488K init, 281K bss, 86352K reserved, 0K cma-reserved)
+[15:57:04] [    0.025896] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[15:57:04] [    0.025976] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[15:57:04] [    0.026092] 27472 pages in range for non-PLT usage
+[15:57:04] [    0.026101] 518992 pages in range for PLT usage
+[15:57:04] [    0.028439] pinctrl core: initialized pinctrl subsystem
+[15:57:04] [    0.033857] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[15:57:04] [    0.034953] DMA: preallocated 2048 KiB GFP_KERNEL pool for atomic allocations
+[15:57:04] [    0.035264] DMA: preallocated 2048 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[15:57:04] [    0.035563] DMA: preallocated 2048 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[15:57:04] [    0.036164] thermal_sys: Registered thermal governor 'step_wise'
+[15:57:04] [    0.036330] cpuidle: using governor menu
+[15:57:04] [    0.036685] ASID allocator initialised with 65536 entries
+[15:57:04] [    0.041461] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@9b000
+[15:57:04] [    0.041494] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[15:57:04] [    0.041514] /soc@0/clock-controller@9b000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[15:57:04] [    0.041612] /soc@0/clock-controller@1800000: Fixed dependency cycle(s) with /soc@0/ethernet-pcs@98000
+[15:57:04] [    0.041690] /soc@0/interrupt-controller@b000000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@b000000
+[15:57:04] [    0.042513] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@9b000
+[15:57:04] [    0.042538] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[15:57:04] [    0.042724] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@9b000
+[15:57:04] [    0.042863] /soc@0/clock-controller@9b000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[15:57:04] [    0.046875] /soc@0/clock-controller@9b000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[15:57:04] [    0.046972] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[15:57:04] [    0.047215] /soc@0/clock-controller@1800000: Fixed dependency cycle(s) with /soc@0/ethernet-pcs@98000
+[15:57:04] [    0.079835] SCSI subsystem initialized
+[15:57:04] [    0.080199] usbcore: registered new interface driver usbfs
+[15:57:04] [    0.080255] usbcore: registered new interface driver hub
+[15:57:04] [    0.080337] usbcore: registered new device driver usb
+[15:57:04] [    0.080413] pps_core: LinuxPPS API ver. 1 registered
+[15:57:04] [    0.080420] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[15:57:04] [    0.080441] PTP clock support registered
+[15:57:04] [    0.080876] qcom_scm: convention: smc arm 64
+[15:57:04] [    0.083856] clocksource: Switched to clocksource arch_sys_counter
+[15:57:04] [    0.088302] NET: Registered PF_INET protocol family
+[15:57:04] [    0.088722] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[15:57:04] [    0.090838] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+[15:57:04] [    0.090881] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[15:57:04] [    0.090926] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[15:57:04] [    0.090963] TCP bind hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[15:57:04] [    0.091045] TCP: Hash tables configured (established 2048 bind 2048)
+[15:57:04] [    0.091505] MPTCP token hash table entries: 256 (order: 1, 6144 bytes, linear)
+[15:57:04] [    0.091717] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+[15:57:04] [    0.091762] UDP-Lite hash table entries: 256 (order: 2, 16384 bytes, linear)
+[15:57:04] [    0.092375] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[15:57:04] [    0.092462] PCI: CLS 0 bytes, default 64
+[15:57:04] [    0.108491] workingset: timestamp_bits=46 max_order=16 bucket_order=0
+[15:57:04] [    0.109403] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[15:57:04] [    0.109422] jffs2: version 2.2 (NAND) (SUMMARY) (LZMA) (RTIME) (CMODE_PRIORITY) (c) 2001-2006 Red Hat, Inc.
+[15:57:04] [    0.242473] Serial: 8250/16550 driver, 2 ports, IRQ sharing disabled
+[15:57:04] [    0.244334] msm_serial 78af000.serial: msm_serial: detected port #0
+[15:57:04] [    0.244561] msm_serial 78af000.serial: uartclk = 1843199
+[15:57:04] [    0.246570] 78af000.serial: ttyMSM0 at MMIO 0x78af000 (irq = 19, base_baud = 115199) is a MSM
+[15:57:04] [    0.246769] msm_serial: console setup on port #0
+[15:57:04] [    0.246927] printk: legacy console [ttyMSM0] enabled
+[15:57:04] [    1.105869] msm_serial: driver initialized
+[15:57:04] [    1.120425] loop: module loaded
+[15:57:04] [    1.125112] spi-nand spi0.0: ESMT SPI NAND was found.
+[15:57:04] [    1.125164] spi-nand spi0.0: 128 MiB, block size: 128 KiB, page size: 2048, OOB size: 64
+[15:57:05] [    1.281195] ipq5018-gmac-dwmac 39c00000.ethernet: IRQ eth_wake_irq not found
+[15:57:05] [    1.281267] ipq5018-gmac-dwmac 39c00000.ethernet: IRQ sfty not found
+[15:57:05] [    1.288276] ipq5018-gmac-dwmac 39c00000.ethernet: User ID: 0x11, Synopsys ID: 0x37
+[15:57:05] [    1.293684] ipq5018-gmac-dwmac 39c00000.ethernet: 	DWMAC1000
+[15:57:05] [    1.301119] ipq5018-gmac-dwmac 39c00000.ethernet: DMA HW capability register supported
+[15:57:05] [    1.307007] ipq5018-gmac-dwmac 39c00000.ethernet: RX Checksum Offload Engine supported
+[15:57:05] [    1.314635] ipq5018-gmac-dwmac 39c00000.ethernet: COE Type 2
+[15:57:05] [    1.322491] ipq5018-gmac-dwmac 39c00000.ethernet: TX Checksum insertion supported
+[15:57:05] [    1.328329] ipq5018-gmac-dwmac 39c00000.ethernet: Wake-Up On Lan supported
+[15:57:05] [    1.335715] ipq5018-gmac-dwmac 39c00000.ethernet: Enhanced/Alternate descriptors
+[15:57:05] [    1.342456] ipq5018-gmac-dwmac 39c00000.ethernet: Enabled extended descriptors
+[15:57:05] [    1.350027] ipq5018-gmac-dwmac 39c00000.ethernet: Ring mode enabled
+[15:57:05] [    1.357055] ipq5018-gmac-dwmac 39c00000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[15:57:05] [    1.363230] ipq5018-gmac-dwmac 39c00000.ethernet: device MAC address 66:b5:a4:xx:xx:xx
+[15:57:05] [    1.374545] ipq5018-gmac-dwmac 39d00000.ethernet: IRQ eth_wake_irq not found
+[15:57:05] [    1.379623] ipq5018-gmac-dwmac 39d00000.ethernet: IRQ sfty not found
+[15:57:05] [    1.387765] ipq5018-gmac-dwmac 39d00000.ethernet: User ID: 0x11, Synopsys ID: 0x37
+[15:57:05] [    1.393162] ipq5018-gmac-dwmac 39d00000.ethernet: 	DWMAC1000
+[15:57:05] [    1.400570] ipq5018-gmac-dwmac 39d00000.ethernet: DMA HW capability register supported
+[15:57:05] [    1.406372] ipq5018-gmac-dwmac 39d00000.ethernet: RX Checksum Offload Engine supported
+[15:57:05] [    1.414098] ipq5018-gmac-dwmac 39d00000.ethernet: COE Type 2
+[15:57:05] [    1.421969] ipq5018-gmac-dwmac 39d00000.ethernet: TX Checksum insertion supported
+[15:57:05] [    1.427799] ipq5018-gmac-dwmac 39d00000.ethernet: Wake-Up On Lan supported
+[15:57:05] [    1.435183] ipq5018-gmac-dwmac 39d00000.ethernet: Enhanced/Alternate descriptors
+[15:57:05] [    1.441937] ipq5018-gmac-dwmac 39d00000.ethernet: Enabled extended descriptors
+[15:57:05] [    1.449498] ipq5018-gmac-dwmac 39d00000.ethernet: Ring mode enabled
+[15:57:05] [    1.456527] ipq5018-gmac-dwmac 39d00000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[15:57:05] [    1.462709] ipq5018-gmac-dwmac 39d00000.ethernet: device MAC address 46:a2:a2:xx:xx:xx
+[15:57:05] [    1.473545] i2c_dev: i2c /dev entries driver
+[15:57:05] [    1.484231] sdhci: Secure Digital Host Controller Interface driver
+[15:57:05] [    1.484288] sdhci: Copyright(c) Pierre Ossman
+[15:57:05] [    1.489503] sdhci-pltfm: SDHCI platform and OF driver helper
+[15:57:05] [    1.494385] qcom_rng e3000.rng: TRNG support not detected
+[15:57:05] [    1.501023] clocksource: arch_mmio_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[15:57:05] [    1.505008] arch-timer-mmio b120000.timer: mmio timer running at 24.00MHz (virt)
+[15:57:05] [    1.518161] remoteproc remoteproc0: releasing cd00000.remoteproc
+[15:57:05] [    1.527033] NET: Registered PF_INET6 protocol family
+[15:57:05] [    1.532135] Segment Routing with IPv6
+[15:57:05] [    1.534418] In-situ OAM (IOAM) with IPv6
+[15:57:05] [    1.537881] NET: Registered PF_PACKET protocol family
+[15:57:05] [    1.542185] 8021q: 802.1Q VLAN Support v1.8
+[15:57:05] [    1.593544] spi-nand spi0.0: ESMT SPI NAND was found.
+[15:57:05] [    1.593592] spi-nand spi0.0: 128 MiB, block size: 128 KiB, page size: 2048, OOB size: 64
+[15:57:05] [    1.606589] 16 qcomsmem partitions found on MTD device spi0.0
+[15:57:05] [    1.606647] Creating 16 MTD partitions on "spi0.0":
+[15:57:05] [    1.611392] 0x000000000000-0x000000080000 : "0:sbl1"
+[15:57:05] [    1.619861] 0x000000080000-0x000000100000 : "0:mibib"
+[15:57:05] [    1.623451] 0x000000100000-0x000000140000 : "0:bootconfig"
+[15:57:05] [    1.628083] 0x000000140000-0x000000180000 : "0:bootconfig1"
+[15:57:05] [    1.633356] 0x000000180000-0x000000280000 : "0:qsee"
+[15:57:05] [    1.640210] 0x000000280000-0x0000002c0000 : "0:devcfg"
+[15:57:05] [    1.644168] 0x0000002c0000-0x000000300000 : "0:cdt"
+[15:57:05] [    1.648840] 0x000000300000-0x000000380000 : "0:appsblenv"
+[15:57:05] [    1.654295] 0x000000380000-0x0000004c0000 : "0:appsbl"
+[15:57:05] [    1.661066] 0x0000004c0000-0x0000005c0000 : "0:art"
+[15:57:05] [    1.666977] 0x0000005c0000-0x000000640000 : "0:training"
+[15:57:05] [    1.669499] 0x000000640000-0x000003040000 : "rootfs"
+[15:57:05] [    1.748308] mtd: setting mtd11 (rootfs) as root device
+[15:57:05] [    1.749074] mtdsplit: no squashfs found in "rootfs"
+[15:57:05] [    1.752430] 0x000003040000-0x000005a40000 : "rootfs_1"
+[15:57:05] [    1.831927] 0x000005a40000-0x000006280000 : "tp_data"
+[15:57:05] [    1.847873] 0x000006280000-0x0000066c0000 : "radio"
+[15:57:05] [    1.856736] 0x0000066c0000-0x000006740000 : "data"
+[15:57:05] [    1.874884] cpufreq: cpufreq_policy_online: CPU0: Running at unlisted initial frequency: 799999 kHz, changing to: 1008000 kHz
+[15:57:05] [    1.877656] remoteproc remoteproc0: cd00000.remoteproc is available
+[15:57:05] [    1.885413] qcom-q6-mpd cd00000.remoteproc: pd-1 node found
+[15:57:05] [    1.892767] remoteproc remoteproc1: pd-1 is available
+[15:57:05] [    1.896987] qcom-q6-mpd cd00000.remoteproc: pd-2 node found
+[15:57:05] [    1.903413] remoteproc remoteproc2: pd-2 is available
+[15:57:05] [    1.907602] qcom-q6-mpd cd00000.remoteproc: pd-3 node found
+[15:57:05] [    1.914280] remoteproc remoteproc3: pd-3 is available
+[15:57:05] [    1.919744] ubi0: attaching mtd11
+[15:57:06] [    2.292889] ubi0: scanning is finished
+[15:57:06] [    2.344963] ubi0: attached mtd11 (name "rootfs", size 42 MiB)
+[15:57:06] [    2.345036] ubi0: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+[15:57:06] [    2.349725] ubi0: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+[15:57:06] [    2.356544] ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+[15:57:06] [    2.363353] ubi0: good PEBs: 336, bad PEBs: 0, corrupted PEBs: 0
+[15:57:06] [    2.370147] ubi0: user volume: 3, internal volumes: 1, max. volumes count: 128
+[15:57:06] [    2.376395] ubi0: max/mean erase counter: 6/4, WL threshold: 4096, image sequence number: 941314743
+[15:57:06] [    2.383407] ubi0: available PEBs: 0, total reserved PEBs: 336, PEBs reserved for bad PEB handling: 20
+[15:57:06] [    2.392392] ubi0: background thread "ubi_bgt0d" started, PID 59�[    2.413157] Freeing unused kernel memory: 7488K
+[15:57:06] [    2.413305] Run /init as init process
+[15:57:06] [    2.791717] init: Console is alive
+[15:57:06] [    2.792103] init: - watchdog -
+[15:57:06] [    2.802479] kmodloader: loading kernel modules from /etc/modules-boot.d/*
+[15:57:06] [    2.811859] gpio_button_hotplug: loading out-of-tree module taints kernel.
+[15:57:06] [    2.964721] rtl8365mb-mdio 90000.mdio-1:1d: found an RTL8367S switch
+[15:57:07] [    4.081187] rtl8365mb-mdio 90000.mdio-1:1d: missing child interrupt-controller node
+[15:57:07] [    4.081237] rtl8365mb-mdio 90000.mdio-1:1d: no interrupt support
+[15:57:07] [    4.362897] rtl8365mb-mdio 90000.mdio-1:1d: configuring for fixed/2500base-x link mode
+[15:57:08] [    4.475143] rtl8365mb-mdio 90000.mdio-1:1d wan (uninitialized): PHY [90000.mdio-1:1d:user_mii:00] driver [RTL8365MB-VC Gigabit Ethernet] (irq=POLL)
+[15:57:08] [    4.475568] rtl8365mb-mdio 90000.mdio-1:1d: Link is Up - 2.5Gbps/Full - flow control off
+[15:57:08] [    4.498424] rtl8365mb-mdio 90000.mdio-1:1d lan1 (uninitialized): PHY [90000.mdio-1:1d:user_mii:01] driver [RTL8365MB-VC Gigabit Ethernet] (irq=POLL)
+[15:57:08] [    4.508925] rtl8365mb-mdio 90000.mdio-1:1d lan2 (uninitialized): PHY [90000.mdio-1:1d:user_mii:02] driver [RTL8365MB-VC Gigabit Ethernet] (irq=POLL)
+[15:57:08] [    4.521203] rtl8365mb-mdio 90000.mdio-1:1d lan3 (uninitialized): PHY [90000.mdio-1:1d:user_mii:03] driver [RTL8365MB-VC Gigabit Ethernet] (irq=POLL)
+[15:57:08] [    4.534517] DSA: tree 0 setup
+[15:57:08] [    4.542905] kmodloader: done loading kernel modules from /etc/modules-boot.d/*
+[15:57:08] [    4.549462] init: - preinit -
+[15:57:08] [    4.758441] ubi1: attaching mtd13
+[15:57:08] [    4.837416] ubi1: scanning is finished
+[15:57:08] [    4.850366] ubi1 warning: ubi_eba_init: cannot reserve enough PEBs for bad PEB handling, reserved 10, need 20
+[15:57:08] [    4.884972] ubi1: attached mtd13 (name "tp_data", size 8 MiB)
+[15:57:08] [    4.885042] ubi1: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+[15:57:08] [    4.889729] ubi1: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+[15:57:08] [    4.896554] ubi1: VID header offset: 2048 (aligned 2048), data offset: 4096
+[15:57:08] [    4.903358] ubi1: good PEBs: 66, bad PEBs: 0, corrupted PEBs: 0
+[15:57:08] [    4.910165] ubi1: user volume: 1, internal volumes: 1, max. volumes count: 128
+[15:57:08] [    4.916049] ubi1: max/mean erase counter: 10/5, WL threshold: 4096, image sequence number: 1395632162
+[15:57:08] [    4.923327] ubi1: available PEBs: 0, total reserved PEBs: 66, PEBs reserved for bad PEB handling: 10
+[15:57:08] [    4.932668] ubi1: background thread "ubi_bgt1d" started, PID 740
+[15:57:08] [    4.951946] UBIFS (ubi1:0): Mounting in unauthenticated mode
+[15:57:08] [    5.028419] UBIFS (ubi1:0): recovery needed
+[15:57:08] [    5.122236] UBIFS (ubi1:0): recovery deferred
+[15:57:08] [    5.122399] UBIFS (ubi1:0): UBIFS: mounted UBI device 1, volume 0, name "tp_data", R/O mode
+[15:57:08] [    5.125632] UBIFS (ubi1:0): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[15:57:08] [    5.133748] UBIFS (ubi1:0): FS size: 5332992 bytes (5 MiB, 42 LEBs), max 66 LEBs, journal size 1396736 bytes (1 MiB, 11 LEBs)
+[15:57:08] [    5.143840] UBIFS (ubi1:0): reserved for root: 0 bytes (0 KiB)
+[15:57:08] [    5.155112] UBIFS (ubi1:0): media format: w4/r0 (latest is w5/r0), UUID 910D4A6D-52F5-492B-8413-A616B134392D, small LPT model
+[15:57:09] [    6.103862] random: crng init done
+[15:57:10] [    6.383082] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Register MEM_TYPE_PAGE_POOL RxQ-0
+[15:57:10] [    6.393942] ipq5018-gmac-dwmac 39d00000.ethernet eth1: No Safety Features support found
+[15:57:10] [    6.396733] ipq5018-gmac-dwmac 39d00000.ethernet eth1: IEEE 1588-2008 Advanced Timestamp supported
+[15:57:10] [    6.401091] ipq5018-gmac-dwmac 39d00000.ethernet eth1: registered PTP clock
+[15:57:10] [    6.409891] ipq5018-gmac-dwmac 39d00000.ethernet eth1: configuring for fixed/2500base-x link mode
+[15:57:10] [    6.752333] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Up - 2.5Gbps/Full - flow control off
+[15:57:10] [    6.753271] rtl8365mb-mdio 90000.mdio-1:1d lan1: configuring for phy/gmii link mode
+[15:57:10] Press the [f] key and hit [enter] to enter failsafe mode
+[15:57:10] Press the [1], [2], [3] or [4] key and hit [enter] to select the debug level
+[15:57:13] [    9.922638] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Up - 1Gbps/Full - flow control off
+[15:57:14] - generating board file -
+[15:57:14] [   11.248833] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Down
+[15:57:14] [   11.260731] procd: - early -
+[15:57:14] [   11.260936] procd: - watchdog -
+[15:57:15] [   11.847969] procd: - watchdog -
+[15:57:15] [   11.848333] procd: - ubus -
+[15:57:15] [   11.903555] procd: - init -
+[15:57:15] Please press Enter to activate this console.
+[15:57:15] [   12.282237] kmodloader: loading kernel modules from /etc/modules.d/*
+[15:57:16] [   12.453310] urngd: v1.0.2 started.
+[15:57:16] [   12.520150] Loading modules backported from Linux version v7.2-0-g8d3ae59288f1
+[15:57:16] [   12.520197] Backport generated by backports.git v5.15.58-1-198-g2580fa90cb79
+[15:57:16] [   12.546945] NET: Registered PF_QIPCRTR protocol family
+[15:57:16] [   12.653995] ath11k c000000.wifi: ipq5018 hw1.0
+[15:57:16] [   12.654070] ath11k c000000.wifi: FW memory mode: 1
+[15:57:16] [   12.736553] remoteproc remoteproc1: powering up pd-1
+[15:57:16] [   12.737829] remoteproc remoteproc1: Booting fw image ath11k/IPQ5018/hw1.0/q6_fw.mdt, size 1820
+[15:57:16] [   12.740625] remoteproc remoteproc0: powering up cd00000.remoteproc
+[15:57:16] [   12.749175] remoteproc remoteproc0: Booting fw image ath11k/IPQ5018/hw1.0/q6_fw.mdt, size 1820
+[15:57:16] [   12.773527] qcom-q6-mpd cd00000.remoteproc: Direct firmware load for ath11k/QCN6122/hw1.0/m3_fw.mdt failed with error -2
+[15:57:16] [   12.773588] qcom-q6-mpd cd00000.remoteproc: Falling back to sysfs fallback for: ath11k/QCN6122/hw1.0/m3_fw.mdt
+[15:57:16] [   12.923527] remoteproc remoteproc0: remote processor cd00000.remoteproc is now up
+[15:57:16] [   12.941978] remoteproc remoteproc1: remote processor pd-1 is now up
+[15:57:16] [   12.945931] kmodloader: done loading kernel modules from /etc/modules.d/*
+[15:57:16] [   12.977734] ath11k c000000.wifi: chip_id 0x0 chip_family 0x4 board_id 0xff soc_id 0xffffffff
+[15:57:16] [   12.977812] ath11k c000000.wifi: fw_version 0x270206d0 fw_build_timestamp 2022-08-04 13:28 fw_build_id WLAN.HK.2.7.0.1-01744-QCAHKSWPL_SILICONZ-1
+[15:57:25] [   21.630337] br-lan: failed to start userspace STP (1024)
+[15:57:25] [   21.634535] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Down
+[15:57:25] [   21.662972] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Register MEM_TYPE_PAGE_POOL RxQ-0
+[15:57:25] [   21.664380] ipq5018-gmac-dwmac 39d00000.ethernet eth1: No Safety Features support found
+[15:57:25] [   21.670194] ipq5018-gmac-dwmac 39d00000.ethernet eth1: IEEE 1588-2008 Advanced Timestamp supported
+[15:57:25] [   21.678304] ipq5018-gmac-dwmac 39d00000.ethernet eth1: registered PTP clock
+[15:57:25] [   21.687093] ipq5018-gmac-dwmac 39d00000.ethernet eth1: configuring for fixed/2500base-x link mode
+[15:57:25] [   21.696655] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Up - 2.5Gbps/Full - flow control off
+[15:57:25] [   21.707909] rtl8365mb-mdio 90000.mdio-1:1d lan1: configuring for phy/gmii link mode
+[15:57:25] [   21.758227] br-lan: port 1(lan1) entered blocking state
+[15:57:25] [   21.758296] br-lan: port 1(lan1) entered disabled state
+[15:57:25] [   21.762339] rtl8365mb-mdio 90000.mdio-1:1d lan1: entered allmulticast mode
+[15:57:25] [   21.767598] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered allmulticast mode
+[15:57:25] [   21.787431] rtl8365mb-mdio 90000.mdio-1:1d lan1: entered promiscuous mode
+[15:57:25] [   21.787491] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered promiscuous mode
+[15:57:25] [   21.887169] rtl8365mb-mdio 90000.mdio-1:1d lan2: configuring for phy/gmii link mode
+[15:57:25] [   21.889683] br-lan: port 2(lan2) entered blocking state
+[15:57:25] [   21.893673] br-lan: port 2(lan2) entered disabled state
+[15:57:25] [   21.899130] rtl8365mb-mdio 90000.mdio-1:1d lan2: entered allmulticast mode
+[15:57:25] [   21.946477] rtl8365mb-mdio 90000.mdio-1:1d lan2: entered promiscuous mode
+[15:57:25] [   22.001181] rtl8365mb-mdio 90000.mdio-1:1d lan3: configuring for phy/gmii link mode
+[15:57:25] [   22.041515] br-lan: port 3(lan3) entered blocking state
+[15:57:25] [   22.041586] br-lan: port 3(lan3) entered disabled state
+[15:57:25] [   22.045800] rtl8365mb-mdio 90000.mdio-1:1d lan3: entered allmulticast mode
+[15:57:25] [   22.056973] rtl8365mb-mdio 90000.mdio-1:1d lan3: entered promiscuous mode
+[15:57:25] [   22.098754] rtl8365mb-mdio 90000.mdio-1:1d wan: configuring for phy/gmii link mode
+[15:57:25] [   22.150873] br-lan: port 4(wan) entered blocking state
+[15:57:25] [   22.150942] br-lan: port 4(wan) entered disabled state
+[15:57:25] [   22.155140] rtl8365mb-mdio 90000.mdio-1:1d wan: entered allmulticast mode
+[15:57:25] [   22.168630] rtl8365mb-mdio 90000.mdio-1:1d wan: entered promiscuous mode
+[15:57:27] [   23.851718] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Up - 1Gbps/Full - flow control off
+[15:57:27] [   23.852047] br-lan: port 1(lan1) entered blocking state
+[15:57:29] [   26.109409] br-lan: port 1(lan1) entered learning state
+[15:57:29] [   26.109644] br-lan: port 1(lan1) entered forwarding state
+[15:57:31] 
+[15:57:31] 
+[15:57:31] 
+[15:57:31] BusyBox v1.38.0 (2026-05-13 02:19:59 UTC) built-in shell (ash)
+[15:57:31] 
+[15:57:31]   _______                     ________        __
+[15:57:31]  |       |.-----.-----.-----.|  |  |  |.----.|  |_
+[15:57:31]  |   -   ||  _  |  -__|     ||  |  |  ||   _||   _|
+[15:57:31]  |_______||   __|_____|__|__||________||__|  |____|
+[15:57:31]           |__| W I R E L E S S   F R E E D O M
+[15:57:31]  -----------------------------------------------------
+[15:57:31]  OpenWrt SNAPSHOT, r0-e2c87fb5
+[15:57:31]  -----------------------------------------------------
+[15:57:31] 
+[15:57:31]  === WARNING! =====================================
+[15:57:31]  There is no root password defined on this device!
+[15:57:31]  Use the "passwd" command to set up a new password
+[15:57:31]  in order to prevent unauthorized SSH logins.
+[15:57:31]  --------------------------------------------------
+[15:57:31] 
+[15:57:31] root@MR80X-AP:~# uci set network.fallback.ipaddr='192.168.1.120'; uci commit net
+[15:57:33] work; service network restart
+[15:57:34] [   30.667826] br-lan: port 1(lan1) entered disabled state
+[15:57:34] [   30.672870] br-lan: port 1(lan1) entered disabled state
+[15:57:34] [   30.674036] br-lan: port 2(lan2) entered disabled state
+[15:57:34] [   30.677635] rtl8365mb-mdio 90000.mdio-1:1d lan1: left allmulticast mode
+[15:57:34] [   30.682321] rtl8365mb-mdio 90000.mdio-1:1d lan1: left promiscuous mode
+[15:57:34] [   30.689218] br-lan: port 1(lan1) entered disabled state
+[15:57:34] [   30.708816] br-lan: port 3(lan3) entered disabled state
+[15:57:34] [   30.709083] br-lan: port 4(wan) entered disabled state
+[15:57:34] [   30.716747] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Down
+[15:57:34] [   30.726226] rtl8365mb-mdio 90000.mdio-1:1d lan2: left allmulticast mode
+[15:57:34] [   30.726307] rtl8365mb-mdio 90000.mdio-1:1d lan2: left promiscuous mode
+[15:57:34] [   30.731917] br-lan: port 2(lan2) entered disabled state
+[15:57:34] [   30.760011] rtl8365mb-mdio 90000.mdio-1:1d lan3: left allmulticast mode
+[15:57:34] [   30.760081] rtl8365mb-mdio 90000.mdio-1:1d lan3: left promiscuous mode
+[15:57:34] [   30.765952] br-lan: port 3(lan3) entered disabled state
+[15:57:34] [   30.791057] rtl8365mb-mdio 90000.mdio-1:1d wan: left allmulticast mode
+[15:57:34] [   30.791141] ipq5018-gmac-dwmac 39d00000.ethernet eth1: left allmulticast mode
+[15:57:34] [   30.796651] rtl8365mb-mdio 90000.mdio-1:1d wan: left promiscuous mode
+[15:57:34] [   30.803720] ipq5018-gmac-dwmac 39d00000.ethernet eth1: left promiscuous mode
+[15:57:34] [   30.810498] br-lan: port 4(wan) entered disabled state
+[15:57:34] [   30.845826] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Down
+[15:57:35] root@MR80X-AP:~# [   32.577013] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Register MEM_TYPE_PAGE_POOL RxQ-0
+[15:57:36] [   32.578224] ipq5018-gmac-dwmac 39d00000.ethernet eth1: No Safety Features support found
+[15:57:36] [   32.584399] ipq5018-gmac-dwmac 39d00000.ethernet eth1: IEEE 1588-2008 Advanced Timestamp supported
+[15:57:36] [   32.592361] ipq5018-gmac-dwmac 39d00000.ethernet eth1: registered PTP clock
+[15:57:36] [   32.601030] ipq5018-gmac-dwmac 39d00000.ethernet eth1: configuring for fixed/2500base-x link mode
+[15:57:36] [   32.612916] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Up - 2.5Gbps/Full - flow control off
+[15:57:36] [   32.626150] rtl8365mb-mdio 90000.mdio-1:1d lan1: configuring for phy/gmii link mode
+[15:57:36] [   32.649761] br-lan: port 1(lan1) entered blocking state
+[15:57:36] [   32.649819] br-lan: port 1(lan1) entered disabled state
+[15:57:36] [   32.654037] rtl8365mb-mdio 90000.mdio-1:1d lan1: entered allmulticast mode
+[15:57:36] [   32.659032] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered allmulticast mode
+[15:57:36] [   32.680631] rtl8365mb-mdio 90000.mdio-1:1d lan1: entered promiscuous mode
+[15:57:36] [   32.680687] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered promiscuous mode
+[15:57:36] [   32.734860] rtl8365mb-mdio 90000.mdio-1:1d lan2: configuring for phy/gmii link mode
+[15:57:36] [   32.777248] br-lan: port 2(lan2) entered blocking state
+[15:57:36] [   32.777311] br-lan: port 2(lan2) entered disabled state
+[15:57:36] [   32.781364] rtl8365mb-mdio 90000.mdio-1:1d lan2: entered allmulticast mode
+[15:57:36] [   32.795647] rtl8365mb-mdio 90000.mdio-1:1d lan2: entered promiscuous mode
+[15:57:36] [   32.815090] rtl8365mb-mdio 90000.mdio-1:1d lan3: configuring for phy/gmii link mode
+[15:57:36] [   32.846975] br-lan: port 3(lan3) entered blocking state
+[15:57:36] [   32.847040] br-lan: port 3(lan3) entered disabled state
+[15:57:36] [   32.851099] rtl8365mb-mdio 90000.mdio-1:1d lan3: entered allmulticast mode
+[15:57:36] [   32.860722] rtl8365mb-mdio 90000.mdio-1:1d lan3: entered promiscuous mode
+[15:57:36] [   32.871974] br-lan: port 1(lan1) entered disabled state
+[15:57:36] [   32.878841] rtl8365mb-mdio 90000.mdio-1:1d wan: configuring for phy/gmii link mode
+[15:57:36] [   32.899539] br-lan: port 4(wan) entered blocking state
+[15:57:36] [   32.899598] br-lan: port 4(wan) entered disabled state
+[15:57:36] [   32.903637] rtl8365mb-mdio 90000.mdio-1:1d wan: entered allmulticast mode
+[15:57:36] [   32.912993] rtl8365mb-mdio 90000.mdio-1:1d wan: entered promiscuous mode
+[15:57:38] [   34.821286] rtl8365mb-mdio 90000.mdio-1:1d lan1: Link is Up - 1Gbps/Full - flow control off
+[15:57:38] [   34.821639] br-lan: port 1(lan1) entered blocking state
+[15:57:41] [   37.576874] br-lan: port 1(lan1) entered learning state
+[15:57:41] [   37.577120] br-lan: port 1(lan1) entered forwarding state

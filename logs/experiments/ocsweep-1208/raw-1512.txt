@@ -1,0 +1,24 @@
+ustawione 1512 MHz, realnie 1.512 GHz, temp 40C
+2K performance run parameters for coremark.
+CoreMark Size    : 666
+Total ticks      : 21634
+Total time (secs): 21.634000
+Iterations/Sec   : 10169.178146
+Iterations       : 220000
+Compiler version : GCC15.3.0
+Compiler flags   : -O2 -mcpu=cortex-a53 static 2 threads
+Parallel PThreads : 2
+Memory location  : Please put data memory location here
+			(e.g. code in flash, data on heap etc)
+seedcrc          : 0xe9f5
+[0]crclist       : 0xe714
+[1]crclist       : 0xe714
+[0]crcmatrix     : 0x1fd7
+[1]crcmatrix     : 0x1fd7
+[0]crcstate      : 0x8e3a
+[1]crcstate      : 0x8e3a
+[0]crcfinal      : 0x33ff
+[1]crcfinal      : 0x33ff
+Correct operation validated. See README.md for run and reporting rules.
+CoreMark 1.0 : 10169.178146 / GCC15.3.0 -O2 -mcpu=cortex-a53 static 2 threads / Heap / 2:PThreads
+temp_po=43000

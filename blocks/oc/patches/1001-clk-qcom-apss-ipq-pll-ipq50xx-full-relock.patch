@@ -1,0 +1,26 @@
+From: MR80X experiments
+Subject: [PATCH] clk: qcom: apss-ipq-pll: reprogram the IPQ50xx Stromer PLL with a full relock
+
+On IPQ50xx (IPQ0509 on the MR80X v2) PLL_UPDATE leaves the A53 PLL at
+its old rate although L_VAL reads back the new value. Switching the PLL
+off, writing L and relocking works (perf: 840, 1104 MHz). EXPERIMENTAL.
+---
+--- a/drivers/clk/qcom/apss-ipq-pll.c
++++ b/drivers/clk/qcom/apss-ipq-pll.c
+@@ -39,7 +39,15 @@
+ 				.fw_name = "xo",
+ 			},
+ 			.num_parents = 1,
+-			.ops = &clk_alpha_pll_stromer_ops,
++			/*
++			 * MR80X OC experiment: the dynamic PLL_UPDATE path of
++			 * clk_alpha_pll_stromer_ops latches L_VAL but the VCO
++			 * keeps running at the old rate on IPQ50xx (tested with
++			 * perf + devmem). Use the full off/program/relock
++			 * sequence of the Stromer Plus ops; the APSS notifier
++			 * (0999) parks the CPUs on GPLL0 meanwhile.
++			 */
++			.ops = &clk_alpha_pll_stromer_plus_ops,
+ 		},
+ 	},
+ };

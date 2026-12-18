@@ -1,0 +1,44 @@
+[16:10:04] ROUTER NIE ODPOWIADA na .120 (od ~9 s)
+[16:11:04] ROUTER WROCIL na .120 (uptime 28 s) po ~51 s
+[16:11:10] LOG: Tue Dec  8 15:11:10 2026 kern.info kernel: [   34.426743] ath11k c000000.wifi phy0-ap0: entered allmulticast mode
+[16:11:10] LOG: Tue Dec  8 15:11:10 2026 kern.info kernel: [   34.432463] ath11k c000000.wifi phy0-ap0: entered promiscuous mode
+[16:11:11] LOG: Tue Dec  8 15:11:11 2026 daemon.notice hostapd: phy0-ap0: AP-ENABLED
+[16:12:12] LOG: Tue Dec  8 15:12:12 2026 daemon.notice hostapd: phy0-ap0: AP-STA-CONNECTED 4a:63:44:xx:xx:xx auth_alg=open
+[16:12:23] ROUTER NIE ODPOWIADA na .120 (od ~9 s)
+[16:16:54] UART: [16:16:54] [  255.387928] remoteproc remoteproc0: stopped remote processor cd00000.remoteproc
+[16:16:54] UART: [16:16:54] [  255.387991] remoteproc remoteproc1: stopped remote processor pd-1
+[16:16:56] UART: [16:16:56] U-Boot 2016.01 (Sep 20 2024 - 11:15:06 +0800)
+[16:17:13] UART: [16:17:13] Starting kernel ...
+[16:17:14] UART: [16:17:14] [    0.000000] Linux version 6.18.66 (builder@buildhost) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 15.3.0 toolchain-97227fbed8) 15.3.0, GNU ld (GNU Binutils) 2.46.1) #0 SMP Thu Dec  3 20:52:17 2026
+[16:17:14] UART: [16:17:14] [    0.000000] OF: reserved mem: 0x000000004b000000..0x000000004dffffff (49152 KiB) nomap non-reusable wcss@4b000000
+[16:17:15] UART: [16:17:14] [    0.000000] psci: [Firmware Bug]: failed to set PC mode: -1
+[16:17:16] UART: [16:17:15] [    1.436992] remoteproc remoteproc0: releasing cd00000.remoteproc
+[16:17:16] UART: [16:17:15] [    1.802455] remoteproc remoteproc0: cd00000.remoteproc is available
+[16:17:16] UART: [16:17:15] [    1.810054] qcom-q6-mpd cd00000.remoteproc: pd-1 node found
+[16:17:16] UART: [16:17:15] [    1.817491] remoteproc remoteproc1: pd-1 is available
+[16:17:16] UART: [16:17:15] [    1.821690] qcom-q6-mpd cd00000.remoteproc: pd-2 node found
+[16:17:16] UART: [16:17:15] [    1.828246] remoteproc remoteproc2: pd-2 is available
+[16:17:16] UART: [16:17:15] [    1.832204] qcom-q6-mpd cd00000.remoteproc: pd-3 node found
+[16:17:16] UART: [16:17:15] [    1.838772] remoteproc remoteproc3: pd-3 is available
+[16:17:16] UART: [16:17:16] [    2.391635] init: - watchdog -
+[16:17:21] UART: [16:17:20] Press the [f] key and hit [enter] to enter failsafe mode
+[16:17:25] UART: [16:17:25] [   11.489511] procd: - watchdog -
+[16:17:26] UART: [16:17:25] [   12.075200] procd: - watchdog -
+[16:17:26] UART: [16:17:26] [   12.787689] Loading modules backported from Linux version v7.2-0-g8d3ae59288f1
+[16:17:26] UART: [16:17:26] [   12.913371] ath11k c000000.wifi: ipq5018 hw1.0
+[16:17:26] UART: [16:17:26] [   12.913424] ath11k c000000.wifi: FW memory mode: 1
+[16:17:26] UART: [16:17:26] [   12.963624] remoteproc remoteproc1: powering up pd-1
+[16:17:26] UART: [16:17:26] [   12.964028] remoteproc remoteproc1: Booting fw image ath11k/IPQ5018/hw1.0/q6_fw.mdt, size 1820
+[16:17:26] UART: [16:17:26] [   12.967686] remoteproc remoteproc0: powering up cd00000.remoteproc
+[16:17:26] UART: [16:17:26] [   12.976145] remoteproc remoteproc0: Booting fw image ath11k/IPQ5018/hw1.0/q6_fw.mdt, size 1820
+[16:17:26] UART: [16:17:26] [   13.001632] qcom-q6-mpd cd00000.remoteproc: Direct firmware load for ath11k/QCN6122/hw1.0/m3_fw.mdt failed with error -2
+[16:17:26] UART: [16:17:26] [   13.001712] qcom-q6-mpd cd00000.remoteproc: Falling back to sysfs fallback for: ath11k/QCN6122/hw1.0/m3_fw.mdt
+[16:17:27] UART: [16:17:27] [   13.168980] remoteproc remoteproc0: remote processor cd00000.remoteproc is now up
+[16:17:27] UART: [16:17:27] [   13.187141] remoteproc remoteproc1: remote processor pd-1 is now up
+[16:17:27] UART: [16:17:27] [   13.222474] ath11k c000000.wifi: chip_id 0x0 chip_family 0x4 board_id 0xff soc_id 0xffffffff
+[16:17:27] UART: [16:17:27] [   13.222552] ath11k c000000.wifi: fw_version 0x270206d0 fw_build_timestamp 2022-08-04 13:28 fw_build_id WLAN.HK.2.7.0.1-01744-QCAHKSWPL_SILICONZ-1
+[16:17:31] UART: [16:17:31] [   17.358599] br-lan: failed to start userspace STP (1024)
+[16:18:30] UART: [16:18:30]  === WARNING! =====================================
+[16:20:02] UART: [16:20:01]                        [  166.987239] remoteproc remoteproc0: stopped remote processor cd00000.remoteproc
+[16:20:02] UART: [16:20:01] [  166.987304] remoteproc remoteproc1: stopped remote processor pd-1
+[16:20:02] UART: [16:20:02] U-Boot 2016.01 (Sep 20 2024 - 11:15:06 +0800)

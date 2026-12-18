@@ -1,0 +1,3 @@
+cpool512: coherent_pool=512K zamiast 2M (+4.5 MiB) + 0829 (mdt_loader: bufory segmentów MPD z GFP_KERNEL,
+żeby Q6 nie potrzebował dużej puli atomowej). Płytki: P2 bez Q6 sprawdzone; P1 z Q6 nowe (ryzyko: Q6/Wi-Fi
+nie wstaje, objaw -12 przy ładowaniu firmware). Krok: mr80x-exp 19.

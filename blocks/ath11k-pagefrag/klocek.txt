@@ -1,0 +1,8 @@
+ath11k-pagefrag: osobny page_frag_cache dla każdego ringu RXDMA ath11k (zwykłe RX i monitor status)
++ idempotentne włączanie/wyłączanie zewnętrznych IRQ (AHB/PCIC). Źródło: openwrt PR #24254 (eisbaw,
+head 2ab272d5, 2026-07), linux-wireless 20260719215817.2468580-1-wabsie@gmail.com. U nas 960/961
+(950/951 zajęte), bez hunka core.c (nasze 951 już wyłącza IRQ w reconfigure_on_crash), include w
+dp_rx.c dopasowany do backports 7.2.
+Cel: "wyciek" RAM przy bezczynnym AP (strony page_frag przypięte przez długo żyjące bufory RX;
+openwrt#19702). Płytki: P1 nowy (nietestowany). Zależy od: nic. Wyklucza się z: nic.
+Pomiar: free+pcp (mr80x-dumbap/memlog.sh) przy AP bez ruchu i z klientami, porównanie z dumbap-best.

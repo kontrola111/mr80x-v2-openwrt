@@ -1,0 +1,2 @@
+narzedzia: /usr/bin/coremark2 (2 wątki, statyczny), /usr/sbin/coretest (iperf3 + obciążenie rdzeni),
+neutralny baner jądra. Płytki: wszystkie (pliki w userspace).

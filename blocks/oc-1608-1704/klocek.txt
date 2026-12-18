@@ -1,0 +1,5 @@
+oc-1608-1704: dwa dodatkowe turbo OPP ponad klocek oc (1104-1512): 1608 MHz (L=67) i 1704 MHz
+(L=71). Zależy od: oc. Powód: właściciel 2026-12-08 po czystym przeglądzie 1008-1512 (wszystko
+validated): "dodajmy 2 progi". Rampa devmem 2026-12-06 padła na 1608 (wtedy zasilacz 5 V/0.6 A,
+niepewne); Overclock (krok 16) miał OPP do 1704, ale bez 1001 zegar realnie się nie zmieniał.
+mr80x-oc widzi je automatycznie. Płytki: P1 (nowy, niezbudowany).

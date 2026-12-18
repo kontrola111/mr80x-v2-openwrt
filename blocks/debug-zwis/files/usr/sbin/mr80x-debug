@@ -1,0 +1,11 @@
+#!/bin/sh
+# mr80x-debug on|off: szczegółowe logi ath11k na konsolę (UART) przed testem klienta Wi-Fi.
+# Maska 0x11a = WMI | DP_HTT | MAC | MGMT. RCU stall po 10 s zamiast 21 s.
+case "$1" in
+on)  echo "${2:-0x11a}" > /sys/module/ath11k/parameters/debug_mask
+     echo 10 > /sys/module/rcupdate/parameters/rcu_cpu_stall_timeout 2>/dev/null
+     dmesg -n 8 ;;
+off) echo 0 > /sys/module/ath11k/parameters/debug_mask; dmesg -n 7 ;;
+esac
+echo "debug_mask=$(cat /sys/module/ath11k/parameters/debug_mask) rcu_stall=$(cat /sys/module/rcupdate/parameters/rcu_cpu_stall_timeout 2>/dev/null)s"
+sysctl kernel.watchdog_thresh kernel.softlockup_panic kernel.hardlockup_panic kernel.panic_on_rcu_stall 2>&1

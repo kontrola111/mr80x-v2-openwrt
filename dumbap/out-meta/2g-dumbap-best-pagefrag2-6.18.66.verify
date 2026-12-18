@@ -1,0 +1,51 @@
+itb: 14186496 B sha256 7d05e1260900e866992c57ed28ec27fae2c168a311118912788e3272ae28ab16
+kernel: linux-6.18.66
+ecc: nand-ecc-strength = <0x04>
+boot-args: boot-args = <0x01 0x04 0x03 0x0f 0x00 0x00 0x02 0x04 0x02 0x1b 0x00 0x00>
+q6_region: reg = <0x00 0x4b000000 0x00 0x3000000>
+phy-mode:       2 phy-mode = "2500base-x"       1 phy-mode = "sgmii" 
+wifi@c000000: status = "okay"
+wifi@b00a040: status = "disabled"
+userpd: pd-1 { pd-2 { pd-3 { 
+#define DP_TX_COMP_RING_SIZE 24576
+#define DP_RXDMA_BUF_RING_SIZE 4096
+#define DP_RXDMA_MONITOR_BUF_RING_SIZE 128
+#define DP_RXDMA_MONITOR_DST_RING_SIZE 128
+kernel IPv6: # CONFIG_IPV6 is not set
+kernel DEBUG_FS/KALLSYMS: CONFIG_KALLSYMS=y CONFIG_DEBUG_FS=y 
+board-2.bin md5: 19d9c82a434bc7140674f06f5e6b13ad
+variant: 2g-dumbap-best-pagefrag2-6.18.66
+modules.conf: options ath11k frame_mode=2
+  jest:  /usr/sbin/hostapd
+  jest:  /usr/sbin/wpa_supplicant
+  jest:  /usr/bin/apk
+  jest:  /www/luci-static/resources/view/package-manager.js
+  jest:  /usr/sbin/irqbalance
+  jest:  /usr/sbin/uhttpd
+  jest:  /usr/sbin/px5g
+  brak:  /etc/init.d/zram
+  brak:  /usr/sbin/dnsmasq
+  brak:  /sbin/odhcp6c
+  brak:  /usr/sbin/odhcpd
+  jest:  luci-app-irqbalance
+rootfs: 31928 KiB
+== q6-48m
+q6_region: reg = <0x00 0x4b000000 0x00 0x3000000> (oczekiwane 0x3000000)
+== pause
+pause: 2 (oczekiwane 2)
+== oc
+OPP turbo-mode: 5 (oczekiwane >= 5)
+1001 relock: 2 (oczekiwane 2)
+0999 gpll0 w apss-ipq6018.c: 4
+jest: /usr/bin/perf
+jest: /usr/sbin/mr80x-oc
+== cpool512
+bootargs: coherent_pool=512K
+0829 mdt_loader: GFP_KERNEL 4, GFP_DMA 0 (oczekiwane GFP_DMA 0)
+== narzedzia
+jest: /usr/bin/coremark2
+jest: /usr/sbin/coretest
+baner: Linux version 6.18.66 (builder@buildhost) (aarch64-openwrt-linux-musl-
+== ath11k-pagefrag
+dp.h frag_cache: 1 (oczekiwane 1), alloc z ringu: 2 (oczekiwane 2), drain: 1 (oczekiwane 1), ahb enable w bloku napi: 1 (oczekiwane 1)
+ath11k.ko nowszy niż dp_rx.c: OK

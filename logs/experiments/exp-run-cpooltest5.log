@@ -1,0 +1,20 @@
+id: cpooltest5  drzewo: /home/claude/openwrt-exp-upstream @ a396f385  kernel: linux-6.18.66
+DTB w .itb: zgodny
+bootargs-append: bootargs-append = " root=/dev/ubiblock0_1 coherent_pool=512K"
+notifier IPQ5018 (OC): 0
+turbo OPP: 0  nss node: 0
+status: wifi@c000000 "disabled"; remoteproc@cd00000 "disabled"; wifi@b00a040 "disabled"; 
+nss reserved: 
+brak: /usr/sbin/mr80x-oc
+jest: /usr/bin/apk
+jest: /usr/sbin/uhttpd
+jest: /usr/sbin/px5g
+jest: /www/luci-static/resources/view/package-manager.js
+jest: /usr/sbin/dnsmasq
+jest: /sbin/fw4
+brak: /lib/firmware/qca-nss0-retail.bin
+brak: /etc/init.d/nss
+jest: /etc/modules.conf
+jest: libustream-ssl.so
+sha256: b3eb581bbf289cc13cd97ad16d5085a1d3359a9d6aa2388e81a4a51ece51bdb1  rozmiar: 10237876
+OK cpooltest5

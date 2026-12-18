@@ -1,0 +1,110 @@
+#!/bin/sh
+# MR80X v2 CPU overclock helper (EXPERIMENTAL, see the mr80x-v2-overclock README).
+#   mr80x-oc list            available frequencies, current state, temperature
+#   mr80x-oc set <MHz>       enable boost and pin both cores to <MHz>
+#   mr80x-oc off             back to stock 1008 MHz, boost off
+#   mr80x-oc test <MHz> [s]  pin to <MHz>, stress both cores for s seconds
+#                            (default 60), check results, measure real speed
+#   mr80x-oc ramp [s]        test every boost step upwards (default 60 s each), stop at first error
+# The CPU voltage is fixed (1.1 V); only the frequency changes. Thermal
+# protection: throttling at 100 C, shutdown at 120 C.
+
+C=/sys/devices/system/cpu/cpufreq
+P=$C/policy0
+LOG=/tmp/mr80x-oc.log
+
+temp() {
+	local t=$(cat /sys/class/thermal/thermal_zone*/temp 2>/dev/null | sort -n | tail -1)
+	echo "$((${t:-0} / 1000))C"
+}
+
+# An unstable CPU must not write to flash: drop the read-only tp_data
+# mount (board.d read the MAC at boot) and detach every UBI device.
+ubi_off() {
+	umount /tmp/tp_data 2>/dev/null
+	for u in $(ls /sys/class/ubi 2>/dev/null | grep -x 'ubi[0-9]*'); do
+		ubidetach -d ${u#ubi} >/dev/null 2>&1
+	done
+}
+
+# Real clock from the PMU cycle counter (perf), independent of what
+# cpufreq/clk report.
+ghz() {
+	perf stat -e task-clock,cycles awk 'BEGIN{for(i=0;i<200000;i++)s+=i}' 2>&1 |
+		awk '/GHz/{print $(NF-1)}'
+}
+
+pin() {	# kHz
+	[ "$1" -gt 1008000 ] && ubi_off
+	echo 1 > $C/boost 2>/dev/null; echo 1 > $P/boost 2>/dev/null
+	echo performance > $P/scaling_governor
+	if [ "$1" -lt "$(cat $P/scaling_min_freq)" ]; then
+		echo "$1" > $P/scaling_min_freq; echo "$1" > $P/scaling_max_freq
+	else
+		echo "$1" > $P/scaling_max_freq; echo "$1" > $P/scaling_min_freq
+	fi
+	sleep 1
+	local cur=$(cat $P/scaling_cur_freq)
+	[ "$cur" = "$1" ] || { echo "nie udalo sie ustawic $1 kHz (jest $cur)"; return 1; }
+}
+
+off() {
+	echo 1008000 > $P/scaling_min_freq 2>/dev/null
+	echo 1008000 > $P/scaling_max_freq
+	echo 0 > $P/boost 2>/dev/null; echo 0 > $C/boost 2>/dev/null
+	echo schedutil > $P/scaling_governor
+}
+
+# Busy loop of fixed length; the time it takes shows the REAL clock
+# (the PLL could silently refuse a rate).
+speed() {
+	local s=$(cut -d' ' -f1 /proc/uptime)
+	awk 'BEGIN{for(i=0;i<3000000;i++)x+=i*i}'
+	local e=$(cut -d' ' -f1 /proc/uptime)
+	awk -v s=$s -v e=$e 'BEGIN{printf "%.2f", e-s}'
+}
+
+stress() {	# seconds -> prints number of bad checksums
+	local secs=$1 f=/tmp/oc.bin ref bad=0 i
+	[ -f $f ] || dd if=/dev/urandom of=$f bs=64k count=48 2>/dev/null
+	ref=$(gzip -1 -c $f | md5sum | cut -d' ' -f1)
+	rm -f /tmp/oc.bad
+	for i in 1 2; do (
+		end=$(( $(cut -d. -f1 /proc/uptime) + secs ))
+		while [ "$(cut -d. -f1 /proc/uptime)" -lt $end ]; do
+			[ "$(gzip -1 -c $f | md5sum | cut -d' ' -f1)" = "$ref" ] || echo x >> /tmp/oc.bad
+		done ) &
+	done
+	wait
+	[ -f /tmp/oc.bad ] && bad=$(wc -l < /tmp/oc.bad)
+	echo $bad
+}
+
+test_one() {	# MHz seconds
+	local k=$(($1 * 1000)) base t bad
+	off; base=$(speed)
+	pin $k || return 1
+	t=$(speed)
+	bad=$(stress $2)
+	echo "$1 MHz: realnie $(ghz) GHz, petla ${t}s (1008 MHz: ${base}s, oczekiwane $(awk -v b=$base -v m=$1 'BEGIN{printf "%.2f", b*1008/m}')s), bledy=$bad, temp=$(temp)" | tee -a $LOG
+	[ "$bad" = 0 ]
+}
+
+case "$1" in
+list)
+	echo "dostepne:  $(cat $P/scaling_available_frequencies)"
+	echo "boost:     $(cat $P/scaling_boost_frequencies 2>/dev/null)"
+	echo "boost on:  $(cat $C/boost 2>/dev/null)  governor: $(cat $P/scaling_governor)"
+	echo "teraz:     $(cat $P/scaling_cur_freq) kHz (realnie $(ghz) GHz)  temp: $(temp)"
+	;;
+set)	pin $(($2 * 1000)) && echo "ustawione $2 MHz, realnie $(ghz) GHz, temp $(temp)" ;;
+off)	off; echo "z powrotem 1008 MHz" ;;
+test)	test_one "$2" "${3:-60}"; r=$?; off; exit $r ;;
+ramp)
+	for f in $(cat $P/scaling_boost_frequencies 2>/dev/null) ; do
+		test_one $((f / 1000)) "${2:-60}" || { echo "NIESTABILNE od $((f/1000)) MHz" | tee -a $LOG; off; exit 1; }
+	done
+	off; echo "wszystkie stopnie OK, log: $LOG"
+	;;
+*)	sed -n '2,12p' "$0" ;;
+esac

@@ -1,0 +1,33 @@
+From: MR80X dumb AP experiments
+Subject: [PATCH] soc: qcom: mdt_loader: allocate MPD segment buffers with
+ GFP_KERNEL
+
+mdt_load_split_segment_dma() runs in process context, but asks
+dma_alloc_coherent() for GFP_DMA without __GFP_DIRECT_RECLAIM, which the
+DMA layer treats as an atomic allocation: every 268-374 KiB firmware
+segment is then carved out of the atomic coherent pool, so boards have to
+pass coherent_pool=2M (which costs ~8 MiB on a 256 MiB IPQ5018). Use
+GFP_KERNEL so the pool can stay small (coherent_pool=512K).
+
+Same idea as patch 0828 of kuncy7/openwrt-nss-edma. EXPERIMENTAL.
+---
+--- a/drivers/soc/qcom/mdt_loader.c
++++ b/drivers/soc/qcom/mdt_loader.c
+@@ -122,7 +122,7 @@
+ 	dma_addr_t dma_args, dma_addrs, dma_ptr;
+ 	int ret;
+ 
+-	args = dma_alloc_coherent(dev, sizeof(*args) + sizeof(*addrs), &dma_args, GFP_DMA);
++	args = dma_alloc_coherent(dev, sizeof(*args) + sizeof(*addrs), &dma_args, GFP_KERNEL);
+ 	if (!args) {
+ 		dev_err(dev, "Error in dma alloc regin: %ld\n", sizeof(*args));
+ 		return -ENOMEM;
+@@ -131,7 +131,7 @@
+ 	addrs = (void *) args + sizeof(*args);
+ 	dma_addrs = dma_args + sizeof(*args);
+ 
+-	ptr = dma_alloc_coherent(dev, phdr->p_filesz, &dma_ptr, GFP_DMA);
++	ptr = dma_alloc_coherent(dev, phdr->p_filesz, &dma_ptr, GFP_KERNEL);
+ 	if (!ptr) {
+ 		dev_err(dev, "Error in dma alloc ptr: %d\n", phdr->p_filesz);
+ 		return -ENOMEM;

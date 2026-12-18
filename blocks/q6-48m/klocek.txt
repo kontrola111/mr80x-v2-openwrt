@@ -1,0 +1,2 @@
+q6-48m: cofa q6-27m (BASE-Q6-27M w DTS P1), q6_region 48 MiB jak w sprawdzonym obrazie z kroku 7.
+Płytki: P1 (sprawdzone 48 MiB w kroku 7/8). Wyklucza: q6-27m. Krok: główny CLAUDE.md, krok 7-8.

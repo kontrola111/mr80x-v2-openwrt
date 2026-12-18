@@ -1,0 +1,35 @@
+#!/bin/sh
+# Mercusys MR80X v2, full port test image (mr80x-full, P4).
+# SAFETY: the LAN side must never sit in the owner's LAN (192.168.1.0/24, Cudy at .1).
+# LAN = 192.168.2.1/24 with DHCP; WAN = static 192.168.1.112 (checked free, owner's range 101-150).
+# SSH and LuCI from WAN only for the build VM (.44) and the owner's PC (.100), for the tests.
+
+[ "$(cat /tmp/sysinfo/board_name 2>/dev/null)" = "mercusys,mr80x-v2" ] || exit 0
+
+uci set system.@system[0].hostname='MR80X-FULL'
+uci set system.@system[0].log_size='64'
+uci commit system
+
+uci set network.lan.ipaddr='192.168.2.1'
+uci set network.lan.netmask='255.255.255.0'
+uci set network.wan.proto='static'
+uci set network.wan.ipaddr='192.168.1.112'
+uci set network.wan.netmask='255.255.255.0'
+uci set network.wan.gateway='192.168.1.1'
+uci -q delete network.wan.dns
+uci add_list network.wan.dns='192.168.1.1'
+uci commit network
+
+for p in 22 80 443; do
+	r=$(uci add firewall rule)
+	uci set firewall.$r.name="mr80x-full-test-$p"
+	uci set firewall.$r.src='wan'
+	uci set firewall.$r.proto='tcp'
+	uci set firewall.$r.dest_port="$p"
+	uci add_list firewall.$r.src_ip='192.168.1.44'
+	uci add_list firewall.$r.src_ip='192.168.1.100'
+	uci set firewall.$r.target='ACCEPT'
+done
+uci commit firewall
+
+exit 0

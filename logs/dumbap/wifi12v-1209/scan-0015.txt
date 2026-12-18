@@ -1,0 +1,542 @@
+BSS 38:60:77:xx:xx:xx(on phy0-ap0)
+	TSF: 13969382145495 usec (161d, 16:23:02)
+	freq: 2462.0
+	beacon interval: 100 TUs
+	capability: ESS (0x0411)
+	signal: -77.00 dBm
+	last seen: 240 ms ago
+	Information elements from Probe Response frame:
+	SSID: neighbour-AP-8
+	RSN:	 * Version: 1
+		 * Group cipher: TKIP
+		 * Pairwise ciphers: CCMP TKIP
+		 * Authentication suites: PSK
+		 * Capabilities: 16-PTKSA-RC 1-GTKSA-RC (0x000c)
+	BSS Load:
+		 * station count: 0
+		 * channel utilisation: 23/255
+		 * available admission capacity: 0 [*32us]
+	HT capabilities:
+		Capabilities: 0x19bc
+			HT20
+			SM Power Save disabled
+			RX Greenfield
+			RX HT20 SGI
+			TX STBC
+			RX STBC 1-stream
+			Max AMSDU length: 7935 bytes
+			DSSS/CCK HT40
+		Maximum RX AMPDU length 65535 bytes (exponent: 0x003)
+		Minimum RX AMPDU time spacing: 4 usec (0x05)
+		HT RX MCS rate indexes supported: 0-15
+		HT TX MCS rate indexes are undefined
+	HT operation:
+		 * primary channel: 11
+		 * secondary channel offset: no secondary
+		 * STA channel width: 20 MHz
+	WPA:	 * Version: 1
+		 * Group cipher: TKIP
+		 * Pairwise ciphers: CCMP TKIP
+		 * Authentication suites: PSK
+BSS 66:77:da:xx:xx:xx(on phy0-ap0)
+	TSF: 3228622950410 usec (37d, 08:50:22)
+	freq: 2462.0
+	beacon interval: 100 TUs
+	capability: ESS (0x1431)
+	signal: -80.00 dBm
+	last seen: 10 ms ago
+	SSID: ISP-3631
+	BSS Load:
+		 * station count: 1
+		 * channel utilisation: 18/255
+		 * available admission capacity: 15625 [*32us]
+	RSN:	 * Version: 1
+		 * Group cipher: CCMP
+		 * Pairwise ciphers: CCMP
+		 * Authentication suites: PSK
+		 * Capabilities: 1-PTKSA-RC 1-GTKSA-RC (0x0000)
+	HT capabilities:
+		Capabilities: 0x6f
+			RX LDPC
+			HT20/HT40
+			SM Power Save disabled
+			RX HT20 SGI
+			RX HT40 SGI
+			No RX STBC
+			Max AMSDU length: 3839 bytes
+			No DSSS/CCK HT40
+		Maximum RX AMPDU length 65535 bytes (exponent: 0x003)
+		Minimum RX AMPDU time spacing: 4 usec (0x05)
+		HT RX MCS rate indexes supported: 0-32
+		HT TX MCS rate indexes are undefined
+	HT operation:
+		 * primary channel: 11
+		 * secondary channel offset: no secondary
+		 * STA channel width: 20 MHz
+	VHT capabilities:
+		VHT Capabilities (0x338b6932):
+			Max MPDU length: 11454
+			Supported Channel Width: neither 160 nor 80+80
+			RX LDPC
+			short GI (80 MHz)
+			SU Beamformer
+			MU Beamformer
+			RX antenna pattern consistency
+			TX antenna pattern consistency
+		VHT RX MCS set:
+			1 streams: MCS 0-9
+			2 streams: MCS 0-9
+			3 streams: MCS 0-9
+			4 streams: MCS 0-9
+			5 streams: not supported
+			6 streams: not supported
+			7 streams: not supported
+			8 streams: not supported
+		VHT RX highest supported: 0 Mbps
+		VHT TX MCS set:
+			1 streams: MCS 0-9
+			2 streams: MCS 0-9
+			3 streams: MCS 0-9
+			4 streams: MCS 0-9
+			5 streams: not supported
+			6 streams: not supported
+			7 streams: not supported
+			8 streams: not supported
+		VHT TX highest supported: 0 Mbps
+		VHT extended NSS: supported
+	VHT operation:
+		 * channel width: 0 (20 or 40 MHz)
+		 * center freq segment 1: 0
+		 * center freq segment 2: 0
+		 * VHT basic MCS set: 0xfffc
+	HE capabilities:
+		HE MAC Capabilities (0x00011a000000):
+			+HTC HE Supported
+			OM Control
+			Maximum A-MPDU Length Exponent: 3
+		HE PHY Capabilities: (0x20204ec9fe0ba81c012000):
+			242 tone RUs/2.4GHz
+			LDPC Coding in Payload
+			NDP with 4x HE-LTF and 3.2us GI
+			STBC Tx <= 80MHz
+			STBC Rx <= 80MHz
+			Full Bandwidth UL MU-MIMO
+			DCM Max Constellation: 1
+			DCM Max Constellation Rx: 1
+			Rx HE MU PPDU from Non-AP STA
+			SU Beamformer
+			MU Beamformer
+			Beamformee STS <= 80MHz: 7
+			Beamformee STS > 80MHz: 7
+			Sounding Dimensions <= 80MHz: 3
+			Sounding Dimensions > 80MHz: 1
+			Triggered MU Beamforming Feedback
+			Partial Bandwidth Extended Range
+			PPE Threshold Present
+			HE SU PPDU & HE PPDU 4x HE-LTF 0.8us GI
+			Max NC: 3
+			HE ER SU PPDU 4x HE-LTF 0.8us GI
+			RX Full BW SU Using HE MU PPDU with Non-Compression SIGB
+		PPE Threshold 0xaa 0xff 0xaa 0xff 0xf3 0xff 0xff 0xff 0xff 0xfc 0xdf 0xf3 0x3f 0x4f 
+	HE Operation:
+		HE Operation Parameters: (0x0100c7)
+			Default PE Duration: 7
+			TXOP Duration RTS Threshold: 12
+			ER SU Disable
+		BSS Color: 22
+		Basic HE-MCS NSS Set: 0xfffc
+			1 streams: MCS 0-7
+			2 streams: not supported
+			3 streams: not supported
+			4 streams: not supported
+			5 streams: not supported
+			6 streams: not supported
+			7 streams: not supported
+			8 streams: not supported
+	WPA:	 * Version: 1
+		 * Group cipher: CCMP
+		 * Pairwise ciphers: CCMP
+		 * Authentication suites: PSK
+BSS 58:8b:f3:xx:xx:xx(on phy0-ap0)
+	TSF: 35283356697 usec (0d, 09:48:03)
+	freq: 2462.0
+	beacon interval: 100 TUs
+	capability: ESS (0x0c31)
+	signal: -79.00 dBm
+	last seen: 7850 ms ago
+	SSID: neighbour-AP-7
+	HT capabilities:
+		Capabilities: 0x11ee
+			HT20/HT40
+			SM Power Save disabled
+			RX HT20 SGI
+			RX HT40 SGI
+			TX STBC
+			RX STBC 1-stream
+			Max AMSDU length: 3839 bytes
+			DSSS/CCK HT40
+		Maximum RX AMPDU length 65535 bytes (exponent: 0x003)
+		Minimum RX AMPDU time spacing: 4 usec (0x05)
+		HT RX MCS rate indexes supported: 0-15, 32
+		HT TX MCS rate indexes are undefined
+	HT operation:
+		 * primary channel: 11
+		 * secondary channel offset: no secondary
+		 * STA channel width: 20 MHz
+	RSN:	 * Version: 1
+		 * Group cipher: CCMP
+		 * Pairwise ciphers: CCMP
+		 * Authentication suites: PSK
+		 * Capabilities: 1-PTKSA-RC 1-GTKSA-RC (0x0000)
+	BSS Load:
+		 * station count: 0
+		 * channel utilisation: 125/255
+		 * available admission capacity: 31250 [*32us]
+BSS 34:36:54:xx:xx:xx(on phy0-ap0)
+	TSF: 13000331264392 usec (150d, 11:12:11)
+	freq: 2462.0
+	beacon interval: 100 TUs
+	capability: ESS (0x1c31)
+	signal: -85.00 dBm
+	last seen: 5410 ms ago
+	SSID: ISP-5999_2.4G
+	WPA:	 * Version: 1
+		 * Group cipher: TKIP
+		 * Pairwise ciphers: TKIP CCMP
+		 * Authentication suites: PSK
+	RSN:	 * Version: 1
+		 * Group cipher: TKIP
+		 * Pairwise ciphers: TKIP CCMP
+		 * Authentication suites: PSK
+		 * Capabilities: 1-PTKSA-RC 1-GTKSA-RC (0x0000)
+	HT capabilities:
+		Capabilities: 0x11ee
+			HT20/HT40
+			SM Power Save disabled
+			RX HT20 SGI
+			RX HT40 SGI
+			TX STBC
+			RX STBC 1-stream
+			Max AMSDU length: 3839 bytes
+			DSSS/CCK HT40
+		Maximum RX AMPDU length 65535 bytes (exponent: 0x003)
+		Minimum RX AMPDU time spacing: 4 usec (0x05)
+		HT RX MCS rate indexes supported: 0-15, 32
+		HT TX MCS rate indexes are undefined
+	HT operation:
+		 * primary channel: 11
+		 * secondary channel offset: below
+		 * STA channel width: any
+BSS da:c8:e6:xx:xx:xx(on phy0-ap0)
+	TSF: 21826048792 usec (0d, 06:03:46)
+	freq: 2412.0
+	beacon interval: 100 TUs
+	capability: ESS (0x0411)
+	signal: -83.00 dBm
+	last seen: 1310 ms ago
+	SSID: neighbour-AP-1
+	RSN:	 * Version: 1
+		 * Group cipher: CCMP
+		 * Pairwise ciphers: CCMP
+		 * Authentication suites: PSK
+		 * Capabilities: 16-PTKSA-RC 1-GTKSA-RC (0x000c)
+	HT capabilities:
+		Capabilities: 0x92d
+			RX LDPC
+			HT20
+			SM Power Save disabled
+			RX HT20 SGI
+			RX STBC 1-stream
+			Max AMSDU length: 7935 bytes
+			No DSSS/CCK HT40
+		Maximum RX AMPDU length 65535 bytes (exponent: 0x003)
+		Minimum RX AMPDU time spacing: 4 usec (0x05)
+		HT RX MCS rate indexes supported: 0-15
+		HT TX MCS rate indexes are undefined
+	HT operation:
+		 * primary channel: 1
+		 * secondary channel offset: no secondary
+		 * STA channel width: 20 MHz
+BSS 20:25:64:xx:xx:xx(on phy0-ap0)
+	TSF: 12445760738 usec (0d, 03:27:25)
+	freq: 2412.0
+	beacon interval: 100 TUs
+	capability: ESS (0x1411)
+	signal: -54.00 dBm
+	last seen: 1310 ms ago
+	Information elements from Probe Response frame:
+	SSID: neighbour-AP-9
+	RSN:	 * Version: 1
+		 * Group cipher: CCMP
+		 * Pairwise ciphers: CCMP
+		 * Authentication suites: PSK
+		 * Capabilities: 16-PTKSA-RC 1-GTKSA-RC (0x000c)
+	BSS Load:
+		 * station count: 2
+		 * channel utilisation: 34/255
+		 * available admission capacity: 0 [*32us]
+	HT capabilities:
+		Capabilities: 0x19bc
+			HT20
+			SM Power Save disabled
+			RX Greenfield
+			RX HT20 SGI
+			TX STBC
+			RX STBC 1-stream
+			Max AMSDU length: 7935 bytes
+			DSSS/CCK HT40
+		Maximum RX AMPDU length 65535 bytes (exponent: 0x003)
+		Minimum RX AMPDU time spacing: 8 usec (0x06)
+		HT RX MCS rate indexes supported: 0-15
+		HT TX MCS rate indexes are undefined
+	HT operation:
+		 * primary channel: 1
+		 * secondary channel offset: no secondary
+		 * STA channel width: 20 MHz
+	WPA:	 * Version: 1
+		 * Group cipher: CCMP
+		 * Pairwise ciphers: CCMP
+		 * Authentication suites: PSK
+BSS 78:98:e8:xx:xx:xx(on phy0-ap0)
+	TSF: 4521086467734 usec (52d, 07:51:26)
+	freq: 2412.0
+	beacon interval: 100 TUs
+	capability: ESS (0x0431)
+	signal: -71.00 dBm
+	last seen: 1290 ms ago
+	Information elements from Probe Response frame:
+	SSID: neighbour-AP-10
+	HT capabilities:
+		Capabilities: 0x118c
+			HT20
+			SM Power Save disabled
+			TX STBC
+			RX STBC 1-stream
+			Max AMSDU length: 3839 bytes
+			DSSS/CCK HT40
+		Maximum RX AMPDU length 65535 bytes (exponent: 0x003)
+		Minimum RX AMPDU time spacing: 4 usec (0x05)
+		HT RX MCS rate indexes supported: 0-15, 32
+		HT TX MCS rate indexes are undefined
+	HT operation:
+		 * primary channel: 1
+		 * secondary channel offset: no secondary
+		 * STA channel width: 20 MHz
+	RSN:	 * Version: 1
+		 * Group cipher: CCMP
+		 * Pairwise ciphers: CCMP
+		 * Authentication suites: PSK
+		 * Capabilities: 1-PTKSA-RC 1-GTKSA-RC (0x0000)
+	BSS Load:
+		 * station count: 4
+		 * channel utilisation: 40/255
+		 * available admission capacity: 31250 [*32us]
+BSS 1c:f4:3f:xx:xx:xx(on phy0-ap0)
+	TSF: 66027411443 usec (0d, 18:20:27)
+	freq: 2412.0
+	beacon interval: 100 TUs
+	capability: ESS (0x1511)
+	signal: -58.00 dBm
+	last seen: 1280 ms ago
+	Information elements from Probe Response frame:
+	SSID: neighbour-AP-3
+	RSN:	 * Version: 1
+		 * Group cipher: CCMP
+		 * Pairwise ciphers: CCMP
+		 * Authentication suites: PSK
+		 * Capabilities: 16-PTKSA-RC 1-GTKSA-RC MFP-capable (0x008c)
+	BSS Load:
+		 * station count: 0
+		 * channel utilisation: 57/255
+		 * available admission capacity: 0 [*32us]
+	HT capabilities:
+		Capabilities: 0x19e3
+			RX LDPC
+			HT20/HT40
+			Static SM Power Save
+			RX HT20 SGI
+			RX HT40 SGI
+			TX STBC
+			RX STBC 1-stream
+			Max AMSDU length: 7935 bytes
+			DSSS/CCK HT40
+		Maximum RX AMPDU length 65535 bytes (exponent: 0x003)
+		Minimum RX AMPDU time spacing: 4 usec (0x05)
+		HT RX MCS rate indexes supported: 0-23
+		HT TX MCS rate indexes are undefined
+	HT operation:
+		 * primary channel: 1
+		 * secondary channel offset: no secondary
+		 * STA channel width: 20 MHz
+	HE capabilities:
+		HE MAC Capabilities (0x00051a181000):
+			+HTC HE Supported
+			TWT Responder
+			BSR
+			Broadcast TWT
+			OM Control
+			Maximum A-MPDU Length Exponent: 3
+			OM Control UL MU Data Disable RX
+		HE PHY Capabilities: (0x222042c00f02951000cc00):
+			HE40/2.4GHz
+			242 tone RUs/2.4GHz
+			LDPC Coding in Payload
+			NDP with 4x HE-LTF and 3.2us GI
+			Full Bandwidth UL MU-MIMO
+			Rx HE MU PPDU from Non-AP STA
+			SU Beamformer
+			SU Beamformee
+			MU Beamformer
+			Beamformee STS <= 80MHz: 3
+			Sounding Dimensions <= 80MHz: 2
+			Codebook Size SU Feedback
+			Triggered SU Beamforming Feedback
+			Triggered CQI Feedback
+			PPE Threshold Present
+			Max NC: 2
+			TX 1024-QAM
+			RX 1024-QAM
+		HE RX MCS and NSS set <= 80 MHz
+			1 streams: MCS 0-11
+			2 streams: MCS 0-11
+			3 streams: MCS 0-11
+			4 streams: not supported
+			5 streams: not supported
+			6 streams: not supported
+			7 streams: not supported
+			8 streams: not supported
+		HE TX MCS and NSS set <= 80 MHz
+			1 streams: MCS 0-11
+			2 streams: MCS 0-11
+			3 streams: MCS 0-11
+			4 streams: not supported
+			5 streams: not supported
+			6 streams: not supported
+			7 streams: not supported
+			8 streams: not supported
+		PPE Threshold 0x1a 0x1c 0xc7 0x71 0x1c 0x07 
+	HE Operation:
+		HE Operation Parameters: (0x010004)
+			Default PE Duration: 4
+			TXOP Duration RTS Threshold: 0
+			ER SU Disable
+		BSS Color: 10
+		Basic HE-MCS NSS Set: 0xfffc
+			1 streams: MCS 0-7
+			2 streams: not supported
+			3 streams: not supported
+			4 streams: not supported
+			5 streams: not supported
+			6 streams: not supported
+			7 streams: not supported
+			8 streams: not supported
+	EHT capabilities:
+		EHT MAC Capabilities (0xa201):
+			EHT OM Control Supported
+			SCS Traffic Description Supported
+			Maximum MPDU Length: 2
+		EHT PHY Capabilities (0xec0102e030e7007200):
+			242-tone RU in BW wider than 20MHz Supported
+			NDP With  EHT-LTF And 3.2 µs GI
+			SU Beamformer
+			SU Beamformee
+			Beamformee SS (80MHz): 3
+			Number Of Sounding Dimensions (80MHz): 2
+			Triggered SU Beamforming Feedback
+			Triggered MU Beamforming Partial BW Feedback
+			Triggered CQI Feedback
+			Max Nc: 3
+			Non-Triggered CQI Feedback
+			Tx 1024-QAM And 4096-QAM < 242-tone RU
+			Rx 1024-QAM And 4096-QAM < 242-tone RU
+			Common Nominal Packet Padding: 2
+			Maximum Number Of Supported EHT-LTFs: 3
+			Non-OFDMA UL MU-MIMO (80MHz)
+			MU Beamformer (80MHz)
+			MU Beamformer (160MHz)
+			MU Beamformer (320MHz)
+		EHT-MCS Map (BW <= 80) (0x333333):
+			Rx Max NSS for MCS 0-9: 3
+			Tx Max NSS for MCS 0-9: 3
+			Rx Max NSS for MCS 10-11: 3
+			Tx Max NSS for MCS 10-11: 3
+			Rx Max NSS for MCS 12-13: 3
+			Tx Max NSS for MCS 12-13: 3
+	EHT Operation:
+		EHT Operation Parameters: (0x40)
+			Group Addressed BU Indication Exponent: 0x0
+		Basic EHT-MCS And Nss Set: 0x11000000
+	Multi-Link:
+		MLD MAC: 1c:f4:3f:xx:xx:xx
+		Link ID: 0
+BSS d0:6d:c9:xx:xx:xx(on phy0-ap0)
+	TSF: 9813504291662 usec (113d, 13:58:24)
+	freq: 2432.0
+	beacon interval: 100 TUs
+	capability: ESS (0x1411)
+	signal: -74.00 dBm
+	last seen: 880 ms ago
+	Information elements from Probe Response frame:
+	SSID: neighbour-AP-2
+	RSN:	 * Version: 1
+		 * Group cipher: CCMP
+		 * Pairwise ciphers: CCMP
+		 * Authentication suites: PSK
+		 * Capabilities: 16-PTKSA-RC 1-GTKSA-RC (0x000c)
+	BSS Load:
+		 * station count: 1
+		 * channel utilisation: 21/255
+		 * available admission capacity: 0 [*32us]
+	HT capabilities:
+		Capabilities: 0x1ad
+			RX LDPC
+			HT20
+			SM Power Save disabled
+			RX HT20 SGI
+			TX STBC
+			RX STBC 1-stream
+			Max AMSDU length: 3839 bytes
+			No DSSS/CCK HT40
+		Maximum RX AMPDU length 65535 bytes (exponent: 0x003)
+		Minimum RX AMPDU time spacing: 4 usec (0x05)
+		HT RX MCS rate indexes supported: 0-23, 32
+		HT TX MCS rate indexes are undefined
+	HT operation:
+		 * primary channel: 5
+		 * secondary channel offset: no secondary
+		 * STA channel width: 20 MHz
+BSS fc:40:09:xx:xx:xx(on phy0-ap0)
+	TSF: 6020424325365 usec (69d, 16:20:24)
+	freq: 2447.0
+	beacon interval: 100 TUs
+	capability: ESS (0x1c31)
+	signal: -24.00 dBm
+	last seen: 580 ms ago
+	Information elements from Probe Response frame:
+	SSID: ISP-4347_2.4G
+	HT capabilities:
+		Capabilities: 0x1ac
+			HT20
+			SM Power Save disabled
+			RX HT20 SGI
+			TX STBC
+			RX STBC 1-stream
+			Max AMSDU length: 3839 bytes
+			No DSSS/CCK HT40
+		Maximum RX AMPDU length 65535 bytes (exponent: 0x003)
+		Minimum RX AMPDU time spacing: 4 usec (0x05)
+		HT RX MCS rate indexes supported: 0-15
+		HT TX MCS rate indexes are undefined
+	HT operation:
+		 * primary channel: 8
+		 * secondary channel offset: no secondary
+		 * STA channel width: 20 MHz
+	WPA:	 * Version: 1
+		 * Group cipher: TKIP
+		 * Pairwise ciphers: TKIP CCMP
+		 * Authentication suites: PSK
+	RSN:	 * Version: 1
+		 * Group cipher: TKIP
+		 * Pairwise ciphers: TKIP CCMP
+		 * Authentication suites: PSK
+		 * Capabilities: 1-PTKSA-RC 1-GTKSA-RC (0x0000)

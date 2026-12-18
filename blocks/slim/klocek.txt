@@ -1,0 +1,4 @@
+slim: bez perf (z zależnościami ok. 9 MB rootfs = 9 MB RAM w initramfs) + odchudzone jądro jak dzisiajto 06
+(bez DEBUG_FS, KALLSYMS, IO_URING, ELF_CORE, SECCOMP, mac80211 debugfs). Musi być PO klocku oc (nadpisuje
+CONFIG_PACKAGE_perf=y; kconfig bierze ostatnie przypisanie). Skutki: brak debugfs = brak soc_dp_stats
+(dplog.sh) i debug ath11k; mr80x-oc mierzy zegar pętlą czasową zamiast perf. Płytki: P1 (nowy).

@@ -1,0 +1,168 @@
+Updating feed 'packages' from 'https://git.openwrt.org/feed/packages.git' ...
+Już aktualne.
+Updating feed 'luci' from 'https://git.openwrt.org/project/luci.git' ...
+Już aktualne.
+Updating feed 'routing' from 'https://git.openwrt.org/feed/routing.git' ...
+Już aktualne.
+Updating feed 'telephony' from 'https://git.openwrt.org/feed/telephony.git' ...
+Już aktualne.
+Updating feed 'video' from 'https://github.com/openwrt/video.git' ...
+Już aktualne.
+Create index file './feeds/packages.index' 
+Create index file './feeds/luci.index' 
+Create index file './feeds/routing.index' 
+Create index file './feeds/telephony.index' 
+Create index file './feeds/video.index' 
+Installing all packages from feed packages.
+Installing all packages from feed luci.
+Installing all packages from feed routing.
+Installing all packages from feed telephony.
+Installing all packages from feed video.
+tmp/.config-package.in:157960:error: recursive dependency detected!
+tmp/.config-package.in:157960:	symbol PACKAGE_qt6base-plugin-platforms-eglfs depends on BUILD_qt6base-gui_DRM
+feeds/video/frameworks/qt6/qt6base/Config_qt6base-gui.in:1:	symbol BUILD_qt6base-gui_DRM depends on PACKAGE_qt6base-gui
+tmp/.config-package.in:157834:	symbol PACKAGE_qt6base-gui is selected by PACKAGE_qt6base-opengl
+tmp/.config-package.in:157863:	symbol PACKAGE_qt6base-opengl is selected by PACKAGE_qt6base-plugin-platforms-eglfs
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+feeds/video/frameworks/qt5/qt5base/Config.in:18:error: recursive dependency detected!
+feeds/video/frameworks/qt5/qt5base/Config.in:18:	choice <choice> contains symbol PACKAGE_qt5base-gui
+tmp/.config-package.in:157246:	symbol PACKAGE_qt5base-gui depends on BUILD_qt5base-gui_OPENGL_OPENGLES2
+feeds/video/frameworks/qt5/qt5base/Config.in:23:	symbol BUILD_qt5base-gui_OPENGL_OPENGLES2 is part of choice <choice>
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+#
+# configuration written to .config
+#
+make[2]: Entering directory '/home/claude/openwrt-exp-upstream/scripts/config'
+make[2]: 'conf' is up to date.
+make[2]: Leaving directory '/home/claude/openwrt-exp-upstream/scripts/config'
+make[4]: Entering directory '/home/claude/openwrt-exp-upstream/target/linux'
+make[5]: Entering directory '/home/claude/openwrt-exp-upstream/target/linux/qualcommax'
+make[6]: Entering directory '/home/claude/openwrt-exp-upstream/target/linux/qualcommax/image'
+make[6]: Leaving directory '/home/claude/openwrt-exp-upstream/target/linux/qualcommax/image'
+make[5]: Leaving directory '/home/claude/openwrt-exp-upstream/target/linux/qualcommax'
+make[4]: Leaving directory '/home/claude/openwrt-exp-upstream/target/linux'
+time: target/linux/prereq#0.20#0.16#0.34
+ make[1] target/linux/clean
+ make[2] -C target/linux clean
+make[2]: Entering directory '/home/claude/openwrt-exp-upstream/scripts/config'
+make[2]: 'conf' is up to date.
+make[2]: Leaving directory '/home/claude/openwrt-exp-upstream/scripts/config'
+make[4]: Entering directory '/home/claude/openwrt-exp-upstream/target/linux'
+make[5]: Entering directory '/home/claude/openwrt-exp-upstream/target/linux/qualcommax'
+make[6]: Entering directory '/home/claude/openwrt-exp-upstream/target/linux/qualcommax/image'
+make[6]: Leaving directory '/home/claude/openwrt-exp-upstream/target/linux/qualcommax/image'
+make[5]: Leaving directory '/home/claude/openwrt-exp-upstream/target/linux/qualcommax'
+make[4]: Leaving directory '/home/claude/openwrt-exp-upstream/target/linux'
+time: target/linux/prereq#0.23#0.14#0.34
+ make[1] world
+ make[2] package/cleanup
+ make[2] target/compile
+ make[3] -C target/linux compile
+ make[2] buildinfo
+ make[2] package/compile
+ make[3] diffconfig buildversion feedsversion
+ make[3] -C package/utils/lua host-compile
+ make[3] -C package/libs/ncurses host-compile
+ make[3] -C package/system/fwtool host-compile
+ make[3] -C package/libs/libjson-c host-compile
+ make[3] -C package/system/usign host-compile
+ make[3] -C feeds/luci/modules/luci-base host-compile
+ make[3] -C feeds/luci/contrib/package/csstidy host-compile
+ make[3] -C package/system/apk host-compile
+ make[3] -C package/libs/libubox host-compile
+ make[3] -C package/utils/ucode host-compile
+ make[3] -C package/libs/toolchain compile
+ make[3] -C package/kernel/gpio-button-hotplug compile
+ make[3] -C package/system/ucert host-compile
+ make[3] -C package/libs/libnl-tiny compile
+ make[3] -C package/libs/libjson-c compile
+ make[3] -C package/utils/lua compile
+ make[3] -C package/libs/libffi compile
+ make[3] -C package/libs/libmd compile
+ make[3] -C package/libs/zlib compile
+ make[3] -C package/firmware/linux-firmware compile
+ make[3] -C package/libs/libsepol compile
+ make[3] -C package/libs/musl-fts compile
+ make[3] -C package/system/openwrt-keyring compile
+ make[3] -C package/system/fwtool compile
+ make[3] -C package/libs/jansson compile
+ make[3] -C package/libs/libmnl compile
+ make[3] -C feeds/luci/libs/luci-lib-uqr compile
+ make[3] -C feeds/luci/protocols/luci-proto-ppp compile
+ make[3] -C package/libs/mbedtls compile
+ make[3] -C feeds/luci/protocols/luci-proto-ipv6 compile
+ make[3] -C package/firmware/wireless-regdb compile
+ make[3] -C package/network/services/dropbear compile
+ make[3] -C package/libs/libpcap compile
+ make[3] -C package/network/utils/resolveip compile
+ make[3] -C package/libs/openssl compile
+ make[3] -C package/system/ca-certificates compile
+ make[3] -C package/libs/libubox compile
+ make[3] -C package/libs/pcre2 compile
+ make[3] -C package/libs/ncurses compile
+ make[3] -C package/libs/libnftnl compile
+ make[3] -C package/network/utils/iw compile
+ make[3] -C package/utils/px5g-mbedtls compile
+ make[3] -C package/libs/libselinux compile
+ make[3] -C package/utils/util-linux compile
+ make[3] -C package/system/ubus compile
+ make[3] -C package/system/uci compile
+ make[3] -C package/utils/jsonfilter compile
+ make[3] -C package/system/usign compile
+ make[3] -C package/libs/ustream-ssl compile
+ make[3] -C package/system/urngd compile
+ make[3] -C package/system/mtd compile
+ make[3] -C package/utils/busybox compile
+ make[4] scripts/config/conf
+ make[3] -C package/utils/mtd-utils compile
+ make[3] -C package/utils/e2fsprogs compile
+ make[3] -C package/utils/ucode compile
+ make[3] -C package/network/services/odhcpd compile
+ make[3] -C package/network/utils/iwinfo compile
+ make[3] -C feeds/packages/net/cgi-io compile
+ make[3] -C package/network/ipv6/odhcp6c compile
+ make[3] -C package/network/services/dnsmasq compile
+ make[3] -C package/network/services/ustp compile
+ make[3] -C package/libs/udebug compile
+ make[3] -C feeds/luci/contrib/package/lucihttp compile
+ make[3] -C package/system/rpcd compile
+ make[3] -C feeds/luci/contrib/package/ucode-mod-html compile
+ make[3] -C package/network/services/uhttpd compile
+ make[3] -C package/libs/uclient compile
+ make[3] -C package/network/config/netifd compile
+ make[3] -C package/network/services/hostapd compile
+ make[3] -C package/system/ubox compile
+ make[3] -C package/system/apk compile
+ make[3] -C feeds/luci/libs/rpcd-mod-luci compile
+ make[3] -C feeds/luci/libs/rpcd-mod-rrdns compile
+ make[3] -C package/network/config/wifi-scripts compile
+ make[3] -C package/system/procd compile
+ make[3] -C package/system/urandom-seed compile
+ make[3] -C feeds/luci/modules/luci-base compile
+ make[3] -C package/system/hardware-support compile
+ make[3] -C package/kernel/linux compile
+ make[3] -C feeds/luci/applications/luci-app-package-manager compile
+ make[3] -C feeds/luci/modules/luci-mod-network compile
+ make[3] -C feeds/luci/modules/luci-mod-status compile
+ make[3] -C feeds/luci/modules/luci-mod-system compile
+ make[3] -C feeds/luci/themes/luci-theme-bootstrap compile
+ make[3] -C feeds/luci/modules/luci-mod-admin-full compile
+ make[3] -C package/system/fstools compile
+ make[3] -C package/network/utils/nftables compile
+ make[3] -C package/kernel/mac80211 compile
+ make[3] -C package/network/services/ppp compile
+ make[3] -C package/network/config/firewall4 compile
+ make[3] -C feeds/luci/applications/luci-app-firewall compile
+ make[3] -C package/base-files compile
+ make[3] -C package/boot/uboot-tools compile
+ make[3] -C feeds/luci/collections/luci-light compile
+ make[3] -C feeds/luci/collections/luci compile
+ make[3] -C feeds/luci/collections/luci-ssl compile
+ make[2] package/install
+ make[2] target/install
+ make[3] -C target/linux install
+ make[2] package/index json_overview_image_info checksum

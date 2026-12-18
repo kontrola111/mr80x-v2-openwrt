@@ -1,0 +1,961 @@
+diff --git a/config/Config-build.in b/config/Config-build.in
+index 5722c21d..8ff4f0d5 100644
+--- a/config/Config-build.in
++++ b/config/Config-build.in
+@@ -204,7 +204,8 @@ menu "Global build settings"
+ 		  Packages can opt-out via setting PKG_BUILD_FLAGS:=no-mold
+ 
+ 	config IPV6
+-		def_bool y
++		bool "Enable IPv6 support in packages and kernel"
++		default y
+ 
+ 	comment "Stripping options"
+ 
+diff --git a/package/firmware/ath11k-firmware/Makefile b/package/firmware/ath11k-firmware/Makefile
+index 32ec67ea..28249a80 100644
+--- a/package/firmware/ath11k-firmware/Makefile
++++ b/package/firmware/ath11k-firmware/Makefile
+@@ -54,6 +54,18 @@ $(Package/ath11k-firmware-default)
+   TITLE:=IPQ5018/QCN6122 ath11k firmware
+ endef
+ 
++define Package/ath11k-firmware-ipq5018-qcn6122-2g
++$(Package/ath11k-firmware-default)
++  TITLE:=IPQ5018/QCN6122 ath11k firmware, IPQ5018 radio only
++  CONFLICTS:=ath11k-firmware-ipq5018-qcn6122
++endef
++
++define Package/ath11k-firmware-ipq5018-qcn6122-2g/description
++ The Q6 and M3 firmware from the IPQ5018+QCN6122 bundle, without the QCN6122
++ M3 image. For boards that keep the QCN6122 node disabled and only run the
++ 2.4 GHz IPQ5018 radio. The remoteproc driver skips a missing extra M3 image.
++endef
++
+ define Package/ath11k-firmware-ipq6018
+ $(Package/ath11k-firmware-default)
+   TITLE:=IPQ6018 ath11k firmware
+@@ -95,6 +107,13 @@ define Package/ath11k-firmware-ipq5018-qcn6122/install
+ 		$(1)/lib/firmware/ath11k/QCN6122/hw1.0/
+ endef
+ 
++define Package/ath11k-firmware-ipq5018-qcn6122-2g/install
++	$(INSTALL_DIR) $(1)/lib/firmware/ath11k/IPQ5018/hw1.0
++	$(INSTALL_DATA) \
++		$(BUILD_DIR)/$(ATH11K_LEGACY_FW_SUBDIR)/ath11k-firmware/IPQ5018_QCN6122_QCN6122/hw1.0/2.7.0.1/WLAN.HK.2.7.0.1-01744-QCAHKSWPL_SILICONZ-1/*.* \
++		$(1)/lib/firmware/ath11k/IPQ5018/hw1.0/
++endef
++
+ define Package/ath11k-firmware-ipq6018/install
+ 	$(INSTALL_DIR) $(1)/lib/firmware/IPQ6018
+ 	$(INSTALL_DATA) \
+@@ -118,5 +137,6 @@ define Package/ath11k-firmware-ipq9574/install
+ endef
+ 
+ $(eval $(call BuildPackage,ath11k-firmware-ipq5018-qcn6122))
++$(eval $(call BuildPackage,ath11k-firmware-ipq5018-qcn6122-2g))
+ $(eval $(call BuildPackage,ath11k-firmware-ipq6018))
+ $(eval $(call BuildPackage,ath11k-firmware-ipq9574))
+diff --git a/package/firmware/ipq-wifi/Makefile b/package/firmware/ipq-wifi/Makefile
+index 23d20e0b..e0cc7f21 100644
+--- a/package/firmware/ipq-wifi/Makefile
++++ b/package/firmware/ipq-wifi/Makefile
+@@ -77,6 +77,7 @@ ALLWIFIBOARDS:= \
+ 	meraki_mr30h \
+ 	meraki_underdog \
+ 	meraki_z3 \
++	mercusys_mr80x-v2-2g \
+ 	netgear_lbr20 \
+ 	netgear_rax120v2 \
+ 	netgear_rbk20 \
+@@ -223,7 +224,7 @@ Do not install it for any other device!
+   endef
+ 
+   define Package/ipq-wifi-$(1)/install-overlay
+-    $$$$(foreach IPQ_WIFI_BOARD_FILE,$$$$(wildcard $(PKG_BUILD_DIR)/board-$(1).*),\
++    $$$$(foreach IPQ_WIFI_BOARD_FILE,$$$$(wildcard $(PKG_BUILD_DIR)/board-$(1).* $(TOPDIR)/package/firmware/ipq-wifi/files/board-$(1).*),\
+       $$$$(call ipq-wifi-install-one,$$$$(IPQ_WIFI_BOARD_FILE),$$(1)))
+   endef
+ 
+@@ -298,6 +299,7 @@ $(eval $(call generate-ipq-wifi-package,liteon_wpx8324,Lite-On WPX8324))
+ $(eval $(call generate-ipq-wifi-package,meraki_mr30h,Meraki MR30H))
+ $(eval $(call generate-ipq-wifi-package,meraki_underdog,Meraki underdog))
+ $(eval $(call generate-ipq-wifi-package,meraki_z3,Meraki Z3))
++$(eval $(call generate-ipq-wifi-package,mercusys_mr80x-v2-2g,MERCUSYS MR80X v2 2.4 GHz only))
+ $(eval $(call generate-ipq-wifi-package,netgear_lbr20,Netgear LBR20))
+ $(eval $(call generate-ipq-wifi-package,netgear_rax120v2,Netgear RAX120v2))
+ $(eval $(call generate-ipq-wifi-package,netgear_rbk20,Netgear RBK20))
+diff --git a/package/kernel/mac80211/patches/ath11k/911-ath11k-reduce-dma-buffer-to-save-memeory.patch b/package/kernel/mac80211/patches/ath11k/911-ath11k-reduce-dma-buffer-to-save-memeory.patch
+new file mode 100644
+index 00000000..155d3a25
+--- /dev/null
++++ b/package/kernel/mac80211/patches/ath11k/911-ath11k-reduce-dma-buffer-to-save-memeory.patch
+@@ -0,0 +1,36 @@
++From: hzy <hzyitc@outlook.com>
++Subject: [PATCH] ath11k: shrink DMA rings to save memory (MR80X v2 dumb AP)
++
++Mercusys MR80X v2, 2.4 GHz-only dumb AP, 256 MB RAM:
++- RXDMA monitor buffer/destination rings 4096/2048 -> 128/128 (no monitor
++  mode on an AP; this is where most of the ring memory goes),
++- TX completion ring 32768 -> 24576 (also the TX descriptor pool,
++  DP_TX_IDR_SIZE; still far above what a 2x2 2.4 GHz radio keeps in flight),
++- RXDMA_BUF and the RX refill ring keep their upstream sizes.
++
++---
++ drivers/net/wireless/ath/ath11k/dp.h | 6 +++---
++ 1 file changed, 3 insertions(+), 3 deletions(-)
++
++--- a/drivers/net/wireless/ath/ath11k/dp.h
+++++ b/drivers/net/wireless/ath/ath11k/dp.h
++@@ -205,7 +205,7 @@ struct ath11k_pdev_dp {
++ #define DP_WBM_RELEASE_RING_SIZE	64
++ #define DP_TCL_DATA_RING_SIZE		512
++ #define DP_TCL_DATA_RING_SIZE_WCN6750	2048
++-#define DP_TX_COMP_RING_SIZE		32768
+++#define DP_TX_COMP_RING_SIZE		24576
++ #define DP_TX_IDR_SIZE			DP_TX_COMP_RING_SIZE
++ #define DP_TCL_CMD_RING_SIZE		32
++ #define DP_TCL_STATUS_RING_SIZE		32
++@@ -220,8 +220,8 @@ struct ath11k_pdev_dp {
++ #define DP_RXDMA_REFILL_RING_SIZE	2048
++ #define DP_RXDMA_ERR_DST_RING_SIZE	1024
++ #define DP_RXDMA_MON_STATUS_RING_SIZE	1024
++-#define DP_RXDMA_MONITOR_BUF_RING_SIZE	4096
++-#define DP_RXDMA_MONITOR_DST_RING_SIZE	2048
+++#define DP_RXDMA_MONITOR_BUF_RING_SIZE	128
+++#define DP_RXDMA_MONITOR_DST_RING_SIZE	128
++ #define DP_RXDMA_MONITOR_DESC_RING_SIZE	4096
++ 
++ #define DP_RX_RELEASE_RING_NUM	3
+diff --git a/target/linux/generic/pending-6.18/714-01-net-dsa-rtl8365mb-wait-out-full-chip-reset.patch b/target/linux/generic/pending-6.18/714-01-net-dsa-rtl8365mb-wait-out-full-chip-reset.patch
+new file mode 100644
+index 00000000..7c23a9e8
+--- /dev/null
++++ b/target/linux/generic/pending-6.18/714-01-net-dsa-rtl8365mb-wait-out-full-chip-reset.patch
+@@ -0,0 +1,55 @@
++From: Stanislaw Pal <kuncy7@gmail.com>
++Date: Fri, 31 Jul 2026 10:00:00 +0200
++Subject: [PATCH] net: dsa: realtek: rtl8365mb: wait out the full chip reset time
++
++The reset bit clears well before the RTL8365MB/RTL8367S has finished its
++internal bring-up, so configuring it right away makes register writes to
++blocks that are not up yet get lost. The switch is then left half
++configured: the CPU port link comes up and the switch still transmits
++towards the CPU, but nothing the CPU sends is ever forwarded - no MIB TX
++counter moves on any user port, while the MAC reports every frame as
++transmitted without errors.
++
++Seen on a TP-Link Archer AX55 v1 (IPQ5018 + RTL8367S, 2.5G HSGMII trunk)
++on roughly three out of four boots. Unbinding and rebinding the driver
++always fixed it at runtime. With this patch: 6 out of 6 clean boots.
++
++Signed-off-by: Stanislaw Pal <kuncy7@gmail.com>
++---
++--- a/drivers/net/dsa/realtek/rtl8365mb_main.c
+++++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
++@@ -2976,6 +2976,7 @@ static int rtl8365mb_switch_init(struct
++ static int rtl8365mb_reset_chip(struct realtek_priv *priv)
++ {
++ 	u32 val;
+++	int ret;
++ 
++ 	priv->write_reg_noack(priv, RTL8365MB_CHIP_RESET_REG,
++ 			      FIELD_PREP(RTL8365MB_CHIP_RESET_HW_MASK, 1));
++@@ -2984,9 +2985,23 @@ static int rtl8365mb_reset_chip(struct r
++ 	 * for 100 ms before accessing any registers to prevent ACK timeouts.
++ 	 */
++ 	msleep(100);
++-	return regmap_read_poll_timeout(priv->map, RTL8365MB_CHIP_RESET_REG, val,
++-					!(val & RTL8365MB_CHIP_RESET_HW_MASK),
++-					20000, 1e6);
+++	ret = regmap_read_poll_timeout(priv->map, RTL8365MB_CHIP_RESET_REG, val,
+++				       !(val & RTL8365MB_CHIP_RESET_HW_MASK),
+++				       20000, 1e6);
+++	if (ret)
+++		return ret;
+++
+++	/* The reset bit clears well before the chip has finished its internal
+++	 * bring-up. Configuring it too early makes register writes to blocks
+++	 * that are not up yet get lost, which leaves the switch in a
+++	 * half-configured state: the CPU port link comes up and the switch
+++	 * still transmits towards the CPU, but nothing the CPU sends is ever
+++	 * forwarded (no MIB TX counters move on any user port). Honour the
+++	 * full reset time the documentation asks for.
+++	 */
+++	msleep(900);
+++
+++	return 0;
++ }
++ 
++ static int rtl8365mb_setup(struct dsa_switch *ds)
+diff --git a/target/linux/generic/pending-6.18/714-02-net-dsa-rtl8365mb-let-the-serdes-pll-settle-after-dp-reset.patch b/target/linux/generic/pending-6.18/714-02-net-dsa-rtl8365mb-let-the-serdes-pll-settle-after-dp-reset.patch
+new file mode 100644
+index 00000000..3622241d
+--- /dev/null
++++ b/target/linux/generic/pending-6.18/714-02-net-dsa-rtl8365mb-let-the-serdes-pll-settle-after-dp-reset.patch
+@@ -0,0 +1,31 @@
++From: Stanislaw Pal <kuncy7@gmail.com>
++Date: Fri, 31 Jul 2026 14:00:00 +0200
++Subject: [PATCH] net: dsa: rtl8365mb: let the SerDes PLL settle after the data-path reset
++
++The vendor DW8051 firmware waits ~98 ms after the BMCR data-path reset
++(constant SGMII_TIMEOUT_98MS in Sgmii_Init[]) before any further SerDes
++register access, giving the SerDes PLL and analog front-end time to
++settle. Without the wait the SGMII link on the RTL8367S can come up
++half-alive on cold boot: carrier up and RX passing traffic, TX
++permanently dead (measured on a TP-Link Archer AX55 v1, IPQ5018).
++
++Suggested-by: mietekn (OpenWrt forum, reduce-number-of-drivers-for-rtl8367s #72/#106)
++Signed-off-by: Stanislaw Pal <kuncy7@gmail.com>
++---
++--- a/drivers/net/dsa/realtek/rtl8365mb_main.c
+++++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
++@@ -1405,6 +1405,14 @@ static int rtl8365mb_pcs_config(struct p
++ 	if (ret)
++ 		return ret;
++ 
+++	/* The vendor DW8051 firmware waits ~98 ms after the data-path reset
+++	 * (SGMII_TIMEOUT_98MS in Sgmii_Init[]) for the SerDes PLL and analog
+++	 * front-end to settle before any further SerDes register access.
+++	 * Without the wait the link can come up half-alive on cold boot:
+++	 * carrier and RX fine, TX permanently dead.
+++	 */
+++	usleep_range(98000, 98500);
+++
++ 	/* Keep SGMII in-band autonegotiation disabled: the link parameters are
++ 	 * forced from rtl8365mb_pcs_link_up() instead.
++ 	 */
+diff --git a/target/linux/qualcommax/dts/ipq5018-mr80x-v2.dts b/target/linux/qualcommax/dts/ipq5018-mr80x-v2.dts
+index 43ded58e..2ae02c55 100644
+--- a/target/linux/qualcommax/dts/ipq5018-mr80x-v2.dts
++++ b/target/linux/qualcommax/dts/ipq5018-mr80x-v2.dts
+@@ -1,4 +1,10 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later OR MIT
++// Device: MERCUSYS MR80X v2
++// SoC: Qualcomm IPQ5018 (IPQ0509)
++// Switch: Realtek RTL8367S
++// WLAN: IPQ5018 (2.4GHz) + QCN6122 (5GHz)
++// Flash: 128MB SD-NAND
++// RAM: 256MB
+ 
+ /dts-v1/;
+ 
+@@ -9,109 +15,206 @@
+ #include <dt-bindings/gpio/gpio.h>
+ #include <dt-bindings/input/input.h>
+ #include <dt-bindings/leds/common.h>
+-#include <dt-bindings/net/qca-uniphy.h>
+ 
+ / {
+-	model = "Mercusys MR80X v2";
++	model = "MERCUSYS MR80X v2";
+ 	compatible = "mercusys,mr80x-v2", "qcom,ipq5018";
+ 
+ 	aliases {
+-		led-boot = &led_sys_green;
++		/*
++		 * No label-mac-device: this board has no MAC in the device tree at
++		 * all. 0:art carries none, so it comes from the tp_data UBIFS volume
++		 * at runtime, see board.d/02_network, which also publishes the label
++		 * address into board.json.
++		 */
++		led-boot = &led_sys_orange;
+ 		led-failsafe = &led_sys_orange;
+ 		led-running = &led_sys_green;
+-		led-upgrade = &led_sys_orange;
++		led-upgrade = &led_sys_green;
++
+ 		serial0 = &blsp1_uart1;
+-		ethernet1 = &gmac1;
+ 	};
+ 
+ 	chosen {
++		bootargs-append = " root=/dev/ubiblock0_1 swiotlb=1 coherent_pool=2M";
+ 		stdout-path = "serial0:115200n8";
+-		/* U-Boot hardcodes root=mtd:ubi_rootfs; override it */
+-		bootargs-append = " root=/dev/ubiblock0_1 coherent_pool=2M";
+ 	};
+ 
+-	/*
+-	 * Single button for both reset and WPS on the factory firmware.
+-	 * WPS is deprecated, only expose as reset button.
+-	 */
+ 	keys {
+ 		compatible = "gpio-keys";
+ 		pinctrl-0 = <&button_pins>;
+ 		pinctrl-names = "default";
+ 
+-		reset-button {
++		button-reset {
+ 			label = "reset";
+ 			gpios = <&tlmm 14 GPIO_ACTIVE_LOW>;
+ 			linux,code = <KEY_RESTART>;
+ 		};
++
++		button-wps {
++			label = "wps";
++			gpios = <&tlmm 16 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_WPS_BUTTON>;
++		};
+ 	};
+ 
+ 	leds {
+ 		compatible = "gpio-leds";
++		pinctrl-0 = <&led_pins>;
++		pinctrl-names = "default";
+ 
+-		led_sys_green: sys-green {
+-			color = <LED_COLOR_ID_GREEN>;
+-			function = LED_FUNCTION_POWER;
+-			gpios = <&tlmm 13 GPIO_ACTIVE_HIGH>;
+-			default-state = "on";
+-		};
+-
+-		led_sys_orange: sys-orange {
+-			color = <LED_COLOR_ID_AMBER>;
+-			function = LED_FUNCTION_STATUS;
+-			gpios = <&tlmm 12 GPIO_ACTIVE_HIGH>;
+-		};
++		/* GPL product config for MR3000Xv2 lists ALL_LED=10,33,11,32,13,12,
++		 * i.e. wan, lan1, lan2, lan3, sys_green, sys_orange - which is exactly
++		 * the mapping the working yanko-yankulov fork uses. An earlier revision
++		 * of this file had gpio32/33 as WiFi LEDs; that was wrong. */
+ 
+-		wan {
++		led_wan: led-wan {
++			gpios = <&tlmm 10 GPIO_ACTIVE_HIGH>;
+ 			color = <LED_COLOR_ID_GREEN>;
+ 			function = LED_FUNCTION_WAN;
+-			gpios = <&tlmm 10 GPIO_ACTIVE_HIGH>;
+ 		};
+ 
+-		lan1 {
++		led_lan1: led-lan1 {
++			gpios = <&tlmm 33 GPIO_ACTIVE_HIGH>;
+ 			color = <LED_COLOR_ID_GREEN>;
+ 			function = LED_FUNCTION_LAN;
+ 			function-enumerator = <1>;
+-			gpios = <&tlmm 33 GPIO_ACTIVE_HIGH>;
+ 		};
+ 
+-		lan2 {
++		led_lan2: led-lan2 {
++			gpios = <&tlmm 11 GPIO_ACTIVE_HIGH>;
+ 			color = <LED_COLOR_ID_GREEN>;
+ 			function = LED_FUNCTION_LAN;
+ 			function-enumerator = <2>;
+-			gpios = <&tlmm 11 GPIO_ACTIVE_HIGH>;
+ 		};
+ 
+-		lan3 {
++		led_lan3: led-lan3 {
++			gpios = <&tlmm 32 GPIO_ACTIVE_HIGH>;
+ 			color = <LED_COLOR_ID_GREEN>;
+ 			function = LED_FUNCTION_LAN;
+ 			function-enumerator = <3>;
+-			gpios = <&tlmm 32 GPIO_ACTIVE_HIGH>;
++		};
++
++		led_sys_green: led-status-green {
++			gpios = <&tlmm 13 GPIO_ACTIVE_HIGH>;
++			color = <LED_COLOR_ID_GREEN>;
++			function = LED_FUNCTION_STATUS;
++		};
++
++		led_sys_orange: led-status-orange {
++			gpios = <&tlmm 12 GPIO_ACTIVE_HIGH>;
++			color = <LED_COLOR_ID_ORANGE>;
++			function = LED_FUNCTION_STATUS;
++			default-state = "on";
+ 		};
+ 	};
++};
++
++&sleep_clk {
++	clock-frequency = <32000>;
++};
++
++&xo_board_clk {
++	clock-div = <4>;
++	clock-mult = <1>;
++};
++
++&blsp1_uart1 {
++	status = "okay";
++
++	/* Deliberately no pinctrl. Re-muxing gpio20/21 here kills console RX:
++	 * TX keeps working because printk busy-polls, but not a single RX
++	 * interrupt arrives. Verified on hardware - dropping pinctrl restores
++	 * input immediately. U-Boot already sets these pins up correctly, and
++	 * the working yanko-yankulov fork also omits pinctrl here. */
++};
++
++&prng {
++	status = "okay";
++};
++
++&qfprom {
++	status = "okay";
++};
++
++&qpic_bam {
++	status = "okay";
++};
++
++&qpic_nand {
++	pinctrl-0 = <&qpic_pins>;
++	pinctrl-names = "default";
++	status = "okay";
++
++	nand@0 {
++		compatible = "spi-nand";
++		reg = <0>;
++
++		nand-ecc-engine = <&qpic_nand>;
++		nand-ecc-step-size = <512>;
++		nand-ecc-strength = <4>;	/* F50D1G41LB is a 4-bit ECC part - U-Boot prints
++					 * "ECC:4-bit". Decoding with <8> returns data that
++					 * looks clean but has silently flipped bits, which
++					 * corrupts caldata read from 0:art and breaks UBI
++					 * on tp_data. */
++		nand-bus-width = <8>;
+ 
++		partitions {
++			compatible = "qcom,smem-part";
++
++			partition-art {
++				label = "0:art";
++				read-only;
++
++				nvmem-layout {
++					compatible = "fixed-layout";
++					#address-cells = <1>;
++					#size-cells = <1>;
++
++					macaddr_art_0: mac-address@0 {
++						compatible = "mac-base";
++						reg = <0x0 0x6>;
++						#nvmem-cell-cells = <1>;
++					};
++
++					macaddr_art_6: mac-address@6 {
++						compatible = "mac-base";
++						reg = <0x6 0x6>;
++						#nvmem-cell-cells = <1>;
++					};
++
++					macaddr_art_c: mac-address@c {
++						compatible = "mac-base";
++						reg = <0xc 0x6>;
++						#nvmem-cell-cells = <1>;
++					};
++
++					macaddr_art_12: mac-address@12 {
++						compatible = "mac-base";
++						reg = <0x12 0x6>;
++						#nvmem-cell-cells = <1>;
++					};
++				};
++			};
++		};
++	};
+ };
+ 
+ /*
+- * ===============================================================
++ * ========================================================================
+  *     _______________________         _______________________
+  *    |        IPQ5018        |       |       RTL8367S        |
+  *    | +------+   +--------+ |       | +--------+   +------+ |
+- *    | | MAC0 |---| GE Phy | |       | |  Phy0  |---| Port1| |
++ *    | | MAC0 |---| GE Phy |-+-PHY---+-|  Phy4  |---| P4   | |
+  *    | +------+   +--------+ |       | +--------+   +------+ |
+  *    | +------+   +--------+ |       | +--------+   +------+ |
+- *    | | MAC1 |---| Uniphy |-+-SGMII-+-| ExtPort|---| Port6| |
++ *    | | MAC1 |---| Uniphy |-+-SGMII-+-| SerDes |---| P5   | |
+  *    | +------+   +--------+ |       | +--------+   +------+ |
+- *    |_______________________|       | | Phy1-3 |---| P2-4 | |
+- *                                    | +--------+   +------+ |
+- *                                    |_______________________|
++ *    |_______________________|       |_______________________|
+  *
+- * IPQ5018 MAC0 -> internal GePHY (phy@7), left disabled: no RJ45 is
+- *                 wired to it, all four ports hang off the switch
+- * IPQ5018 MAC1 -> Uniphy SGMII -> RTL8367S Port6 (CPU port)
+- * RTL8367S Phy0-3 -> Ports 1-4 -> LAN/WAN
+- * RTL8367S managed via MDIO1 @90000
+- * ===============================================================
++ *    RTL8367S Ports: P0=LAN1, P1=LAN2, P2=LAN3, P3=WAN
++ *    P4=IPQ GePhy (internal), P5=SGMII CPU port
++ * ========================================================================
+  */
+ 
+ &uniphy0 {
+@@ -121,14 +224,27 @@
+ 	assigned-clock-rates = <UNIPHY_REFCLK_25MHZ>;
+ };
+ 
+-// MAC1 ---sgmii (UNIPHY PCS)---> RTL8367S Port6 (CPU port)
++/* MAC0 -> GE Phy -> RTL8367S Port 4 */
++&gmac0 {
++	status = "okay";
++};
++
++/*
++ * MAC1 -> SGMII -> RTL8367S Port 5 (CPU port)
++ *
++ * No local-mac-address anywhere in this file on purpose. 0:art holds no usable
++ * factory data, those bytes read 0xff and U-Boot itself reports "MAC Address
++ * from ART is not valid". The real address is six raw bytes in the tp_data
++ * UBIFS volume (dentry default-mac), which preinit mounts and board.d assigns
++ * at runtime. Hard-coding it here would tie the image to one single unit.
++ */
+ &gmac1 {
+ 	status = "okay";
+ 
+-	phy-mode = "sgmii";
++	phy-mode = "2500base-x";
+ 
+ 	fixed-link {
+-		speed = <1000>;
++		speed = <2500>;
+ 		full-duplex;
+ 	};
+ };
+@@ -137,40 +253,62 @@
+ 	status = "okay";
+ };
+ 
++&ge_phy {
++	qcom,dac-preset-short-cable;
++};
++
+ &mdio1 {
+ 	status = "okay";
+ 
+-	pinctrl-0 = <&mdio1_pins>, <&switch_reset_pins>;
++	pinctrl-0 = <&mdio1_pins>;
+ 	pinctrl-names = "default";
+-	reset-gpios = <&tlmm 26 GPIO_ACTIVE_LOW>;
+-
+-	/* RTL8367S switch (Realtek RTL8365MB-compatible) via MDIO */
++	/* GPIO 39, matching the OEM DTB: //soc/mdio@90000 phy-reset-gpio =
++	 * <0x06 0x27 0x00>. Belongs on the bus node, not the switch node. */
++	reset-gpios = <&tlmm 39 GPIO_ACTIVE_LOW>;
++
++	/* RTL8367S (chip_ver 0x00A0). Its external interface 1 is on port 6 and
++	 * supports both SGMII and HSGMII. U-Boot sets it to HSGMII on every boot
++	 * ("Set RTL8367S SGMII 2.5Gbps"), but 3.125 GBaud is not reliable on this
++	 * board: measured 4-13 %% packet loss with every MAC counter at zero,
++	 * because frames mangled on the SerDes are dropped by the PCS layer before
++	 * the MAC sees a frame. Plain 1G SGMII measures 0 %% loss and is plenty -
++	 * the radios do ~350 Mbit. Both ends are set below and in &gmac1.
++	 *
++	 * The child "realtek,smi-mdio" node is mandatory - without it the driver
++	 * finds the chip but aborts with "no MDIO bus node" / -ENODEV. */
+ 	switch1: ethernet-switch@1d {
+ 		compatible = "realtek,rtl8365mb";
+ 		reg = <29>;
+ 
+-		/*
+-		 * Internal MDIO bus for RTL8367S built-in PHYs.
+-		 * The rtl8365mb driver creates a user MDIO bus from
+-		 * this subnode via rtl83xx_setup_user_mdio().
+-		 */
++		/* Switch reset, active low. Verified on hardware: driving gpio26 low
++		 * then high makes a previously silent chip answer immediately.
++		 * Needed because U-Boot only runs rtk_switch_init when it drops to
++		 * its prompt - on the autoboot path into NAND the switch is never
++		 * taken out of reset, so MDIO reads return 0xffff forever.
++		 * Not to be confused with gpio39 on the bus node above, which is the
++		 * MDIO/PHY reset the OEM DTB documents. */
++		reset-gpios = <&tlmm 26 GPIO_ACTIVE_LOW>;
++		#address-cells = <1>;
++		#size-cells = <0>;
++
+ 		mdio {
++			compatible = "realtek,smi-mdio";
+ 			#address-cells = <1>;
+ 			#size-cells = <0>;
+ 
+-			rtl8367s_0: ethernet-phy@0 {
++			ethphy0: ethernet-phy@0 {
+ 				reg = <0>;
+ 			};
+ 
+-			rtl8367s_1: ethernet-phy@1 {
++			ethphy1: ethernet-phy@1 {
+ 				reg = <1>;
+ 			};
+ 
+-			rtl8367s_2: ethernet-phy@2 {
++			ethphy2: ethernet-phy@2 {
+ 				reg = <2>;
+ 			};
+ 
+-			rtl8367s_3: ethernet-phy@3 {
++			ethphy3: ethernet-phy@3 {
+ 				reg = <3>;
+ 			};
+ 		};
+@@ -182,35 +320,35 @@
+ 			port@0 {
+ 				reg = <0>;
+ 				label = "wan";
+-				phy-handle = <&rtl8367s_0>;
++				phy-handle = <&ethphy0>;
+ 			};
+ 
+ 			port@1 {
+ 				reg = <1>;
+ 				label = "lan1";
+-				phy-handle = <&rtl8367s_1>;
++				phy-handle = <&ethphy1>;
+ 			};
+ 
+ 			port@2 {
+ 				reg = <2>;
+ 				label = "lan2";
+-				phy-handle = <&rtl8367s_2>;
++				phy-handle = <&ethphy2>;
+ 			};
+ 
+ 			port@3 {
+ 				reg = <3>;
+ 				label = "lan3";
+-				phy-handle = <&rtl8367s_3>;
++				phy-handle = <&ethphy3>;
+ 			};
+ 
+ 			port@6 {
+ 				reg = <6>;
+ 				label = "cpu";
+-				phy-mode = "sgmii";
+ 				ethernet = <&gmac1>;
++				phy-mode = "2500base-x";
+ 
+ 				fixed-link {
+-					speed = <1000>;
++					speed = <2500>;
+ 					full-duplex;
+ 				};
+ 			};
+@@ -218,57 +356,21 @@
+ 	};
+ };
+ 
+-&sleep_clk {
+-	clock-frequency = <32000>;
+-};
+-
+-&xo_board_clk {
+-	clock-div = <4>;
+-	clock-mult = <1>;
+-};
+-
+-&blsp1_uart1 {
+-	status = "okay";
+-
+-	pinctrl-0 = <&serial_0_pins>;
+-	pinctrl-names = "default";
+-};
+-
+-&prng {
+-	status = "okay";
+-};
+-
+-&qfprom {
+-	status = "okay";
+-};
+-
+-&qpic_bam {
+-	status = "okay";
+-};
+-
+-&qpic_nand {
+-	pinctrl-0 = <&qpic_pins>;
+-	pinctrl-names = "default";
+-	status = "okay";
+-
+-	nand@0 {
+-		compatible = "spi-nand";
+-		reg = <0>;
+-		nand-ecc-engine = <&qpic_nand>;
+-		nand-bus-width = <8>;
+-
+-		partitions {
+-			compatible = "qcom,smem-part";
++&tlmm {
++	button_pins: button-state {
++		button-pins {
++			pins = "gpio14", "gpio16";
++			function = "gpio";
++			drive-strength = <8>;
++			bias-pull-up;
+ 		};
+ 	};
+-};
+ 
+-&tlmm {
+-	button_pins: button-state {
+-		pins = "gpio14";
++	led_pins: led-state {
++		pins = "gpio10", "gpio11", "gpio12", "gpio13", "gpio32", "gpio33";
+ 		function = "gpio";
+ 		drive-strength = <8>;
+-		bias-pull-up;
++		bias-pull-down;
+ 	};
+ 
+ 	mdio1_pins: mdio-state {
+@@ -287,13 +389,6 @@
+ 		};
+ 	};
+ 
+-	switch_reset_pins: switch-reset-state {
+-		pins = "gpio26";
+-		function = "gpio";
+-		drive-strength = <8>;
+-		bias-pull-down;
+-	};
+-
+ 	qpic_pins: qpic-state {
+ 		clock-pins {
+ 			pins = "gpio9";
+@@ -318,58 +413,53 @@
+ 	};
+ 
+ 	serial_0_pins: uart0-state {
+-		tx-pins {
+-			pins = "gpio29";
+-			function = "blsp0_uart1";
+-			drive-strength = <8>;
+-			bias-disable;
+-			output-high;
+-		};
+-
+-		rx-pins {
+-			pins = "gpio28";
+-			function = "blsp0_uart1";
+-			drive-strength = <8>;
+-			bias-disable;
+-			input-enable;
+-		};
++		pins = "gpio20", "gpio21";
++		function = "blsp0_uart0";
++		drive-strength = <8>;
++		bias-disable;
+ 	};
+ };
+ 
+-/*
+- * q6_region size (48MB) is already set by ipq5018-qcn6122.dtsi.
+- *
+- * ath11k Wi-Fi consumes too large memory spaces and too few spaces are
+- * available for users. To prevent OOM when using LuCI or other softwares,
+- * disable Wi-Fi related peripherals at the moment.
+- */
+ &q6v5_wcss {
+-	status = "disabled";
++	status = "okay";
+ 
+-	boot-args = <0x2 0x4 0x2 0x1b 0x0 0x0>;
+-	/* pcie:1, len:4, updid:2, reset:gpio27 */
++	/* Exact value from the OEM DTB and the working yanko-yankulov fork:
++	 *   <0x1 4 3 0x0f 0 0>  PCIE0 (pcie@a0000000, PERST gpio15) -> UPD3
++	 *   <0x2 4 2 0x1b 0 0>  PCIE1 (pcie@80000000, PERST gpio27) -> UPD2 [QCN6122] */
++	boot-args = <0x01 0x04 0x03 0x0f 0x00 0x00 0x02 0x04 0x02 0x1b 0x00 0x00>;
+ };
+ 
+ &wifi {
+-	status = "disabled";
++	/* IPQ5018 2.4GHz */
++	status = "okay";
+ 
+ 	qcom,rproc = <&q6_wcss_pd1>;
+-	qcom,ath11k-fw-memory-mode = <2>;
++	qcom,ath11k-calibration-variant = "MERCUSYS-MR80X-V2";
++	/* Use memory mode 2 to save RAM on 256MB device */
++	qcom,ath11k-fw-memory-mode = <1>;
+ 	qcom,bdf-addr = <0x4c400000>;
+-	qcom,calibration-variant = "Mercusys-MR80X-v2";
+-
+-	ieee80211-freq-limit = <2400000 2483000>;
+ };
+ 
+ &wifi1 {
++	/* QCN6122 5GHz. Disabled for the 2.4 GHz-only dumb AP build: ath11k does
++	 * not probe it, so its DP rings are never allocated and userpd 2 is never
++	 * spawned. The Q6 reservation (q6_region from ipq5018-qcn6122.dtsi) and
++	 * boot-args are left untouched on purpose, see CLAUDE.md. */
+ 	status = "disabled";
+ 
+ 	qcom,rproc = <&q6_wcss_pd2>;
+ 	qcom,userpd-subsys-name = "q6v5_wcss_userpd2";
+-	qcom,ath11k-fw-memory-mode = <2>;
++	qcom,ath11k-calibration-variant = "MERCUSYS-MR80X-V2";
++	/* Use memory mode 2 to save RAM on 256MB device */
++	qcom,ath11k-fw-memory-mode = <1>;
+ 	qcom,bdf-addr = <0x4d100000>;
+ 	qcom,m3-dump-addr = <0x4df00000>;
+-	qcom,calibration-variant = "Mercusys-MR80X-v2";
++};
+ 
+-	ieee80211-freq-limit = <5150000 5730000>;
++/* BASE-Q6-27M: 2.4 GHz-only build. Back to the base ipq5018.dtsi Q6
++ * carveout (27 MiB) instead of the 48 MiB from ipq5018-qcn6122.dtsi: the
++ * QCN6122 userpd/BDF/M3 areas above 0x4c480000 are never used with wifi1
++ * disabled, this gives 21 MiB back to Linux. boot-args unchanged. */
++&q6_region {
++	reg = <0x0 0x4b000000 0x0 0x1b00000>;
+ };
+diff --git a/target/linux/qualcommax/image/ipq50xx.mk b/target/linux/qualcommax/image/ipq50xx.mk
+index 50eff9c4..63978e26 100644
+--- a/target/linux/qualcommax/image/ipq50xx.mk
++++ b/target/linux/qualcommax/image/ipq50xx.mk
+@@ -338,7 +338,9 @@ define Device/mercusys_mr80x-v2
+ 	NAND_SIZE := 128m
+ 	KERNEL_IN_UBI := 1
+ 	IMAGE_SIZE := 43008k
+-	DEVICE_PACKAGES := kmod-dsa-rtl8365mb
++	DEVICE_PACKAGES := ath11k-firmware-ipq5018-qcn6122-2g \
++		ipq-wifi-mercusys_mr80x-v2-2g \
++		kmod-dsa-rtl8365mb kmod-mdio-gpio
+ 	IMAGES += factory.bin
+ 	IMAGE/factory.bin := append-ubi | check-size | mercusys-fwup MR80X
+ 	MERCUSYS_SUPPORT_STRING := SupportList:\n \
+diff --git a/target/linux/qualcommax/ipq50xx/base-files/etc/board.d/02_network b/target/linux/qualcommax/ipq50xx/base-files/etc/board.d/02_network
+index 5dcc63dd..706e777b 100644
+--- a/target/linux/qualcommax/ipq50xx/base-files/etc/board.d/02_network
++++ b/target/linux/qualcommax/ipq50xx/base-files/etc/board.d/02_network
+@@ -77,7 +77,25 @@ ipq50xx_setup_macs()
+ 		[ -n "$lan_mac" ] && ucidef_set_network_device_mac "eth1" "$lan_mac"
+ 		[ -n "$lan_mac" ] && ucidef_set_label_macaddr "$lan_mac"
+ 		;;
+-	mercusys,mr80x-v2|\
++	mercusys,mr80x-v2)
++		# Matches our DTS: gmac0 (eth0) is enabled but unused, the DSA
++		# conduit is gmac1 (eth1). Factory MAC from tp_data/default-mac.
++		# lan1..lan3 are set explicitly: DSA user ports take the conduit's
++		# address when created, before netifd applies anything. The bridge
++		# needs ucidef_set_bridge_mac: jshn turns "br-lan" into "br_lan" in
++		# board.json, so ucidef_set_network_device_mac never matches it.
++		label_mac=$(get_mac_binary "/tmp/tp_data/default-mac" 0)
++		[ -n "$label_mac" ] || return
++		ucidef_set_label_macaddr "$label_mac"
++		ucidef_set_network_device_mac eth0 "$(macaddr_add "$label_mac" 4)"
++		ucidef_set_network_device_mac eth1 "$label_mac"
++		ucidef_set_network_device_mac lan1 "$label_mac"
++		ucidef_set_network_device_mac lan2 "$label_mac"
++		ucidef_set_network_device_mac lan3 "$label_mac"
++		ucidef_set_network_device_mac wan "$(macaddr_add "$label_mac" 1)"
++		ucidef_set_interface_macaddr "lan" "$label_mac"
++		ucidef_set_bridge_mac "$label_mac"
++		;;
+ 	tplink,archer-ax55-v1)
+ 		# factory MAC is 6 raw bytes in tp_data/default-mac, mounted
+ 		# read-only during preinit (see lib/preinit/09_mount_tp_data)
+diff --git a/target/linux/qualcommax/ipq50xx/base-files/etc/hotplug.d/firmware/11-ath11k-caldata b/target/linux/qualcommax/ipq50xx/base-files/etc/hotplug.d/firmware/11-ath11k-caldata
+index 4d3d3101..998954da 100644
+--- a/target/linux/qualcommax/ipq50xx/base-files/etc/hotplug.d/firmware/11-ath11k-caldata
++++ b/target/linux/qualcommax/ipq50xx/base-files/etc/hotplug.d/firmware/11-ath11k-caldata
+@@ -62,9 +62,11 @@ case "$FIRMWARE" in
+ 		ath11k_set_macflag
+ 		;;
+ 	mercusys,mr80x-v2)
++		# 0:art holds no MAC; never patch an empty value (it would land at
++		# caldata offset 0xe and the firmware asserts in phyrf_bdf.c:605).
+ 		caldata_extract "0:art" 0x1000 0x20000
+ 		label_mac=$(get_mac_binary "/tmp/tp_data/default-mac" 0)
+-		[ -n "$label_mac" ] && ath11k_patch_mac "$(macaddr_add "$label_mac" -1)" 0
++		[ -n "$label_mac" ] && ath11k_patch_mac "$(macaddr_add "$label_mac" 2)" 0
+ 		ath11k_set_macflag
+ 		;;
+ 	tplink,archer-ax55-v1)
+@@ -150,12 +152,6 @@ case "$FIRMWARE" in
+ 		ath11k_remove_regdomain
+ 		ath11k_set_macflag
+ 		;;
+-	mercusys,mr80x-v2)
+-		caldata_extract "0:art" 0x26800 0x20000
+-		label_mac=$(get_mac_binary "/tmp/tp_data/default-mac" 0)
+-		[ -n "$label_mac" ] && ath11k_patch_mac "$(macaddr_add "$label_mac" -2)" 0
+-		ath11k_set_macflag
+-		;;
+ 	tplink,archer-ax55-v1)
+ 		caldata_extract "0:ART" 0x26800 0x20000
+ 		label_mac=$(get_mac_binary "/tmp/tp_data/default-mac" 0)
+diff --git a/target/linux/qualcommax/patches-6.18/0402-mtd-spinand-esmt-do-not-register-OTP-areas.patch b/target/linux/qualcommax/patches-6.18/0402-mtd-spinand-esmt-do-not-register-OTP-areas.patch
+new file mode 100644
+index 00000000..56ba9cde
+--- /dev/null
++++ b/target/linux/qualcommax/patches-6.18/0402-mtd-spinand-esmt-do-not-register-OTP-areas.patch
+@@ -0,0 +1,68 @@
++From: OpenWrt MR80X v2 port
++Subject: mtd: spinand: esmt: do not register the OTP areas
++
++Kernel 6.18 added OTP support for the ESMT F50L1G41LB and F50D1G41LB. On the
++Mercusys MR80X v2 (IPQ5018, QPIC SPI NAND) registering those areas makes the
++SPI NAND unusable, in two separate ways.
++
++The first one has a proper fix elsewhere. qcom_spi_send_cmdaddr() used to run
++the command before qcom_spi_io_op() wrote the value into NAND_FLASH_FEATURES,
++so every SET_FEATURE landed one operation late. spinand_otp_rw() enables OTP
++mode, reads, and disables it again, and mtd_otp_nvmem_add() does exactly that
++during MTD registration, so the "disable" wrote the previously requested value
++and CFG_OTP_ENABLE stayed set. The chip then serves its OTP area instead of the
++array: page 0 returns the unique ID page, page 1 the ONFI parameter page,
++everything above reads as 0xff. Reads report no error, because the hardware
++erased-page detector legitimately flags those pages as blank, and writes fail
++with -EIO. It looks exactly like a wiped flash while the content is untouched.
++
++That off-by-one is fixed by "spi: spi-qpic-snand: write the feature value
++before executing SET_FEATURE" from openwrt/openwrt#24197, which this tree also
++carries. Measured here before that fix:
++
++  cfg as found at probe = 00 (otp_en=0)   first probe, chip is clean
++  cfg as found at probe = 40 (otp_en=1)   second probe, OTP was left on
++  OTP off: cached=00 chip=40 -> chip=00   cache and chip disagree
++
++The second one is why this patch is still needed. With the SET_FEATURE fix in
++place and the OTP declarations restored, the spinand probe fails outright, four
++milliseconds after the chip is identified:
++
++  spi-nand spi0.0: ESMT SPI NAND was found.
++  spi-nand spi0.0: 128 MiB, block size: 128 KiB, page size: 2048, OOB size: 64
++  spi-nand spi0.0: probe with driver spi-nand failed with error -512
++
++No MTD device is created at all, so there are no partitions, no calibration
++data and no sysupgrade. It reproduces on a manual driver rebind, so it is not a
++timing race. Dropping the OTP declarations makes it probe cleanly every time.
++Why the registration returns -ERESTARTSYS on this board is not established; one
++difference against the TP-Link Archer AX55 v1, which runs the same silicon with
++OTP enabled, is that this device tree hangs an nvmem-layout off the 0:art
++partition for the WiFi calibration data.
++
++The feature is unused on this hardware and the rest of the chip support is
++untouched. 6.12 is unaffected because it carries no OTP support for these parts.
++--- a/drivers/mtd/nand/spi/esmt.c
+++++ b/drivers/mtd/nand/spi/esmt.c
++@@ -208,9 +208,7 @@
++ 					      &write_cache_variants,
++ 					      &update_cache_variants),
++ 		     0,
++-		     SPINAND_ECCINFO(&f50l1g41lb_ooblayout, NULL),
++-		     SPINAND_USER_OTP_INFO(28, 2, &f50l1g41lb_user_otp_ops),
++-		     SPINAND_FACT_OTP_INFO(2, 0, &f50l1g41lb_fact_otp_ops)),
+++		     SPINAND_ECCINFO(&f50l1g41lb_ooblayout, NULL)),
++ 	SPINAND_INFO("F50D1G41LB",
++ 		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_ADDR, 0x11, 0x7f,
++ 				0x7f),
++@@ -220,9 +218,7 @@
++ 					      &write_cache_variants,
++ 					      &update_cache_variants),
++ 		     0,
++-		     SPINAND_ECCINFO(&f50l1g41lb_ooblayout, NULL),
++-		     SPINAND_USER_OTP_INFO(28, 2, &f50l1g41lb_user_otp_ops),
++-		     SPINAND_FACT_OTP_INFO(2, 0, &f50l1g41lb_fact_otp_ops)),
+++		     SPINAND_ECCINFO(&f50l1g41lb_ooblayout, NULL)),
++ 	SPINAND_INFO("F50D2G41KA",
++ 		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_ADDR, 0x51, 0x7f,
++ 				0x7f, 0x7f),

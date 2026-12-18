@@ -1,0 +1,11 @@
+[15:38:30] up=1752s mem=51480kB load=0.00 sta=1 klienci=0
+[15:39:31] up=1813s mem=49624kB load=0.00 sta=1 klienci=0
+[15:40:31] up=1873s mem=49736kB load=0.00 sta=1 klienci=0
+[15:41:32] up=1934s mem=49780kB load=0.17 sta=1 klienci=0
+[15:56:44] brak odpowiedzi ssh
+[15:58:21] up=78s mem=56640kB load=0.29 sta=0 klienci=0
+[15:59:22] up=138s mem=56640kB load=0.10 sta=0 klienci=0
+[16:00:22] up=199s mem=56640kB load=0.04 sta=0 klienci=0
+[16:01:23] up=259s mem=56336kB load=0.01 sta=0 klienci=0
+[16:02:23] up=320s mem=56340kB load=0.00 sta=0 klienci=0
+[16:03:24] up=380s mem=56668kB load=0.00 sta=0 klienci=0

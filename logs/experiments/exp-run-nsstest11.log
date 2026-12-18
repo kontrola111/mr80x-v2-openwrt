@@ -1,0 +1,20 @@
+id: nsstest11  drzewo: /home/claude/openwrt-exp-nss @ 97f7eb6  kernel: linux-6.18.64
+DTB w .itb: zgodny
+bootargs-append: bootargs-append = " root=/dev/ubiblock0_1 coherent_pool=2M"
+notifier IPQ5018 (OC): 1
+turbo OPP: 0  nss node: 2
+status: wifi@c000000 "disabled"; remoteproc@cd00000 "disabled"; wifi@b00a040 "disabled"; 
+nss reserved: 			reg = <0x00 0x40000000 0x00 0x800000>;
+brak: /usr/sbin/mr80x-oc
+jest: /usr/bin/apk
+jest: /usr/sbin/uhttpd
+jest: /usr/sbin/px5g
+jest: /www/luci-static/resources/view/package-manager.js
+jest: /usr/sbin/dnsmasq
+jest: /sbin/fw4
+jest: /lib/firmware/qca-nss0-retail.bin
+jest: /etc/init.d/nss
+jest: /etc/modules.conf
+jest: libustream-ssl.so
+sha256: 33df61f1d6c8e615768a7252cbb849beb29604b7ea19faee5ec72f9ae1f9bc95  rozmiar: 12092316
+OK nsstest11

@@ -1,0 +1,93 @@
+diff --git a/target/linux/qualcommax/dts/ipq5018-mr80x-v2.dts b/target/linux/qualcommax/dts/ipq5018-mr80x-v2.dts
+index c36a474..fdfcb54 100644
+--- a/target/linux/qualcommax/dts/ipq5018-mr80x-v2.dts
++++ b/target/linux/qualcommax/dts/ipq5018-mr80x-v2.dts
+@@ -4,6 +4,7 @@
+ 
+ #include "ipq5018.dtsi"
+ #include "ipq5018-ess.dtsi"
++#include "ipq5018-nss.dtsi"
+ #include "ipq5018-qcn6122.dtsi"
+ 
+ #include <dt-bindings/gpio/gpio.h>
+@@ -125,11 +126,12 @@
+ &gmac1 {
+ 	status = "okay";
+ 
+-	phy-mode = "sgmii";
++	phy-mode = "2500base-x";
+ 
+ 	fixed-link {
+-		speed = <1000>;
++		speed = <2500>;
+ 		full-duplex;
++		pause;
+ 	};
+ };
+ 
+@@ -206,12 +208,13 @@
+ 			port@6 {
+ 				reg = <6>;
+ 				label = "cpu";
+-				phy-mode = "sgmii";
++				phy-mode = "2500base-x";
+ 				ethernet = <&gmac1>;
+ 
+ 				fixed-link {
+-					speed = <1000>;
++					speed = <2500>;
+ 					full-duplex;
++					pause;
+ 				};
+ 			};
+ 		};
+@@ -373,3 +376,49 @@
+ 
+ 	ieee80211-freq-limit = <5150000 5730000>;
+ };
++
++/* nsstest11: 256 MiB board, 8 MiB NSS region as stock and the 256m group */
++&nss_region {
++	reg = <0x0 0x40000000 0x0 0x800000>;
++};
++
++/* EXP-OC2: 1104-1512 MHz only; 1608 MHz crashed the devmem ramp
++ * (2026-12-06), 1512 passed a short stress test.
++ * Extra CPU OPPs, all turbo-mode, so they are NOT used until
++ * `echo 1 > /sys/devices/system/cpu/cpufreq/boost` (mr80x-oc). Boot stays at
++ * 1008 MHz. Rates are multiples of the 24 MHz XO (Stromer L value). The CPU
++ * rail is fixed at 1.1 V on this board (no cpu-supply; vendor DTS says
++ * "uV (fixed)"), opp-microvolt is informational only. Thermal: passive trip
++ * 100 C throttles through these OPPs, critical 120 C. */
++&cpu_opp_table {
++	opp-1104000000 {
++		opp-hz = /bits/ 64 <1104000000>;
++		opp-microvolt = <1100000>;
++		clock-latency-ns = <200000>;
++		turbo-mode;
++	};
++	opp-1200000000 {
++		opp-hz = /bits/ 64 <1200000000>;
++		opp-microvolt = <1100000>;
++		clock-latency-ns = <200000>;
++		turbo-mode;
++	};
++	opp-1296000000 {
++		opp-hz = /bits/ 64 <1296000000>;
++		opp-microvolt = <1100000>;
++		clock-latency-ns = <200000>;
++		turbo-mode;
++	};
++	opp-1392000000 {
++		opp-hz = /bits/ 64 <1392000000>;
++		opp-microvolt = <1100000>;
++		clock-latency-ns = <200000>;
++		turbo-mode;
++	};
++	opp-1512000000 {
++		opp-hz = /bits/ 64 <1512000000>;
++		opp-microvolt = <1100000>;
++		clock-latency-ns = <200000>;
++		turbo-mode;
++	};
++};

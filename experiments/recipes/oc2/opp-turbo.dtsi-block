@@ -1,0 +1,41 @@
+
+/* EXP-OC2: 1104-1512 MHz only; 1608 MHz crashed the devmem ramp
+ * (2026-12-06), 1512 passed a short stress test.
+ * Extra CPU OPPs, all turbo-mode, so they are NOT used until
+ * `echo 1 > /sys/devices/system/cpu/cpufreq/boost` (mr80x-oc). Boot stays at
+ * 1008 MHz. Rates are multiples of the 24 MHz XO (Stromer L value). The CPU
+ * rail is fixed at 1.1 V on this board (no cpu-supply; vendor DTS says
+ * "uV (fixed)"), opp-microvolt is informational only. Thermal: passive trip
+ * 100 C throttles through these OPPs, critical 120 C. */
+&cpu_opp_table {
+	opp-1104000000 {
+		opp-hz = /bits/ 64 <1104000000>;
+		opp-microvolt = <1100000>;
+		clock-latency-ns = <200000>;
+		turbo-mode;
+	};
+	opp-1200000000 {
+		opp-hz = /bits/ 64 <1200000000>;
+		opp-microvolt = <1100000>;
+		clock-latency-ns = <200000>;
+		turbo-mode;
+	};
+	opp-1296000000 {
+		opp-hz = /bits/ 64 <1296000000>;
+		opp-microvolt = <1100000>;
+		clock-latency-ns = <200000>;
+		turbo-mode;
+	};
+	opp-1392000000 {
+		opp-hz = /bits/ 64 <1392000000>;
+		opp-microvolt = <1100000>;
+		clock-latency-ns = <200000>;
+		turbo-mode;
+	};
+	opp-1512000000 {
+		opp-hz = /bits/ 64 <1512000000>;
+		opp-microvolt = <1100000>;
+		clock-latency-ns = <200000>;
+		turbo-mode;
+	};
+};

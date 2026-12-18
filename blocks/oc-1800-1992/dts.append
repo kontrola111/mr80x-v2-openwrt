@@ -1,0 +1,23 @@
+
+/* klocek oc-1800-1992 (2026-12-09): progi pod vmod właściciela: 1800 (L=75), 1896 (L=79), 1992 MHz (L=83),
+ * wielokrotności 24 MHz. Wymaga oc + oc-1608-1704. Przy fabrycznym 1.1 V NIE używać (1608 już niestabilne). */
+&cpu_opp_table {
+	opp-1800000000 {
+		opp-hz = /bits/ 64 <1800000000>;
+		opp-microvolt = <1100000>;
+		clock-latency-ns = <200000>;
+		turbo-mode;
+	};
+	opp-1896000000 {
+		opp-hz = /bits/ 64 <1896000000>;
+		opp-microvolt = <1100000>;
+		clock-latency-ns = <200000>;
+		turbo-mode;
+	};
+	opp-1992000000 {
+		opp-hz = /bits/ 64 <1992000000>;
+		opp-microvolt = <1100000>;
+		clock-latency-ns = <200000>;
+		turbo-mode;
+	};
+};

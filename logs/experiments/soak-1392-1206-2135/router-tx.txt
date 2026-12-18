@@ -1,0 +1,61 @@
+iperf3: interrupt - the client has terminated
+Connecting to host 192.168.1.111, port 5302
+Reverse mode, remote host 192.168.1.111 is sending
+[  5] local 192.168.1.44 port 51880 connected to 192.168.1.111 port 5302
+[  7] local 192.168.1.44 port 51882 connected to 192.168.1.111 port 5302
+[  9] local 192.168.1.44 port 51894 connected to 192.168.1.111 port 5302
+[ 11] local 192.168.1.44 port 51898 connected to 192.168.1.111 port 5302
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-60.05  sec   778 MBytes   109 Mbits/sec                  
+[  7]   0.00-60.05  sec   773 MBytes   108 Mbits/sec                  
+[  9]   0.00-60.05  sec   721 MBytes   101 Mbits/sec                  
+[ 11]   0.00-60.05  sec   712 MBytes  99.4 Mbits/sec                  
+[SUM]   0.00-60.05  sec  2.91 GBytes   417 Mbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[  5]  60.05-120.06 sec   752 MBytes   105 Mbits/sec                  
+[  7]  60.05-120.06 sec   747 MBytes   104 Mbits/sec                  
+[  9]  60.05-120.06 sec   783 MBytes   109 Mbits/sec                  
+[ 11]  60.05-120.06 sec   712 MBytes  99.6 Mbits/sec                  
+[SUM]  60.05-120.06 sec  2.92 GBytes   419 Mbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[  5] 120.06-180.00 sec   777 MBytes   109 Mbits/sec                  
+[  7] 120.06-180.00 sec   796 MBytes   111 Mbits/sec                  
+[  9] 120.06-180.00 sec   759 MBytes   106 Mbits/sec                  
+[ 11] 120.06-180.00 sec   738 MBytes   103 Mbits/sec                  
+[SUM] 120.06-180.00 sec  3.00 GBytes   430 Mbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[  5] 180.00-240.03 sec   804 MBytes   112 Mbits/sec                  
+[  7] 180.00-240.03 sec   740 MBytes   103 Mbits/sec                  
+[  9] 180.00-240.03 sec   776 MBytes   108 Mbits/sec                  
+[ 11] 180.00-240.03 sec   733 MBytes   102 Mbits/sec                  
+[SUM] 180.00-240.03 sec  2.98 GBytes   427 Mbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[  5] 240.03-300.06 sec   783 MBytes   109 Mbits/sec                  
+[  7] 240.03-300.06 sec   741 MBytes   104 Mbits/sec                  
+[  9] 240.03-300.06 sec   766 MBytes   107 Mbits/sec                  
+[ 11] 240.03-300.06 sec   780 MBytes   109 Mbits/sec                  
+[SUM] 240.03-300.06 sec  3.00 GBytes   429 Mbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[  5] 300.06-360.06 sec   762 MBytes   107 Mbits/sec                  
+[  7] 300.06-360.06 sec   809 MBytes   113 Mbits/sec                  
+[  9] 300.06-360.06 sec   734 MBytes   103 Mbits/sec                  
+[ 11] 300.06-360.06 sec   793 MBytes   111 Mbits/sec                  
+[SUM] 300.06-360.06 sec  3.03 GBytes   433 Mbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[  5] 360.06-411.93 sec   684 MBytes   111 Mbits/sec                  
+[  7] 360.06-411.93 sec   677 MBytes   109 Mbits/sec                  
+[  9] 360.06-411.93 sec   686 MBytes   111 Mbits/sec                  
+[ 11] 360.06-411.93 sec   652 MBytes   105 Mbits/sec                  
+[SUM] 360.06-411.93 sec  2.64 GBytes   437 Mbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-411.93 sec  0.00 Bytes  0.00 bits/sec                  sender
+[  5]   0.00-411.93 sec  5.22 GBytes   109 Mbits/sec                  receiver
+[  7]   0.00-411.93 sec  0.00 Bytes  0.00 bits/sec                  sender
+[  7]   0.00-411.93 sec  5.16 GBytes   108 Mbits/sec                  receiver
+[  9]   0.00-411.93 sec  0.00 Bytes  0.00 bits/sec                  sender
+[  9]   0.00-411.93 sec  5.10 GBytes   106 Mbits/sec                  receiver
+[ 11]   0.00-411.93 sec  0.00 Bytes  0.00 bits/sec                  sender
+[ 11]   0.00-411.93 sec  5.00 GBytes   104 Mbits/sec                  receiver
+[SUM]   0.00-411.93 sec  0.00 Bytes  0.00 bits/sec                  sender
+[SUM]   0.00-411.93 sec  20.5 GBytes   427 Mbits/sec                  receiver

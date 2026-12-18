@@ -1,0 +1,30 @@
+id: nssmax  drzewo: /home/claude/openwrt-exp-nss @ 97f7eb6  kernel: linux-6.18.64
+DTB w .itb: zgodny
+bootargs-append: bootargs-append = " root=/dev/ubiblock0_1 coherent_pool=2M"
+notifier IPQ5018 (OC): 1
+turbo OPP: 5  nss node: 2
+status: wifi@c000000 "disabled"; remoteproc@cd00000 "disabled"; wifi@b00a040 "disabled"; 
+nss reserved: 			reg = <0x00 0x40000000 0x00 0x800000>;
+jest: /usr/sbin/mr80x-oc
+jest: /usr/bin/apk
+jest: /usr/sbin/uhttpd
+jest: /usr/sbin/px5g
+jest: /www/luci-static/resources/view/package-manager.js
+jest: /usr/sbin/dnsmasq
+jest: /sbin/fw4
+jest: /lib/firmware/qca-nss0-retail.bin
+jest: /etc/init.d/nss
+jest: /etc/modules.conf
+jest: libustream-ssl.so
+sha256: c5ee7461d78371eb4906c99fb6c2b81b29e242fd1ec6bf5d224617b68782ba91  rozmiar: 14992456
+DTS link: 2x 2500base-x, 2x 2500, 2x pause (oczekiwane 2/2/2)
+banner: Linux version 6.18.64 (builder@buildhost) (aarch64-openwrt-l
+relock 0975: 1 (oczekiwane >=1)
+CONFIG_PERF_EVENTS=y CONFIG_ARM_PMU=y 
+jest: /usr/bin/perf
+jest: /usr/sbin/irqbalance
+jest: /usr/sbin/mr80x-oc
+jest: /etc/uci-defaults/95-nssmax
+jest: /www/luci-static/resources/view/irqbalance.js
+sha256: c5ee7461d78371eb4906c99fb6c2b81b29e242fd1ec6bf5d224617b68782ba91
+OK nssmax

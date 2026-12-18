@@ -1,0 +1,336 @@
+== przed 23:28:49
+MemFree:           34308 kB
+MemAvailable:      12516 kB
+AnonPages:          5108 kB
+Shmem:             31832 kB
+Slab:              21800 kB
+KernelStack:        1308 kB
+PageTables:         1140 kB
+VmallocUsed:        5952 kB
+Percpu:              240 kB
+nr_free_pages 8577
+nr_slab_unreclaimable 4059
+nr_anon_pages 1268
+nr_shmem 7958
+nr_kernel_stack 1296
+nr_page_table_pages 294
+pgalloc_dma 2095054
+pgalloc_normal 0
+pgfree 2108547
+smp2p-wcss 4
+eth1 1144770
+wdog 0
+fatal 0
+ready 1
+handover 1
+stop 0
+q6v5_wcss_userpd1_fatal 0
+q6v5_wcss_userpd1_ready 1
+q6v5_wcss_userpd1_stop-ack 0
+q6v5_wcss_userpd1_spawn-ack 1
+q6v5_wcss_userpd2_fatal 0
+q6v5_wcss_userpd2_ready 0
+q6v5_wcss_userpd2_stop-ack 0
+q6v5_wcss_userpd2_spawn-ack 0
+q6v5_wcss_userpd3_fatal 0
+q6v5_wcss_userpd3_ready 0
+q6v5_wcss_userpd3_stop-ack 0
+q6v5_wcss_userpd3_spawn-ack 0
+ce0 3
+ce1 189566
+ce2 83098
+ce3 3789
+ce5 0
+wbm2host-tx-completions-ring1 61557
+reo2ost-exception 0
+wbm2host-rx-release 67225
+rxdma2host-destination-ring-mac1 54836
+host2rxdma-host-buf-ring-mac1 0
+wbm2host-tx-completions-ring2 0
+wbm2host-tx-completions-ring3 0
+reo2host-status 108
+rxdma2host-monitor-status-ring-mac1 1
+reo2host-destination-ring1 36622
+reo2host-destination-ring2 54431
+reo2host-destination-ring3 15831
+reo2host-destination-ring4 32071
+== przed+10s 23:28:59
+MemFree:           34456 kB
+MemAvailable:      12664 kB
+AnonPages:          5080 kB
+Shmem:             31836 kB
+Slab:              21800 kB
+KernelStack:        1320 kB
+PageTables:         1176 kB
+VmallocUsed:        6000 kB
+Percpu:              240 kB
+nr_free_pages 8614
+nr_slab_unreclaimable 4059
+nr_anon_pages 1279
+nr_shmem 7959
+nr_kernel_stack 1296
+nr_page_table_pages 303
+pgalloc_dma 2096783
+pgalloc_normal 0
+pgfree 2110346
+smp2p-wcss 4
+eth1 1144843
+wdog 0
+fatal 0
+ready 1
+handover 1
+stop 0
+q6v5_wcss_userpd1_fatal 0
+q6v5_wcss_userpd1_ready 1
+q6v5_wcss_userpd1_stop-ack 0
+q6v5_wcss_userpd1_spawn-ack 1
+q6v5_wcss_userpd2_fatal 0
+q6v5_wcss_userpd2_ready 0
+q6v5_wcss_userpd2_stop-ack 0
+q6v5_wcss_userpd2_spawn-ack 0
+q6v5_wcss_userpd3_fatal 0
+q6v5_wcss_userpd3_ready 0
+q6v5_wcss_userpd3_stop-ack 0
+q6v5_wcss_userpd3_spawn-ack 0
+ce0 3
+ce1 189664
+ce2 83408
+ce3 3806
+ce5 0
+wbm2host-tx-completions-ring1 61557
+reo2ost-exception 0
+wbm2host-rx-release 67225
+rxdma2host-destination-ring-mac1 55047
+host2rxdma-host-buf-ring-mac1 0
+wbm2host-tx-completions-ring2 0
+wbm2host-tx-completions-ring3 0
+reo2host-status 108
+rxdma2host-monitor-status-ring-mac1 1
+reo2host-destination-ring1 36622
+reo2host-destination-ring2 54431
+reo2host-destination-ring3 15831
+reo2host-destination-ring4 32071
+== po_wifi_down 23:29:03
+MemFree:           36272 kB
+MemAvailable:      14480 kB
+AnonPages:          5080 kB
+Shmem:             31840 kB
+Slab:              21752 kB
+KernelStack:        1320 kB
+PageTables:         1136 kB
+VmallocUsed:        5968 kB
+Percpu:              240 kB
+nr_free_pages 9068
+nr_slab_unreclaimable 4047
+nr_anon_pages 1261
+nr_shmem 7960
+nr_kernel_stack 1296
+nr_page_table_pages 293
+pgalloc_dma 2100062
+pgalloc_normal 0
+pgfree 2113630
+smp2p-wcss 4
+eth1 1144889
+wdog 0
+fatal 0
+ready 1
+handover 1
+stop 0
+q6v5_wcss_userpd1_fatal 0
+q6v5_wcss_userpd1_ready 1
+q6v5_wcss_userpd1_stop-ack 0
+q6v5_wcss_userpd1_spawn-ack 1
+q6v5_wcss_userpd2_fatal 0
+q6v5_wcss_userpd2_ready 0
+q6v5_wcss_userpd2_stop-ack 0
+q6v5_wcss_userpd2_spawn-ack 0
+q6v5_wcss_userpd3_fatal 0
+q6v5_wcss_userpd3_ready 0
+q6v5_wcss_userpd3_stop-ack 0
+q6v5_wcss_userpd3_spawn-ack 0
+ce0 3
+ce1 189668
+ce2 83453
+ce3 3814
+ce5 0
+wbm2host-tx-completions-ring1 61557
+reo2ost-exception 0
+wbm2host-rx-release 67225
+rxdma2host-destination-ring-mac1 55050
+host2rxdma-host-buf-ring-mac1 0
+wbm2host-tx-completions-ring2 0
+wbm2host-tx-completions-ring3 0
+reo2host-status 108
+rxdma2host-monitor-status-ring-mac1 1
+reo2host-destination-ring1 36622
+reo2host-destination-ring2 54431
+reo2host-destination-ring3 15831
+reo2host-destination-ring4 32071
+== po+10s 23:29:13
+MemFree:           36164 kB
+MemAvailable:      14372 kB
+AnonPages:          5080 kB
+Shmem:             31840 kB
+Slab:              21752 kB
+KernelStack:        1320 kB
+PageTables:         1140 kB
+VmallocUsed:        6000 kB
+Percpu:              240 kB
+nr_free_pages 8996
+nr_slab_unreclaimable 4047
+nr_anon_pages 1261
+nr_shmem 7960
+nr_kernel_stack 1296
+nr_page_table_pages 294
+pgalloc_dma 2101405
+pgalloc_normal 0
+pgfree 2114970
+smp2p-wcss 4
+eth1 1144952
+wdog 0
+fatal 0
+ready 1
+handover 1
+stop 0
+q6v5_wcss_userpd1_fatal 0
+q6v5_wcss_userpd1_ready 1
+q6v5_wcss_userpd1_stop-ack 0
+q6v5_wcss_userpd1_spawn-ack 1
+q6v5_wcss_userpd2_fatal 0
+q6v5_wcss_userpd2_ready 0
+q6v5_wcss_userpd2_stop-ack 0
+q6v5_wcss_userpd2_spawn-ack 0
+q6v5_wcss_userpd3_fatal 0
+q6v5_wcss_userpd3_ready 0
+q6v5_wcss_userpd3_stop-ack 0
+q6v5_wcss_userpd3_spawn-ack 0
+ce0 3
+ce1 189668
+ce2 83553
+ce3 3814
+ce5 0
+wbm2host-tx-completions-ring1 61557
+reo2ost-exception 0
+wbm2host-rx-release 67225
+rxdma2host-destination-ring-mac1 55050
+host2rxdma-host-buf-ring-mac1 0
+wbm2host-tx-completions-ring2 0
+wbm2host-tx-completions-ring3 0
+reo2host-status 108
+rxdma2host-monitor-status-ring-mac1 1
+reo2host-destination-ring1 36622
+reo2host-destination-ring2 54431
+reo2host-destination-ring3 15831
+reo2host-destination-ring4 32071
+== po+20s 23:29:23
+MemFree:           36232 kB
+MemAvailable:      14440 kB
+AnonPages:          5084 kB
+Shmem:             31844 kB
+Slab:              21752 kB
+KernelStack:        1320 kB
+PageTables:         1136 kB
+VmallocUsed:        5984 kB
+Percpu:              240 kB
+nr_free_pages 9022
+nr_slab_unreclaimable 4047
+nr_anon_pages 1262
+nr_shmem 7961
+nr_kernel_stack 1296
+nr_page_table_pages 293
+pgalloc_dma 2102751
+pgalloc_normal 0
+pgfree 2116330
+smp2p-wcss 4
+eth1 1145012
+wdog 0
+fatal 0
+ready 1
+handover 1
+stop 0
+q6v5_wcss_userpd1_fatal 0
+q6v5_wcss_userpd1_ready 1
+q6v5_wcss_userpd1_stop-ack 0
+q6v5_wcss_userpd1_spawn-ack 1
+q6v5_wcss_userpd2_fatal 0
+q6v5_wcss_userpd2_ready 0
+q6v5_wcss_userpd2_stop-ack 0
+q6v5_wcss_userpd2_spawn-ack 0
+q6v5_wcss_userpd3_fatal 0
+q6v5_wcss_userpd3_ready 0
+q6v5_wcss_userpd3_stop-ack 0
+q6v5_wcss_userpd3_spawn-ack 0
+ce0 3
+ce1 189668
+ce2 83654
+ce3 3814
+ce5 0
+wbm2host-tx-completions-ring1 61557
+reo2ost-exception 0
+wbm2host-rx-release 67225
+rxdma2host-destination-ring-mac1 55051
+host2rxdma-host-buf-ring-mac1 0
+wbm2host-tx-completions-ring2 0
+wbm2host-tx-completions-ring3 0
+reo2host-status 108
+rxdma2host-monitor-status-ring-mac1 1
+reo2host-destination-ring1 36622
+reo2host-destination-ring2 54431
+reo2host-destination-ring3 15831
+reo2host-destination-ring4 32071
+== po+30s 23:29:33
+MemFree:           35740 kB
+MemAvailable:      13948 kB
+AnonPages:          5048 kB
+Shmem:             31844 kB
+Slab:              21752 kB
+KernelStack:        1320 kB
+PageTables:         1172 kB
+VmallocUsed:        6000 kB
+Percpu:              240 kB
+nr_free_pages 8917
+nr_slab_unreclaimable 4047
+nr_anon_pages 1271
+nr_shmem 7961
+nr_kernel_stack 1296
+nr_page_table_pages 302
+pgalloc_dma 2104120
+pgalloc_normal 0
+pgfree 2117683
+smp2p-wcss 4
+eth1 1145085
+wdog 0
+fatal 0
+ready 1
+handover 1
+stop 0
+q6v5_wcss_userpd1_fatal 0
+q6v5_wcss_userpd1_ready 1
+q6v5_wcss_userpd1_stop-ack 0
+q6v5_wcss_userpd1_spawn-ack 1
+q6v5_wcss_userpd2_fatal 0
+q6v5_wcss_userpd2_ready 0
+q6v5_wcss_userpd2_stop-ack 0
+q6v5_wcss_userpd2_spawn-ack 0
+q6v5_wcss_userpd3_fatal 0
+q6v5_wcss_userpd3_ready 0
+q6v5_wcss_userpd3_stop-ack 0
+q6v5_wcss_userpd3_spawn-ack 0
+ce0 3
+ce1 189668
+ce2 83754
+ce3 3814
+ce5 0
+wbm2host-tx-completions-ring1 61557
+reo2ost-exception 0
+wbm2host-rx-release 67225
+rxdma2host-destination-ring-mac1 55051
+host2rxdma-host-buf-ring-mac1 0
+wbm2host-tx-completions-ring2 0
+wbm2host-tx-completions-ring3 0
+reo2host-status 108
+rxdma2host-monitor-status-ring-mac1 1
+reo2host-destination-ring1 36622
+reo2host-destination-ring2 54431
+reo2host-destination-ring3 15831
+reo2host-destination-ring4 32071
